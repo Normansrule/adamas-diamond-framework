@@ -251,6 +251,41 @@ def visible(shape, k: int) -> bool:
     return a <= k < b
 
 
+# ---- checks that depend on the variant (v0.58.0) ------------------------------------------------------------------
+# A variant can replace a check's pass window when its own parameters differ from the default flow. The window is read
+# from the step's parameter text, never typed in, so the check cannot drift from the parameter it tests.
+CAP_PATTERN = r"(\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) nm ¹²C cap"   # the qubit cap in the S03 'Thickness' text (also used by adamas.blueprint)
+
+
+def qubit_cap_nm() -> tuple[float, float, str]:
+    """The ¹²C cap thickness of S03 for qubits, in nm, and its sources, read from the S03 'Thickness' parameter."""
+    import re
+    s03 = next(s for s in STEPS if s["id"] == "S03")
+    _, val, src = next(p for p in s03["params"] if p[0] == "Thickness")
+    m = re.search(CAP_PATTERN, val)
+    if m is None:
+        raise ValueError(f"S03 Thickness: no ¹²C cap thickness in {val!r}")
+    return float(m.group(1)), float(m.group(2)), src
+
+
+def variant_checks(variant: str) -> dict:
+    """A variant's own pass windows, {step: {check: (unit, low, high, source)}}, built when asked (not at import, so a
+    reworded parameter fails the tests, not the import of the package). The qubit variant checks the S03 layer as the
+    ¹²C cap, not as a 1 to 5 µm device layer."""
+    if variant == "qubit":
+        lo, hi, src = qubit_cap_nm()
+        return {"S03": {"Layer thickness": ("µm", lo / 1000, hi / 1000, src)}}
+    return {}
+
+
+def checks(step: dict | str, variant: str | None = None) -> list[tuple]:
+    """A step's checks as run in a variant: (name, unit, low, high, source), with the variant's own pass windows. The order
+    is the step's, so a run log indexed by check number stays valid in every variant."""
+    s = step if isinstance(step, dict) else STEPS[step_index(step)]
+    over = variant_checks(variant).get(s["id"], {}) if variant else {}
+    return [(name, *over[name]) if name in over else (name, unit, lo, hi, src) for name, unit, lo, hi, src in s["checks"]]
+
+
 HYDROGEN_STEPS = ("S08",)            # hydrogen plasma or atomic hydrogen
 NV_PASSIVATION_C = 500                # hydrogen above about 700 °C passivates NV [stacey2012]; ADAMAS margin: keep below 500 °C
 
@@ -281,7 +316,8 @@ def thermal_violations(variant: str | None = None) -> list[str]:
 
 def to_json() -> dict:
     from .traveler_ext import EXTENSIONS
-    return {"steps": STEPS, "xs": XS, "variants": VARIANTS, "modules": MODULES, "order": ORDER, "extensions": EXTENSIONS}
+    variants = {k: dict(v, checks=variant_checks(k)) for k, v in VARIANTS.items()}
+    return {"steps": STEPS, "xs": XS, "variants": variants, "modules": MODULES, "order": ORDER, "extensions": EXTENSIONS}
 
 
 def to_markdown() -> str:
@@ -307,9 +343,16 @@ def to_markdown() -> str:
               "**Equipment.** " + "; ".join(s["equipment"]) + ".", "", "| Parameter | Starting point | Source |", "|---|---|---|"]
         L += [f"| {a} | {b} | {c or 'ADAMAS'} |" for a, b, c in s["params"]]
         L += ["", "| Check | Pass criterion | Source |", "|---|---|---|"]
-        for name, unit, lo, hi, src in s["checks"]:
-            crit = "pass / fail" if lo is None and hi is None else (f"≥ {lo:g} {unit}" if hi is None else f"≤ {hi:g} {unit}" if lo is None else f"{lo:g} to {hi:g} {unit}")
-            L.append(f"| {name} | {crit.strip()} | {src} |")
+        def crit(unit, lo, hi):
+            c = "pass / fail" if lo is None and hi is None else (f"≥ {lo:g} {unit}" if hi is None else f"≤ {hi:g} {unit}" if lo is None else f"{lo:g} to {hi:g} {unit}")
+            return c.strip()
+        for k, (name, unit, lo, hi, src) in enumerate(s["checks"]):
+            extra = []
+            for vid, v in VARIANTS.items():
+                n2, u2, lo2, hi2, src2 = checks(s, vid)[k]
+                if (u2, lo2, hi2, src2) != (unit, lo, hi, src):
+                    extra.append(f"{v['name'].split(' (')[0].lower()} variant: {crit(u2, lo2, hi2)} {src2}")
+            L.append(f"| {name} | {crit(unit, lo, hi)}{''.join('; ' + e for e in extra)} | {src} |")
         L += ["", "**Safety.** " + " ".join(s["safety"]), ""]
         L += ["| Symptom | Likely cause | Action |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in s["failures"]]
         L += ["", f"**Silicon, for comparison.** {s['silicon']}", ""]

@@ -2,7 +2,18 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.57.0 (2026-12-01).
+Last updated: v0.58.0 (2026-12-06).
+
+## Open in v0.58.0: traveler checks that fit each variant
+
+The traveler can now give a variant its own pass window for a check (`adamas.traveler.checks`); the qubit variant checks the S03 cap at 0.05 to 0.1 µm. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Other variant windows | Only S03 has a variant window so far; the sensor variant's dense ensemble implant, for example, still uses the aperture check of S06 | Review each check against each variant's parameters and add windows where they differ, each read from a parameter |
+| A buffer under the qubit cap | S03 says "1 to 5 µm for devices; 50 to 100 nm ¹²C cap for qubits", and the qubit chip also carries transistors; the traveler, the blueprint and the S03 qubit check all read this as a cap grown straight on the polished substrate, which puts the NVs and the transistor channel within about 100 nm of the polished interface | Decide, with a source, whether the qubit chip grows a 1 to 5 µm buffer under the cap; if so, split S03 into buffer and cap checks (`traveler.checks` can only replace a window today, not add a check) |
+| Sensor variant and S03 | The sensor variant runs S03 with the 1 to 5 µm window, while every sensor route in the Device Library skips S03 | Make the two agree |
+| Pilot-line control limits | The control charts of the Fab Journey's pilot-line level use the default windows of the full flow | Give the charts a variant when the pilot line runs one product |
 
 ## Open in v0.57.0: layer thicknesses on the blueprint
 
@@ -12,7 +23,7 @@ Sheet 2 of the blueprint prints each layer's thickness from the traveler step th
 |---|---|---|
 | CMOS die, bond and substrate thickness | The traveler gives none: the CMOS die comes from a foundry, S19 names the die attach without a thickness, and S01 gives the plate size only | Add the thicknesses to S01 and S19 from a supplier datasheet or a cited packaging paper |
 | The Al₂O₃ option for the qubit chip | The qubit variant skips NO₂ (S12) but does not choose between the cold (about 10 nm) and hot (100 to 200 nm) ALD of S13, so both are printed | Pick the option with a cited reason, for example the effect of the 450 °C step on NV centers made in S06 and S07 |
-| The S03 thickness check | S03 checks a layer of 1 to 5 µm, so a qubit cap of 50 to 100 nm would fail it, while the blueprint cites S03 for the cap | Make the S03 check depend on the variant (0.05 to 0.1 µm for the qubit chip) |
+| The S03 thickness check | Closed in v0.58.0: the qubit variant checks the cap at 0.05 to 0.1 µm, read from S03 | — |
 | Metal thicknesses | S14 and S16 give Ti/Au thicknesses "for example", and S16 has no source | A cited Ti/Au stack for the microwave line, for example from the coplanar-waveguide design of QDL-08 |
 
 ## Open in v0.56.0: a blueprint of the qubit tile

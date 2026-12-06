@@ -227,7 +227,8 @@ def _l2_steps() -> list[dict]:
             params = "; ".join(f"{p[0]}: {p[1]}" for p in s["params"])
             st = {"id": sid, "title": s["title"], "action": dev["route"]["overrides"].get(sid, params or s["title"]), "why": s["why"], "label": "reported", "traveler": True,
                   "parts": [{"id": a, "name": ATLAS[a][0]} for a in _l2_atlas(sid)], "equipment": list(s["equipment"]),
-                  "criteria": [{"check": c[0], "unit": c[1], "min": c[2], "max": c[3], "src": c[4]} for c in s["checks"]],
+                  "criteria": [{"check": c[0], "unit": c[1], "min": c[2], "max": c[3], "src": c[4]}
+                               for c in traveler.checks(s, dev["route"]["variant"])],
                   "safety": _safety(s, T), "troubleshoot": [{"symptom": f[0], "cause": f[1], "fix": f[2]} for f in s["failures"]],
                   "refs": sorted({k for p in s["params"] for k in re.findall(r"\[([^\]]+)\]", p[2])}), "t_max_c": s["t_max_c"]}
         st.update({"diagram": {"kind": "section", "before": before, "after": after}, "photo": _photo(sid), "time": None, "cost": None,

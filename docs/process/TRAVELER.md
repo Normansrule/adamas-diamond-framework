@@ -94,7 +94,7 @@ _Generated from `adamas/traveler.py` (`make traveler`); edit the Python, not thi
 |---|---|---|
 | Hillock density (DIC microscope) | ≤ 1000 cm⁻² | ADAMAS |
 | PL: no SiV (737 nm) or strong NV (637 nm) signal from the layer | pass / fail | ADAMAS |
-| Layer thickness | 1 to 5 µm | ADAMAS |
+| Layer thickness | 1 to 5 µm; room-temperature qubit register chip variant: 0.05 to 0.1 µm [teraji2015] [balasubramanian2009] | ADAMAS |
 
 **Safety.** Hydrogen and methane are flammable: leak-checked lines, gas detectors, interlocked exhaust. Microwave leakage check after any maintenance.
 

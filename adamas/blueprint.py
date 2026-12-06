@@ -182,7 +182,7 @@ def _implant_kev() -> tuple[float, float]:
 # A layer no step gives a thickness for says why instead. Nothing here is typed in: the numbers come from adamas.traveler.
 _THICK = {
     "cmos": None, "bond": None, "sub": None,
-    "cap": ("S03", "Thickness", r"([\d.]+) to ([\d.]+) nm ¹²C cap"),
+    "cap": ("S03", "Thickness", None),                         # traveler.CAP_PATTERN, shared with the S03 qubit check
     "ox": ("S13", None, None),                                   # two options, read separately below
     "gate": ("S14", "Metal", r"(\d+)/(\d+) nm"),
     "gnd1": ("S16", "Metal", r"(\d+)/(\d+) nm"), "sig": ("S16", "Metal", r"(\d+)/(\d+) nm"),
@@ -240,6 +240,8 @@ def thicknesses() -> list[dict]:
                         "nm_text": f"about {_nm(*a['nm'])} (option A, made for use with NO₂) or {_nm(*b['nm'])} (option B)"})
             continue
         val, refs = _param(sid, key)
+        if pat is None:
+            from .traveler import CAP_PATTERN as pat
         m = re.search(pat, val)
         if m is None:
             raise ValueError(f"{sid} {key}: no thickness matching {pat!r} in {val!r}")

@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.58.0 (traveler checks that fit each variant)
+
+The qubit variant's S03 window is read from the S03 parameter text and its sources, so the check and the parameter cannot disagree; a test also ties it to the cap on the blueprint. No new numbers or references. The change fixes a real inconsistency: the qubit route of the Fab Journey showed a 1 to 5 µm pass window for a 50 to 100 nm cap.
+
 ### Status after v0.57.0 (layer thicknesses on the blueprint)
 
 Every thickness on sheet 2 is read from the traveler text (`adamas.traveler`), not typed in, and a test checks it against that text and its sources. Values the traveler gives only as examples are labeled so, and layers it gives no thickness for say so. The one new number, the 17 nm by which the implant depth bound (mean plus three straggles) stays inside the cap, is computed from the S06 implant rule and the S03 cap thickness; channeling tails are not modeled. The drawing is still not to scale.
