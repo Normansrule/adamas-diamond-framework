@@ -42,7 +42,7 @@ The ¹⁴N hyperfine coupling of about 2.16 MHz splits the electron line in thre
 
 ## How to build it
 
-Traveler variant: `qubit` (docs/process/TRAVELER.md). Steps marked **missing** are not in the traveler yet (docs/STATUS.md).
+Traveler variant: `qubit` (docs/process/TRAVELER.md). Extension steps are written in the traveler's extension section; steps marked **missing** are not in the traveler yet (docs/STATUS.md).
 
 | Step | What | Max °C | Notes |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Traveler variant: `qubit` (docs/process/TRAVELER.md). Steps marked **missing** a
 
 Hazardous steps need your institution's cleanroom, chemical, laser and high-voltage training before you start; the notes above do not replace it.
 
-Machines (Atlas): M20 Low-energy ion implanter (¹⁵N); M22 High-vacuum annealing furnace (800–1200 °C); M51 Arbitrary waveform generator (AWG); M53 RF source for nuclear spins (MHz range); M47 High numerical-aperture objective
+Machines (Atlas): M20 Low-energy ion implanter (¹⁵N); M22 High-vacuum annealing furnace (800–1200 °C); M47 High numerical-aperture objective; M51 Arbitrary waveform generator (AWG); M53 RF source for nuclear spins (MHz range)
 
 ## Pass/fail checks (simulated)
 

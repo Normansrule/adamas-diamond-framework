@@ -12,18 +12,21 @@
 .ladder text{fill:var(--ink);font:600 15px Inter}.ladder text.s{fill:var(--mute);font:400 12px Inter}
 .ladder path{fill:none;stroke:rgba(148,190,220,.4);stroke-width:1.5}
 .pcard{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}@media(max-width:1000px){.pcard{grid-template-columns:1fr}}
+.pcard>*{min-width:0}.pcard dd{overflow-wrap:anywhere}
 .pcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.pcard dt{color:var(--mute);font-size:13px}.pcard dd{margin:0;font-size:14.5px}
 .tests{width:100%;border-collapse:collapse;font-size:14px}.tests td,.tests th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tests th{color:var(--mute);font-weight:500;font-size:12.5px}.tests td.n{font:500 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.tests td.n{white-space:normal;font-size:12px}.tests td,.tests th{padding:7px 4px}}
 .verdict{font:600 12px var(--mono);padding:3px 8px;border-radius:7px}.verdict.go{background:rgba(72,229,163,.18);color:var(--green)}.verdict.stop{background:rgba(255,93,108,.18);color:var(--red)}
+.mute{color:var(--mute);font-size:12.5px}select{background:var(--bg,#0b1117);color:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-left:6px}
 .verdict.out{background:rgba(255,255,255,.06);color:var(--mute)}
 </style></head><body>
 <main class="wrap">
 <section class="block" style="padding:50px 0 6px"><h1 style="font-size:clamp(32px,4.6vw,58px)">From a laptop <span class="grad">to a pilot line</span></h1>
-<p class="lead" style="max-width:860px">Nine phases, each ending at a decision gate. P0, P1, and P2 are written in full, and their gates are evaluated by the package: the verdicts below change when the models or the data change. P3 to P8 are outlines until their sources are in.</p></section>
+<p class="lead" style="max-width:860px">Nine phases, each ending at a decision gate. P0 to P8 are written in full, and their gates are evaluated by the package: the verdicts below change when the models or the data change. P8 is an evidence ledger whose claims are checked by rules in code.</p></section>
 <section class="block" style="padding-top:6px">
   <div class="card" style="padding:12px"><svg class="ladder" id="ladder" viewBox="0 0 1160 250" role="group" aria-label="The build program, phase by phase; select a phase"></svg></div>
-  <p class="src">Solid border: written in full. Dashed: outline. The device track (P4) and the quantum track (P3, P5) meet at P6.</p>
+  <p class="src">Every phase is written in full. The device track (P4) and the quantum track (P3, P5) meet at P6.</p>
 </section>
 <section class="block" style="padding-top:6px"><div class="card pcard" id="detail"></div><p class="sr-only" aria-live="polite" id="pickSay"></p></section>
 <section class="block" id="sim" style="padding-top:6px">
@@ -38,6 +41,14 @@
     <div class="lvl" data-l="s">D(T) ≈ 2870 MHz + (dD/dT)(T − 300 K). Each spectrum is fitted with Lorentzians (Levenberg–Marquardt); the slope is a weighted least-squares line through the five centers. The pass band is ±2√(σ_fit² + σ_ref²), with σ_ref = 0.7 kHz/K from the published measurement, so a correct kit passes more often than the 95 % a band on the fit alone would give.</div>
     <div class="lvl" data-l="r">Noise model: contrast 1.2 %, 6 MHz full width, 0.12 % white noise per 0.25 MHz step (adamas.experiments; illustrative kit values, not a measurement). The browser draws its own random numbers, so individual runs differ from Python's; the tests compare the mean slope, the error-bar calibration, and the pass rate. The Python reference is adamas.build_program.p1_thermometer; the written phase is docs/build/P1_proof_of_concept.md.</div>
     <p class="src">Sources: [acosta2010] [doherty2013]</p></div>
+</section>
+<section class="block" id="atlas" style="padding-top:6px">
+  <h2 style="font-size:30px">Machines and Facilities Atlas</h2>
+  <p class="lead" style="max-width:860px">Every machine the phases name, where it lives, how you get time on it, and what it costs. Each price says what it is: <b>sourced</b> from a published rate sheet or store page (with the date it was read; a few rows use the closest published tool and say so), an <b>estimate</b> from the experiment parts lists, <b>included</b> in another line, <b>no cost</b>, or <b>unpriced</b> with the reason. Cleanroom prices are per hour of tool time and differ several-fold between academic and industry users.</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 14px"><label>Phase <select id="atPhase"><option value="">all</option></select></label><label>Kind <select id="atKind"><option value="">all</option><option>sourced</option><option>estimate</option><option>included</option><option>no cost</option><option>unpriced</option></select></label></div>
+  <div class="kpis" id="atKpis"></div>
+  <div class="card" style="overflow-x:auto;margin-top:12px"><table class="tests" id="atTable"></table></div>
+  <p class="src" id="atSrc"></p>
 </section>
 </main>
 <script type="module">
@@ -87,6 +98,86 @@ function detail() {
       ${row('Echo outlives dephasing', 'T₂/T₂* > 10', pu.echo_gain.toFixed(0), pu.echo_pass)}
       ${row('<b>Gate: all pass</b>', '', '', g.verdict === 'go', r.gate)}</table>
       <p class="src">Parts US$${g.bill.low.toLocaleString('en-US')} to ${g.bill.high.toLocaleString('en-US')} (estimates). Each fit must land within ${r.k.toFixed(2)} of its own standard errors of the value it should find (E_A: the value put in plus the method bias ${ar.method_bias_ev.toFixed(4)} eV, Student-t factor ${ar.k.toFixed(2)}), so a correct setup gets "go" about 95 % of the time; rates over ${r.runs} simulated runs. T₁ has no model yet, so no criterion.</p>`; }
+  else if (sel === 'P3') { const g = D.p3, ab = g.antibunching, hf = g.hyperfine, nr = g.nuclear_rabi, b = g.degraded, r = g.pass_rates, pc = v => (100 * v).toFixed(1) + ' %';
+    const num = (v, e, d) => v === null ? 'not resolved' : e === null ? `${v.toFixed(d)} (no error estimate)` : `${v.toFixed(d)} ± ${e.toFixed(d)}`;
+    const lines = h => h.lines === 3 ? num(h.spacing_mhz, h.err, 3) + ' MHz' : `${h.lines} line(s), not resolved`;
+    const row = (t, fit, ok, rate, word) => `<tr><td>${t}</td><td class="n">${fit}</td><td>${V(word === 'caught' ? !ok : ok, word === 'caught' ? (ok ? 'passed' : 'caught') : (ok ? 'pass' : 'fail'))}</td><td class="n">${pc(rate)}</td></tr>`;
+    right = `<h3 style="margin-top:0">Gate, simulated ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Test</th><th>Fitted</th><th></th><th>Correct setups passing</th></tr>
+      ${row('One emitter: g⁽²⁾(0) + kσ < 0.5', num(ab.g2_zero, ab.err, 3), ab.pass, r.antibunching)}
+      ${row(`Hyperfine triplet resolved (|A∥| ${hf.reference} MHz)`, lines(hf), hf.pass, r.hyperfine)}
+      ${row('Nuclear Rabi, full transfer', num(nr.transfer, nr.transfer_err, 3), nr.pass, r.nuclear_rabi)}
+      ${row('<b>Gate: all pass</b>', '', g.verdict === 'go', r.gate)}</table></div>
+      <h3>Degraded twins: one fault each, must fail</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Fault</th><th>Fitted</th><th></th><th>Faulty setups passing</th></tr>
+      ${row('Two NVs in the focus', num(b.antibunching.g2_zero, b.antibunching.err, 3), b.antibunching.pass, r.degraded.antibunching, 'caught')}
+      ${row('Power-broadened line', lines(b.hyperfine), b.hyperfine.pass, r.degraded.hyperfine, 'caught')}
+      ${row('RF detuned by one Rabi frequency', num(b.nuclear_rabi.transfer, b.nuclear_rabi.transfer_err, 3), b.nuclear_rabi.pass, r.degraded.nuclear_rabi, 'caught')}</table></div>
+      <p class="src">Parts US$${g.bill.low.toLocaleString('en-US')} to ${g.bill.high.toLocaleString('en-US')} (estimates; the nuclear-spin RF source and the charge-state laser are priced in the Atlas, partly). Illustrative inputs except the ¹⁴N hyperfine constant [felton2009]. Tests are set (k = ${ab.k.toFixed(2)} one-sided, ${r.k.toFixed(2)} two-sided; the hyperfine test asks for resolved lines) so a correct setup gets "go" at least 95 % of the time; rates over ${r.runs} simulated runs. Single-shot readout and the charge state have no criterion yet.</p>`; }
+  else if (sel === 'P4') { const g = D.p4, t = g.tlm, m = g.matching, e = g.extraction, b = g.degraded, r = g.pass_rates, pc = v => (100 * v).toFixed(1) + ' %';
+    const pm = (v, err, d) => v === null ? 'not measured' : err === null ? `${v.toFixed(d)} (no error estimate)` : `${v.toFixed(d)} ± ${err.toFixed(d)}`;
+    const f0 = v => v === null || v === undefined ? '—' : v.toFixed(0);
+    const row = (txt, fit, ok, rate, caught) => `<tr><td>${txt}</td><td class="n">${fit}</td><td>${V(caught ? !ok : ok, caught ? (ok ? 'passed' : 'caught') : (ok ? 'pass' : 'fail'))}</td><td class="n">${rate === null ? '—' : pc(rate)}</td></tr>`;
+    right = `<h3 style="margin-top:0">Gate, simulated ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Check</th><th>Measured</th><th></th><th>Correct runs passing</th></tr>
+      ${row('Contact resistance (TLM), R_c + kσ ≤ 10 Ω·mm', pm(t.rc_ohm_mm, t.rc_err, 2) + ' Ω·mm', t.pass, r.tlm)}
+      ${row(`Threshold matching, σ(V_T) bound of the 4/2 FET ≤ ${f0(m.limit_mv)} mV`, `σ ${f0(m.s_mv)}, bound ${f0(m.upper_mv)} mV`, m.pass, r.matching)}
+      ${row(`Mobility of the 16/2 FET, model ${e.mu_model} cm²/V·s`, pm(e.mu, e.mu_err, 1), e.mu_pass, r.mu)}
+      ${row(`Threshold, model ${e.vt_model} V`, pm(e.vt, e.vt_err, 3) + ' V', e.vt_pass, r.vt)}
+      ${row('<b>Gate: all pass</b>', '', g.verdict === 'go', r.gate)}</table></div>
+      <h3>Degraded twins: one process fault each, must fail</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Fault</th><th>Measured</th><th></th><th>Faulty runs passing</th></tr>
+      ${row('Residue under the gold contacts', pm(b.tlm.rc_ohm_mm, b.tlm.rc_err, 1) + ' Ω·mm', b.tlm.pass, r.degraded.tlm, true)}
+      ${row('Patchy hydrogen termination', `bound ${f0(b.matching.upper_mv)} mV`, b.matching.pass, r.degraded.matching, true)}
+      ${row(`Al₂O₃ ${b.extraction.tox_nm} nm thick, analysis assumes 30`, pm(b.extraction.mu, b.extraction.mu_err, 1) + ' cm²/V·s', b.extraction.mu_pass && b.extraction.vt_pass, r.degraded.extraction, true)}</table></div>
+      <p class="src">Parts US$${g.bill.low.toLocaleString('en-US')} to ${g.bill.high.toLocaleString('en-US')} (estimates; the curve tracer and the photoelectric readout chain are priced in the Atlas, by the closest listed tool or partly). Illustrative inputs; limits are ADAMAS targets from traveler steps S08 and S17. The extraction uses the contact resistance the TLM measured, so those checks are correlated. Rates over ${r.runs} simulated runs. Hot operation, breakdown, on/off ratio and ring oscillators have no criterion yet.</p>`; }
+  else if (sel === 'P5') { const g = D.p5, y = g.yield, q = g.pairs, e = g.bell, b = g.degraded, r = g.pass_rates, pc = v => (100 * v).toFixed(1) + ' %';
+    const fx = (v, d) => v === null || v === undefined ? '—' : v.toFixed(d);
+    const row = (txt, fit, ok, rate, caught) => `<tr><td>${txt}</td><td class="n">${fit}</td><td>${V(caught ? !ok : ok, caught ? (ok ? 'passed' : 'caught') : (ok ? 'pass' : 'fail'))}</td><td class="n">${rate === null || rate === undefined ? '—' : pc(rate)}</td></tr>`;
+    const bell = x => x.f === null ? 'not measured (no pair)' : `F ${fx(x.f, 3)} ± ${fx(x.f_err, 3)}`;
+    right = `<h3 style="margin-top:0">Gate, simulated ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Check</th><th>Measured</th><th></th><th>Correct runs passing</th></tr>
+      ${row(`Conversion yield, lower bound ≥ ${fx(100 * y.limit, 1)} % (S07)`, `${fx(100 * y.eta, 2)} %, bound ${fx(100 * y.eta_lower, 2)} %`, y.pass, r.yield)}
+      ${row('Coupled pairs (5 to 120 kHz), found vs predicted', `${q.found} found, ${fx(q.predicted, 1)} ± ${fx(q.predicted_err, 1)}`, q.pass, r.pairs)}
+      ${row('Bell fidelity, F − kσ > 1/2', bell(e), e.pass, r.bell)}
+      ${row('<b>Gate: all pass</b>', '', g.verdict === 'go', r.gate)}</table></div>
+      <h3>Degraded twins: one fault each, must fail</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Fault</th><th>Measured</th><th></th><th>Faulty runs passing</th></tr>
+      ${row('Surface etched during the anneal', `${fx(100 * b.yield.eta, 2)} %, bound ${fx(100 * b.yield.eta_lower, 2)} %`, b.yield.pass, r.degraded.yield, true)}
+      ${row(`Apertures ${b.pairs.aperture_nm} nm, over-developed`, `${b.pairs.found} found, ${fx(b.pairs.predicted, 1)} predicted`, b.pairs.pass, r.degraded.pairs, true)}
+      ${row('Uncoupled "pair": classical correlations only', bell(b.bell), b.bell.pass, r.degraded.bell, true)}</table></div>
+      <p class="src">Parts US$${g.bill.low.toLocaleString('en-US')} to ${g.bill.high.toLocaleString('en-US')} (estimates; the annealing furnace and secondary-ion mass spectrometry (SIMS) are priced in the Atlas by hourly rates). Sourced: yield put in (about 1 % [pezzagna2010]; the 0.5 % limit is an ADAMAS target, S07) and fidelity put in (0.67 [dolde2013]); everything else illustrative. Rates over ${r.runs} simulated runs. The Bell twin sits exactly at 1/2, so it passes at about the one-sided rate the check allows.</p>`; }
+  else if (sel === 'P6') { const g = D.p6, c = g.coherence, d = g.drive, q = g.repetition, b = g.degraded, r = g.pass_rates, pc = v => (100 * v).toFixed(1) + ' %';
+    const fx = (v, n) => v === null || v === undefined ? '—' : v.toFixed(n);
+    const row = (txt, fit, ok, rate, caught) => `<tr><td>${txt}</td><td class="n">${fit}</td><td>${V(caught ? !ok : ok, caught ? (ok ? 'passed' : 'caught') : (ok ? 'pass' : 'fail'))}</td><td class="n">${rate === null || rate === undefined ? '—' : pc(rate)}</td></tr>`;
+    right = `<h3 style="margin-top:0">Gate, simulated ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Check</th><th>Measured</th><th></th><th>Correct runs passing</th></tr>
+      ${row(`Coherence kept through bonding, T₂ ratio bound ≥ ${fx(c.limit, 1)}`, `R ${fx(c.ratio, 3)} ± ${fx(c.ratio_err, 3)}`, c.pass, r.coherence)}
+      ${row(`On-chip drive within ${d.tol === null || d.tol === undefined ? '—' : fx(100 * d.tol, 0)} % of ${fx(d.design, 0)} MHz`, `${fx(d.rabi_mhz, 3)} ± ${fx(d.rabi_err, 3)} MHz`, d.pass, r.drive)}
+      ${row(`Repetition-code gain at p = ${fx(q.p, 2)}`, `${fx(q.gain, 3)} ± ${fx(q.gain_err, 3)}`, q.pass, r.repetition)}
+      ${row('<b>Gate: all pass</b>', '', g.verdict === 'go', r.gate)}</table></div>
+      <h3>Degraded twins: one fault each, must fail</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Fault</th><th>Measured</th><th></th><th>Faulty runs passing</th></tr>
+      ${row('Bond damage halves T₂', `R ${fx(b.coherence.ratio, 3)}, bound ${fx(b.coherence.ratio_lower, 3)}`, b.coherence.pass, r.degraded.coherence, true)}
+      ${row('Driver at half current', `${fx(b.drive.rabi_mhz, 3)} MHz`, b.drive.pass, r.degraded.drive, true)}
+      ${row('Drive crosstalk spoils the encoding', `gain ${fx(b.repetition.gain, 3)}`, b.repetition.pass, r.degraded.repetition, true)}</table></div>
+      ${r.at_limit ? `<p class="src">True value exactly on each limit: wrong passes ${pc(r.at_limit.coherence)}, ${pc(r.at_limit.drive)} and ${pc(r.at_limit.repetition)} (k allows ${fx(100 * (1 - 0.95 ** (1 / 3)), 1)} %).</p>` : ''}
+      <p class="src">Not priced: no sourced price for the multi-project wafer shuttle or bonding yet. Illustrative inputs; the 10 MHz design and its tolerance are ADAMAS design values (device-library entry QDL-27), the T₂ limit an ADAMAS target, error injection as in [waldherr2014]. CMOS-driven NV magnetometers are demonstrated [kim2019cmos] [ibrahim2021]; driving a qubit register through one is proposed. Rates over ${r.runs} simulated runs.</p>`; }
+  else if (sel === 'P7') { const g = D.p7, s = g.spc, y = g.yield, b = g.degraded, r = g.pass_rates, pc = v => v === null || v === undefined ? '—' : (100 * v).toFixed(1) + ' %';
+    const fx = (v, n) => v === null || v === undefined ? '—' : v.toFixed(n);
+    const row = (txt, fit, ok, rate, caught) => `<tr><td>${txt}</td><td class="n">${fit}</td><td>${V(caught ? !ok : ok, caught ? (ok ? 'passed' : 'caught') : (ok ? 'pass' : 'fail'))}</td><td class="n">${pc(rate)}</td></tr>`;
+    const gd = (g.good_dies || []).map(t => `<tr><td class="n">${fx(t.area_mm2, 0)}</td><td class="n">${t.gross}</td><td class="n">${pc(t.yield)}</td><td class="n">${fx(t.good, 0)}</td></tr>`).join('');
+    right = `<h3 style="margin-top:0">Gate, simulated ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Check</th><th>Measured</th><th></th><th>Correct runs passing</th></tr>
+      ${row(`Process in control: ${s.n_monitor ?? '—'} phase II wafers judged against limits ${fx(s.lcl, 2)} to ${fx(s.ucl, 2)} Ω·mm`, `${(s.out_of_control || []).length} outside`, s.pass, r.spc)}
+      ${row('Product yield explained by monitor-wafer defect density (Murphy)', `${pc(y.y_meas)} vs ${pc(y.y_pred)}`, y.pass, r.yield)}
+      ${row('<b>Gate: all pass</b>', '', g.verdict === 'go', r.gate)}</table></div>
+      <h3>Degraded twins: one fault each, must fail</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Fault</th><th>Measured</th><th></th><th>Faulty runs passing</th></tr>
+      ${row(`Contact residue from wafer ${b.spc.shift_wafer ?? '—'}`, `first alarm at wafer ${b.spc.first_alarm ?? '—'}`, b.spc.pass, r.degraded.spc, true)}
+      ${row('Edge ring of non-uniform growth', `${pc(b.yield.y_meas)} vs ${pc(b.yield.y_pred)}`, b.yield.pass, r.degraded.yield, true)}</table></div>
+      <h3>Good dies per 2-inch wafer at D₀ = ${fx(y.d0_cm2, 2)} cm⁻²</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Die area (mm²)</th><th>Gross</th><th>Yield</th><th>Good</th></tr>${gd}</table></div>
+      <p class="src">Not priced per die: no sourced wafer cost yet. Illustrative inputs except the 2-inch wafer [kim2021], the 3 mm monitor die and P4's contact resistance. Control chart after [shewhart1931]; yield model [murphy1964]. Rates over ${r.runs} simulated runs.</p>`; }
+  else if (sel === 'P8') { const g = D.p8 || {}, rows = g.rows || [], apps = g.apps || [], b = g.degraded || {};
+    const fx = (v, n) => v === null || v === undefined ? '—' : v.toFixed(n);
+    const rng = c => !c ? '' : (c.point || c.p10 === c.p90 ? fx(c.p50, 2) + ' (point)' : `${fx(c.p10, 2)}–${fx(c.p90, 2)}`);
+    const body = apps.map((a, i) => { const r = rows[i] || {}; return `<tr><td>${esc(a.name)}</td><td class="n">${a.computed ? rng(r.computed) : (a.cited ? 'cited' : '—')}</td><td>${esc(a.claim)}${a.computed && (a.claim === 'beats' || a.claim === 'does not beat') ? ' (simulated)' : ''}</td><td class="n">${a.trl} / ${r.cap ?? '—'}</td><td>${V(!!r.pass, r.pass ? 'pass' : 'fail')}</td></tr>`; }).join('');
+    const tw = (lab, t) => `<tr><td>${lab}</td><td>${V(!(t && t.pass), t && t.pass ? 'passed' : 'rejected')}</td></tr>`;
+    right = `<h3 style="margin-top:0">Evidence ledger ${V(g.verdict === 'go', g.verdict)}</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Application</th><th>Ratio (above 1 favours diamond)</th><th>Claim</th><th>TRL / cap</th><th>Rules</th></tr>${body}</table></div>
+      <p class="src">Power switch (simulated, idealized bulk-doped drift): diamond loses to SiC at 300 K and wins only with both at 523 K, SiC's package ceiling; the median crosses 1 at ${fx(g.crossover_p50_k, 0)} K. Against SiC cooled to 373 K it is undecided, and the best demonstrated diamond device still loses hot (ratio ${fx(g.measured_ratio_hot, 2)}).</p>
+      <h3>Inflated claims: each must be rejected</h3><div style="overflow-x:auto"><table class="tests"><tr><th>Twin</th><th></th></tr>
+      ${tw('300 K inverter switch "beats" SiC', b.hidden_loss)}${tw('NV magnetometer at TRL 6', b.inflated_trl)}${tw('RF amplifier "beats" GaN, no comparison', b.unsupported_win)}${tw('Heat spreader "beats" SiC from point values', b.point_value_win)}${tw('Detector "beats" silicon, citation the wrong way', b.wrong_way_citation)}</table></div>
+      <p class="src">Claims and readiness levels are this repository's judgment; rules R1 to R3 check them against the evidence. TRL scale [mankins1995]. Not priced.</p>`; }
   else right = `<h3 style="margin-top:0">Outline ${V(null, 'not yet written')}</h3><p style="color:var(--mute)">This phase is written when its machines, prices, facility needs, and pass/fail criteria have sources. Why it waits: <a href="https://github.com/Normansrule/adamas-diamond-framework/blob/main/docs/STATUS.md">STATUS.md</a>.</p>`;
   const doc = D.docs[sel];
   $('detail').innerHTML = `<div><h2 style="margin:0 0 10px;font-size:26px">${p.id} · ${esc(p.name)}</h2><dl><dt>Goal</dt><dd>${esc(p.goal)}</dd><dt>Budget</dt><dd>${esc(p.budget)}</dd>
@@ -138,4 +229,25 @@ function batch(total) {
 $('go').onclick = () => batch(200); $('one').onclick = () => batch(1); $('clear').onclick = () => { if (busy) return; runs = []; drawHist(); drawRun(null); kpis(); $('runHud').textContent = 'The latest run'; };
 addEventListener('resize', () => { drawHist(); drawRun(runs[runs.length - 1]); });
 drawHist(); kpis();
+// ---- Machines and Facilities Atlas ----
+const AT = D.atlas || { rows: [], summary: { by_phase: {}, keys: [] }, facility: {}, access: {} };
+const num = v => v.toLocaleString('en-US', Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (c, v) => (c === 'USD' ? 'US$' + num(v) : num(v) + ' ' + c);
+function atPrice(x) {
+  if (x.kind === 'sourced') return (x.substitute ? '<b>Closest listed tool, not the same:</b> ' : '') + x.quotes.map(q => `${esc(q.listed_as)}: ${Object.entries(q.prices).map(([k, v]) => `${money(q.currency, v)} ${esc(k)}`).join(', ')} per ${esc(q.unit)} [${esc(q.key)}]${q.note ? ` <span class="mute">(${esc(q.note)})</span>` : ''}`).join('<br>') + (x.partial ? `<br><b>Not priced:</b> ${esc(x.partial)}` : '');
+  if (x.kind === 'estimate') return `US$${x.estimate.usd_low.toLocaleString('en-US')} to ${x.estimate.usd_high.toLocaleString('en-US')} <span class="mute">(estimate: ${esc(x.estimate.from.join(', '))})</span>`;
+  if (x.kind === 'no cost') return `<span class="mute">no cost: ${esc(x.reason)}</span>`;
+  if (x.kind === 'included') return `in ${esc(x.within)} <span class="mute">(${esc(x.reason)})</span>`;
+  return `<span class="mute">${esc(x.reason)}</span>`;
+}
+Object.keys(AT.summary.by_phase).forEach(ph => { const o = document.createElement('option'); o.value = o.textContent = ph; $('atPhase').appendChild(o); });
+function atlasTable() {
+  const ph = $('atPhase').value, kd = $('atKind').value;
+  const rows = AT.rows.filter(x => (!ph || x.phases.includes(ph)) && (!kd || x.kind === kd));
+  const cnt = k => rows.filter(x => x.kind === k).length;
+  $('atKpis').innerHTML = (AT.kinds || ['sourced', 'estimate', 'included', 'no cost', 'unpriced']).map(k => `<div class="kpi"><b>${cnt(k)}</b><span>${k}</span></div>`).join('');
+  $('atTable').innerHTML = `<thead><tr><th>ID</th><th>Machine</th><th>Facility</th><th>Phases</th><th>Kind</th><th>Price</th></tr></thead><tbody>${rows.length ? '' : '<tr><td colspan="6" class="mute">No machines of this kind.</td></tr>'}${rows.map(x => `<tr><td>${esc(x.id)}</td><td>${esc(x.tool)}</td><td>${esc((AT.facility[x.facility] || '').split(',')[0])}<br><span class="mute">${esc(AT.access[x.access] || '')}</span></td><td>${esc(x.phases.join(', ')) || '—'}</td><td>${esc(x.kind)}</td><td>${atPrice(x)}</td></tr>`).join('')}</tbody>`;
+  $('atSrc').textContent = `Sourced pages read on ${(AT.read_dates || []).join(' or ') || '—'} (each source's date is in docs/build/ATLAS.md); rates and list prices change. Python reference: adamas.atlas_prices; written page: docs/build/ATLAS.md. Sources: ${AT.summary.keys.map(k => '[' + k + ']').join(' ')}`;
+}
+$('atPhase').onchange = atlasTable; $('atKind').onchange = atlasTable; atlasTable();
 </script></body></html>

@@ -265,6 +265,106 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.57.0 (layer thicknesses on the blueprint)
+
+Every thickness on sheet 2 is read from the traveler text (`adamas.traveler`), not typed in, and a test checks it against that text and its sources. Values the traveler gives only as examples are labeled so, and layers it gives no thickness for say so. The one new number, the 17 nm by which the implant depth bound (mean plus three straggles) stays inside the cap, is computed from the S06 implant rule and the S03 cap thickness; channeling tails are not modeled. The drawing is still not to scale.
+
+### Status after v0.56.0 (a blueprint of the qubit tile)
+
+The blueprint is a schematic and says so on every sheet (NOT TO SCALE in the header and the title block). It adds no numbers of its own: each block's status, temperature and key number are read from the Device Library, and the two dimensions are computed by tested code with their method printed. The photonic link is drawn as cryogenic only; the room-temperature links are dashed boxes badged proposed, and the dark-spin chain is a faded wire tagged [P]. The review before release corrected the drawing: red light now goes to the photodiode and photocurrent to an amplifier, RF drive reaches the nuclei, every cell is served by its reset, electrodes and collector, the gate-voltage driver and amplifier are marked as ADAMAS design instead of borrowing the chiplet's demonstrated badge, the packaged sensor module is no longer listed as a tile part, the NV depth is measured from the diamond surface with its energies read from traveler step S06 and its source [pezzagna2010], and the NVs sit beside the gold line rather than under it. The page says that a demonstrated badge means the part was shown on its own and that the whole tile has not been built.
+
+### Status after v0.55.0 (real pulses and composite pulses)
+
+The fidelities are simulated with exact rotations and no decay; the ε² and ε⁶ scalings are checked numerically and BB1's lack of gain against detuning is tested and stated. The error sizes are illustrative. The release says nothing about the gate fidelity of real NV hardware.
+
+### Status after v0.54.0 (a fuller Qubit Lab)
+
+The lab's relaxation, light and shots are simulated: each spin follows the exact Bloch equations (checked against the Lindblad equation, now including the pumping term), and the echo's e^(−τ/T₂) decay is checked against the closed form. The pumping rate is illustrative and the shots are ideal; both are labeled in the lab and in STATUS. Nothing here is a measurement.
+
+### Status after v0.53.0 (qubits on the Bloch sphere)
+
+Every Bloch-sphere picture is simulated from exact solutions: the Bloch equations agree with the Lindblad master equation to 1e-10 on random inputs, and |r|² + C² = 1 is checked on 50 random pure states. Only T₁, T₂ (cited), the thermal z (computed) and the pumped z (simulated by `adamas.photophysics`) are physical inputs; all pulse and detuning values in the scenes are illustrative and say so. The scenes show what one spin or one pair does; they make no claim about gate fidelity or about how NV qubits compare with superconducting qubits.
+
+### Status after v0.52.0 (small drifts in the pilot line)
+
+The CUSUM and EWMA comparison is simulated, with thresholds calibrated by simulation rather than taken from published tables, so all three charts share one false-alarm rate. It shows that charts with memory catch a small drift more often; it does not show that a 1σ drift is the one that matters for a diamond line. page1954 and roberts1959 are entered by hand (status K) until `make verify` runs.
+
+### Status after v0.51.0 (clustered killer defects)
+
+The negative-binomial result is simulated with illustrative inputs (α = 0.5, a 10 mm die); it shows that the yield model must be chosen from the measured spread of defect counts, not that diamond defects cluster with this α. The 98.5 % agreement rate is over 200 simulated lines with a target coverage of 97.47 % per check, within the run-to-run uncertainty.
+
+### Status after v0.50.0 (error correction against both error types)
+
+The nine-qubit code's failure probability is a closed-form result checked by exhaustive decoding, labeled simulated. The 0.079 break-even holds only for the stated noise model (independent bit and phase flips of equal probability, perfect gates); it is not a threshold for NV hardware, and no nine-qubit code on room-temperature NV registers is claimed.
+
+### Status after v0.49.0 (Fab Journey photos)
+
+A photo is shown only with a license read from Wikimedia Commons by code, never one typed from a search result. The build container cannot reach Commons, so this release ships the fetcher, its license filter and its tests, and the page rendering (checked with a stand-in image that was removed before commit); the photos arrive when `make photos` runs on a machine that can reach Commons. Until then every step says no open photo is logged, as before. Captions say when a photo shows a related tool rather than the diamond process itself (S03, S19).
+
+### Status after v0.48.0 (last machines priced)
+
+A price in the Atlas is a published figure, never a quote estimated by this repository. For the five machines that had none, the only published figures are marketplace listings (growth machines and high-pressure high-temperature (HPHT) plates), a substrate whose growth method is not stated, general femtosecond laser time, and a magnetometer rental. Each is labeled for what it is: marketplace listings say so and that the supplier is not named; stand-ins are marked as the closest listed tool; the navigation test lists what is not priced. A free map is noted in text rather than entered as a zero price.
+
+### Status after v0.47.0 (open items closed)
+
+v0.47.0 changes no model; it re-reads sources. Values that came from preprints are labeled reported, never demonstrated, and the two device numbers it fills carry their conditions (one NV in HPHT diamond under bias; a 0.54 µm pixel over a 46 µm field). A preprint's published version replaces it only where a page printed the journal and volume (and the article number or pages where printed; the mccloskey2024 article number is still open), and a route whose numbers were read from the preprint says so; DOIs are left to `make apply-verify`. Where a source still states nothing (a maser anneal, an undercut time, a commercial kerf), the text says "not stated" rather than estimating. One route changed meaning: the microchiplet array (R26) is now marked cryogenic because its measurements were made below 4 K.
+
+### Status after v0.46.0 (Step Services)
+
+v0.46.0 gives every traveler step at least one route that performs it; S11E's only route is a retrofit, and its level comes from the paper the step itself cites. The rule from v0.45.0 stays: a route raises a step's level only if it performs that step, and a test checks that each route's steps belong to its stage. "In production" is used only where a vendor states diamond (Raman and photoluminescence mapping, an NV quality-control service, a cutter for single-crystal diamond); the independent review removed gold metallization of customer diamond from S09 (the stack is not stated and S09 needs gold directly on the hydrogen-terminated surface), took Pt/Au and Ti/Pt/Au contacts off S09, and moved a datasheet off S01; general tools that do not state diamond (a maskless aligner, a hot chuck) are retrofits. Company statements without numbers are marked, research groups are named by their authors rather than affiliations the sources did not state, and safety notes point to institutional training (perchloric acid). Facts the research could not confirm were left out, among them an ALD or annealing service for diamond, a probe-station model used at 400 °C, and kerf numbers for a commercial cutter.
+
+### Status after v0.45.0 (Retrofit Map)
+
+The Retrofit Map separates three things that are easy to blur: a process sold today for diamond, a process shown once on diamond in a paper, and a mature silicon or silicon carbide process that has not been run on diamond. Only the first two are labeled as real; the third is a proposal of this repository. Company statements without a paper (three-inch and 200 mm wafers, a CMP service's roughness, a plasma tool's roughness) are marked as such in the text, and a test fails if the marking is dropped. Products are tied to the device type they show is possible and are never compared with superconducting or other qubits; the two-qubit room-temperature accelerator is reported with its qubit count. Facts that the research could not confirm were left out (for example a magnetometer launch page that does not name NV is listed as 'NV not named', and a hyperpolarization product that uses parahydrogen rather than NV was excluded). The independent review found that mapping whole stages to steps inflated step maturity (heat spreaders made the packaging step look in production); each route now lists the steps it performs and a test checks it. It also found a wrong route cross-reference, citations printed twice, a magnetometer badge resting on a material, affiliations and a launch date beyond the sources, and missing acronym expansions; all were fixed, and tests now check cross-references and duplicate citations.
+
+### Status after v0.44.0 (traveler parameters; CI green)
+
+Continuous integration had failed on every branch since v0.35.0, on Python 3.10 only: a generated page printed a floating-point round-off (about 6 × 10⁻¹⁶) whose last digit differs between numerical library builds, so the test that the page matches its generator failed. Pages now print only numbers that are stable across platforms; this one states the tested bound (below 10⁻¹²). The fix was reproduced on Python 3.10 with the library versions CI installs before it was pushed. Four step sheets gain parameters read from their sources; where only a review by the same author could be read (the p-i-n diode), the step cites the review for what it states and keeps the rest marked to source.
+
+### Status after v0.43.0 (Atlas prices for most of the rest)
+
+The Atlas now prices 33 of 60 machines from published pages (was 22), and only 5 are unpriced (was 16): the MPCVD reactor, HPHT press and heteroepitaxy stack (no maker publishes a price), laser writing of vacancies (no service exists) and the navigation test vehicle. Nothing was estimated to fill a gap. Where the published tool is not the diamond tool (femtosecond laser machining of glass and sapphire for diamond cutting, sample polishers and a chemical-mechanical polisher not stated for diamond, for diamond polishing, photoluminescence spectrometers for photoluminescence mapping, a general microscope for a polarizing one, a curve tracer listed for packaged discrete devices), the row says "closest listed tool, not the same". Where a price covers only part of a machine, the row names what is left out, so no reader takes a power meter for a power analyzer, a lock-in price for the whole readout chain or a gamma rate for proton time. Store prices from resellers are labeled as such, and every source lists both the date it states and the date it was read. The University of Washington Molecular Analysis Facility page no longer shows its 1 September 2023 date and now also lists rates from 1 January 2027; the current values used here are unchanged.
+
+### Status after v0.42.0 (device numbers confirmed)
+
+Seven device figures of merit move from "to confirm" to values read from the papers, each with its conditions (ensemble or single NV, field, volume, bandwidth). Two do not, and say why instead of borrowing a number from a review: the electrolytic-gate paper reports a charge-state shift but no NV⁻ fraction, and the quantum diamond microscope review gives no per-pixel figure in the parts read. A test pins every confirmed value to its paper.
+
+### Status after v0.41.0 (traveler extension steps)
+
+No device page shows a missing build step any more: the eleven extra steps are written as step sheets, and code checks that each parameter cites a paper or is an ADAMAS rule. The evidence label is the step's own: of the eleven, seven were done at room temperature in the cited work, one (the microring cavity) needs cryogenic operation, and three (spin chains, optomechanical membrane, ferromagnet bus) are proposals with no fabricated device; the ferromagnet proposal runs at 0.1 K, and its row says so. Where the paper read did not give a parameter (p-i-n doping levels, tip mounting, nanodiamond size, the maser diamond's irradiation), the sheet says *to source* rather than filling it in.
+
+### Status after v0.40.0 (Machines and Facilities Atlas)
+
+The Atlas closes most of the long-open "Atlas prices" item without inventing a number: 22 machines carry prices read from published rate sheets and store pages (each a reference with the date read), 20 carry the experiment parts-list estimates, labeled as such, 1 is included in another machine's line, 1 costs nothing (open-source software), and 16 are unpriced with a stated reason. A test fails if a machine has no price kind or two, if a sourced price cites a reference that is not in the database as fetched, or if an estimate does not match its parts list. Where the published tool is not the Atlas tool (a probe station without analyzer, a research implanter for the low-energy ¹⁵N implanter, rapid thermal anneal for the high-vacuum furnace, time-of-flight for dynamic SIMS, a wafer bonder for a die bonder), the row and the phase pages say "closest listed tool, not the same". A golden test pins every sourced number, so a change must be re-checked against its page. Rates come mostly from one university, so they are examples, not ranges; [STATUS.md](STATUS.md) lists what is left.
+
+### Status after v0.39.0 (build phase P8)
+
+P8 (frontier) completes the build program as an evidence ledger. Every win it claims is backed by a comparison computed over sourced parameter ranges or by a cited measurement, and code rejects claims that contradict a decisive comparison, wins without evidence, and readiness levels above what the evidence allows; three inflated-claim twins check each rule. The ledger reports that an idealized bulk-doped diamond switch loses to silicon carbide at room temperature and wins only with both at silicon carbide's 250 °C ceiling; that win is computed for an undemonstrated device, is undecided against cooled silicon carbide, and the demonstrated diamond device still loses. Five twins check the rules, including point values used as proof and citations pointing the wrong way. Open items are in [STATUS.md](STATUS.md).
+
+### Status after v0.38.0 (build phase P7)
+
+P7 (pilot line) is written with two code-evaluated checks (process in statistical control, yield explained by killer defects). The wafer size is sourced [kim2021], the chart follows [shewhart1931] with limits widened and stated, and the yield model is [murphy1964], which the simulation reproduces exactly (formula checked by quadrature, sampler by Monte Carlo); D₀ comes from separate defect-monitor wafers so the yield check is not circular; every other input is labeled illustrative; each check has a degraded twin that must fail. The product question is answered only as good dies per wafer: no price is sourced, so no product is called profitable. Open items are in [STATUS.md](STATUS.md).
+
+### Status after v0.37.0 (build phase P6)
+
+P6 (integration) is written with three code-evaluated checks (coherence kept through bonding, on-chip drive, repetition-code gain). The drive criterion is an ADAMAS design value from QDL-27, the logical error rate from [shor1995] and the protocol from [waldherr2014]; every other input is labeled illustrative or an ADAMAS target; each check has a degraded twin that must fail. The code's break-even error rate is computed and tested, and the page states that the code helps only above it. Each check's wrong-pass rate with the truth on its limit is simulated and tested against what k allows. The phase is not priced. Open items are in [STATUS.md](STATUS.md).
+
+### Status after v0.36.0 (build phase P5)
+
+P5 (placement) is written with three code-evaluated checks (conversion yield, coupled pairs, Bell fidelity). The yield, its limit and the fidelity put in are sourced; every other input is labeled illustrative; each check has a degraded twin that must fail. The Bell threshold of 1/2 and the parity estimator are checked by tests rather than asserted. The coherence-limited budget's known discrepancy with the published 0.67 is carried, not resolved. Open items are in [STATUS.md](STATUS.md).
+
+### Status after v0.35.0 (Entanglement Lab)
+
+The request to communicate "purely through entanglement" is answered as impossible, with the no-communication theorem [ghirardi1980] checked by code rather than asserted. Teleportation and entanglement-based key distribution are presented with their classical channel; every NV network experiment cited is labeled cryogenic; the room-temperature memory idea is labeled proposed. The six new references await Crossref verification ([STATUS.md](STATUS.md)).
+
+### Status after v0.34.0 (build phase P4)
+
+P4 (devices) is written with four code-evaluated checks on the PDK-0 monitor die (contact resistance, threshold matching, mobility, threshold), limits taken from traveler steps S08 and S17, every input labeled illustrative, and a degraded twin per test that must fail. Open items are in [STATUS.md](STATUS.md).
+
+### Status after v0.33.0 (build phase P3)
+
+P3 (single NV) is written with three code-evaluated tests (antibunching, the ¹⁴N hyperfine triplet, nuclear-spin Rabi). Every input except the hyperfine constant is labeled illustrative, each test has a degraded twin that must fail, and the gate is designed so a correct setup passes at least 95 % of the time (checked over 400 simulated runs in docs/build/P3_single_nv.md). Open items are in [STATUS.md](STATUS.md).
+
 ### Status after v0.31.0 (Quantum Device Library review)
 
 A Grill Me review of the device mapping before the Quantum Device Library (docs/devices) corrected six points, each now enforced by tests/test_qdl.py: the "transistor" analogy covers two different devices (the electron-nuclear conditional gate, CNOT 0.9992 [xie2023], and the NV-NV dipolar coupler); the coupler's Bell fidelity (0.824 [dolde2014]) and gate fidelity (0.960 ± 0.025 [joas2025]) are different metrics and are kept in separate fields; the microwave line is classical, and the proposed quantum wire is the dark-spin bus [yao2012]; the photonic link is cryogenic only (zero-phonon fraction about 0.03 at room temperature [faraon2011]); readout gains nuclear single-shot readout at room temperature (0.96 in 120 ms [dreau2013]); the "resistor" analogy names both the 50 Ω termination and optical reset. Superconducting qubits are cited at their operating temperature (below 20 mK [krinner2019]) wherever a comparison could be read. Numbers still to confirm from their papers and build steps missing from the traveler are listed in [STATUS.md](STATUS.md).

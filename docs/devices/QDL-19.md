@@ -29,11 +29,11 @@ None.
 
 | Figure of merit | Current | Label and conditions | Target | Basis |
 |---|---|---|---|---|
-| Field sensitivity per pixel | to confirm | Per-pixel sensitivity: confirm from the paper [levine2019] | — |  |
+| Field sensitivity per pixel | 12.8 nT/√Hz | reported: Mean per-pixel sensitivity 12.8 nT/√Hz with 0.54 × 0.54 µm² pixels over a 46 × 46 µm² field of view (preprint; temperature not restated in the part read) [oh2023] | — |  |
 
 ## How to build it
 
-Traveler variant: `sensor` (docs/process/TRAVELER.md). Steps marked **missing** are not in the traveler yet (docs/STATUS.md).
+Traveler variant: `sensor` (docs/process/TRAVELER.md). Extension steps are written in the traveler's extension section; steps marked **missing** are not in the traveler yet (docs/STATUS.md).
 
 | Step | What | Max °C | Notes |
 |---|---|---|---|

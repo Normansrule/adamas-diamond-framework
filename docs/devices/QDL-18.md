@@ -31,11 +31,11 @@ None.
 
 | Figure of merit | Current | Label and conditions | Target | Basis |
 |---|---|---|---|---|
-| Spectral resolution | to confirm | Chemical-shift resolution: confirm from the paper [glenn2018] | — |  |
+| Spectral resolution | 3 Hz | demonstrated: NV ensemble, 88 mT, thermally polarized liquid, about 1 pL nominal sample volume, half the signal from about 30 pL; 2.8 Hz proton linewidth with refocusing [glenn2018] | — |  |
 
 ## How to build it
 
-Traveler variant: `sensor` (docs/process/TRAVELER.md). Steps marked **missing** are not in the traveler yet (docs/STATUS.md).
+Traveler variant: `sensor` (docs/process/TRAVELER.md). Extension steps are written in the traveler's extension section; steps marked **missing** are not in the traveler yet (docs/STATUS.md).
 
 | Step | What | Max °C | Notes |
 |---|---|---|---|

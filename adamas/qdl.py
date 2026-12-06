@@ -32,6 +32,7 @@ import copy
 import functools
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -424,10 +425,10 @@ DEVICES = [
           "r_max": _fom("Largest spacing for a 0.99 coherence-limited gate", "nm", "higher", None,
                         _tgt(r_max_nm(), "From ν = 52 MHz nm³/r³ and T₂ = 1.8 ms [balasubramanian2009], single-spin exponential bound; the two-spin stretched-echo model (adamas.gate_budget) allows wider spacings", "adamas.qdl.r_max_nm"))},
   "route": {"variant": "qubit", "steps": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S13", "S16", "S18", "S19"],
-            "overrides": {"S06": "Two apertures 10 to 15 nm apart, or one aperture with a dose that leaves two NVs inside (adamas.coupling.pair_yield).",
+            "overrides": {"S06": "One aperture with a dose that leaves about two NVs inside; their spacing is set by chance within the aperture and the implant straggle, so pairs inside the coupling horizon are found afterwards by double electron-electron resonance (S18). Separate sites 10 nm apart are below the traveler's 20 to 50 nm apertures (two-site model: Fab Journey W7, adamas.coupling.pair_yield).",
                           "S18": "Find a coupled pair by double electron-electron resonance (DEER) and measure ν."},
             "extra": [], "atlas": ["M12", "M20", "M21", "M22", "M24", "M25", "M47", "M51"]},
-  "layers": ["Microwave line", "Two NVs 10 to 25 nm apart", "¹²C diamond"],
+  "layers": ["Microwave line", "Two coupled NVs (≤ 15.6 nm for a 0.99 bound)", "¹²C diamond"],
   "checks": [_chk("coupler", "Coupling strong enough for a 0.99 gate", {"r_nm": 10.0}, {"r_nm": 30.0},
                   "Placement error: the pair ends up 30 nm apart", "r_max from ν = 52 MHz nm³/r³ and T₂ = 1.8 ms [balasubramanian2009]")],
   "failures": ["Pair too far apart (placement)", "One NV in the wrong charge state", "Cannot address two NVs closer than the diffraction limit"],
@@ -504,7 +505,7 @@ DEVICES = [
   "gates": [], "entanglement": [],
   "use_cases": [_g("Raise the probability that both NVs of a pair start in NV⁻", "proposed", ["grotz2012"]),
                 _g("Electrically driven single-photon source", "demonstrated", ["mizuochi2012"])],
-  "fom": {"nv_minus": _fom("NV⁻ fraction under readout", "", "higher", _todo("NV⁻ fraction under electrical control: confirm from the paper", ["grotz2012"]),
+  "fom": {"nv_minus": _fom("NV⁻ fraction under electrical control", "", "higher", _cur(0.55, "reported", ["meniailava2025"], "Stable NV⁻ population of 0.55 to 0.6 on one NV in high-pressure high-temperature (HPHT) type IIa diamond at 5 to 20 V bias, room temperature (preprint); [grotz2012] states no fraction", bound="≥"),
                            _tgt(None, "As high as the gate budget needs (Machine Builder)"))},
   "route": {"variant": "qubit", "steps": ["S01", "S02", "S03", "S06", "S07", "S13", "S14", "S16", "S18"],
             "overrides": {"S14": "Gate electrodes over the NV region on the QELEC layer."},
@@ -548,10 +549,10 @@ DEVICES = [
                   "and waveguides guide it out, which shortens every readout. This raises the photons-per-repetition input of "
                   "the readout check (QDL-05)."),
   "status": {"label": "reported", "temperature_k": 300, "refs": ["babinec2010", "hadden2010", "riedel2017"],
-             "note": "Collection gains are reported at room temperature; the exact factor for each structure is to be confirmed."},
+             "note": "Collection gains are measured at room temperature; the factor depends on the structure (ten-fold flux for nanowires [babinec2010]). The status stays reported because the solid-immersion lens and waveguide gains are not confirmed here."},
   "gates": [], "entanglement": [],
   "use_cases": [_g("Faster readout in registers and sensors", "reported", ["babinec2010", "hadden2010"])],
-  "fom": {"gain": _fom("Collection gain over bulk", "×", "higher", _todo("Photon-collection gain of diamond nanowires: confirm from the paper", ["babinec2010"]), None)},
+  "fom": {"gain": _fom("Collection gain over bulk", "×", "higher", _cur(10, "demonstrated", ["babinec2010"], "photon flux of a single NV in a nanowire against bulk diamond, at ten times less pump power; room temperature"), None)},
   "route": {"variant": "qubit", "steps": ["S01", "S02", "S03", "S05", "S06", "S07", "S18"],
             "overrides": {},
             "extra": [{"after": "S07", "id": "X09a", "title": "Nanophotonic etch (nanopillars or waveguides)",
@@ -622,7 +623,7 @@ DEVICES = [
   "use_cases": [_g("Magnetic anomaly and current sensing", "demonstrated", ["barry2020"]),
                 _g("Teaching lab (experiments A1, A2, B2)", "demonstrated", ["sewani2020"])],
   "fom": {"gamma": _fom("Line shift per field", "MHz/mT", "higher", _cur(gamma_mhz_per_mt(), "reported", ["doherty2013"], "physical constant, g = 2.0028 (adamas.nv)", python="adamas.qdl.gamma_mhz_per_mt"), None),
-          "sens": _fom("Sensitivity", "T/√Hz", "lower", _todo("Ensemble sensitivity records: confirm from the paper", ["wolf2015", "barry2020"]), None)},
+          "sens": _fom("Sensitivity", "pT/√Hz", "lower", _cur(0.9, "demonstrated", ["wolf2015"], "NV ensemble of about 10¹¹ centres in 8.5 × 10⁻⁴ mm³, room temperature, photon-shot-noise limited"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18", "S19"],
             "overrides": {"S06": "High dose for an ensemble layer (traveler S06 [pezzagna2010]), or buy irradiated high-pressure high-temperature (HPHT) diamond (M31)."},
             "extra": [], "atlas": ["M30", "M31", "M32", "M33", "M34", "M35", "M36"]},
@@ -695,7 +696,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["casola2018", "rondin2014"], "note": ""},
   "gates": [_g("Single-qubit sensing sequences", "demonstrated", ["degen2017"])], "entanglement": [],
   "use_cases": [_g("Condensed-matter and data-storage imaging", "demonstrated", ["casola2018"])],
-  "fom": {"res": _fom("Spatial resolution", "nm", "lower", _todo("Tip spatial resolution: confirm from the paper", ["casola2018"]), None)},
+  "fom": {"res": _fom("Spatial resolution", "nm", "lower", _cur(20, "demonstrated", ["maletinsky2012"], "single NV in a diamond nanopillar scanning probe, room temperature; 'in the range of 20 nm'"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18"], "overrides": {"S06": "Shallow single NVs (2.5 keV)."},
             "extra": [{"after": "S07", "id": "X17a", "title": "Pillar tip etch and cantilever mount", "text": "Etch a pillar around the NV and attach it to a cantilever.",
                        "label": "reported", "refs": ["casola2018"], "atlas": ["M12", "M16", "M24"]}], "atlas": ["M24", "M47", "M49"]},
@@ -711,7 +712,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["staudacher2013", "mamin2013", "aslam2017", "glenn2018", "lovchinsky2016"], "note": ""},
   "gates": [_g("Dynamical-decoupling sensing sequences", "demonstrated", ["staudacher2013", "mamin2013"])], "entanglement": [],
   "use_cases": [_g("Chemistry of tiny samples", "demonstrated", ["glenn2018"]), _g("Single-protein detection", "demonstrated", ["lovchinsky2016"])],
-  "fom": {"res": _fom("Spectral resolution", "Hz", "lower", _todo("Chemical-shift resolution: confirm from the paper", ["glenn2018"]), None)},
+  "fom": {"res": _fom("Spectral resolution", "Hz", "lower", _cur(3, "demonstrated", ["glenn2018"], "NV ensemble, 88 mT, thermally polarized liquid, about 1 pL nominal sample volume, half the signal from about 30 pL; 2.8 Hz proton linewidth with refocusing"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18"], "overrides": {"S06": "Shallow NVs (2.5 keV, about 4 nm deep by adamas.coupling)."},
             "extra": [], "atlas": ["M20", "M22", "M47", "M51"]},
   "layers": ["Sample (liquid)", "Shallow NV layer", "Diamond"], "checks": [], "no_check": "No NMR model in the package yet.",
@@ -724,7 +725,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["levine2019", "turner2020", "lesage2013"], "note": ""},
   "gates": [], "entanglement": [],
   "use_cases": [_g("Failure analysis of integrated circuits", "demonstrated", ["turner2020"]), _g("Imaging magnetotactic bacteria", "demonstrated", ["lesage2013"])],
-  "fom": {"pix": _fom("Field sensitivity per pixel", "T/√Hz", "lower", _todo("Per-pixel sensitivity: confirm from the paper", ["levine2019"]), None)},
+  "fom": {"pix": _fom("Field sensitivity per pixel", "nT/√Hz", "lower", _cur(12.8, "reported", ["oh2023"], "Mean per-pixel sensitivity 12.8 nT/√Hz with 0.54 × 0.54 µm² pixels over a 46 × 46 µm² field of view (preprint; temperature not restated in the part read)"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18"], "overrides": {"S06": "Shallow dense ensemble layer."},
             "extra": [], "atlas": ["M20", "M22", "M38", "M43"]},
   "layers": ["Sample", "NV ensemble layer", "Diamond", "Camera optics"],
@@ -755,7 +756,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["barry2016"], "note": ""},
   "gates": [], "entanglement": [],
   "use_cases": [_g("Non-invasive neural recording", "demonstrated", ["barry2016"])],
-  "fom": {"sens": _fom("Sensitivity", "T/√Hz", "lower", _todo("Biomagnetic sensitivity: confirm from the paper", ["barry2016"]), None)},
+  "fom": {"sens": _fom("Sensitivity", "pT/√Hz", "lower", _cur(15, "demonstrated", ["barry2016"], "NV ensemble, ambient conditions, 13 × 200 × 2000 µm sensing volume, 4.0 kHz noise bandwidth; one action potential gives a signal-to-noise ratio of about 1.2; about 1.6 times worse below 40 µs time resolution", err=1), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18", "S19"], "overrides": {}, "extra": [], "atlas": ["M38", "M40", "M58"]},
   "layers": ["Tissue", "NV ensemble", "Diamond"],
   "checks": [_chk("detect", "Signal is detected", {"contrast": 0.012}, {"contrast": 0.0006}, "Twenty times less contrast (stray light)", "five-sigma convention (build program P1)")],
@@ -768,7 +769,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["london2013", "king2015", "ajoy2018"], "note": ""},
   "gates": [_g("Polarization transfer (electron to nuclei)", "demonstrated", ["london2013"])], "entanglement": [],
   "use_cases": [_g("Brighter agents for magnetic resonance imaging (MRI) and NMR", "proposed", ["ajoy2018"])],
-  "fom": {"gain": _fom("Signal enhancement over thermal", "×", "higher", _todo("Hyperpolarization enhancement: confirm from the paper", ["king2015"]), None)},
+  "fom": {"gain": _fom("Signal enhancement over thermal", "×", "higher", _cur(170000, "demonstrated", ["king2015"], "¹³C in a high-pressure high-temperature crystal at 420 mT, room temperature; bulk ¹³C polarization about 6 %"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18"], "overrides": {}, "extra": [], "atlas": ["M31", "M38", "M53"]},
   "layers": ["¹³C nuclei", "NV", "Diamond powder or crystal"], "checks": [], "no_check": "No polarization-transfer model in the package.",
   "failures": ["Spin diffusion barrier near the NV"], "open_problems": ["Transferring polarization to molecules outside the diamond"],
@@ -791,7 +792,7 @@ DEVICES = [
   "status": {"label": "demonstrated", "temperature_k": 300, "refs": ["dolde2011", "hsieh2019"], "note": ""},
   "gates": [], "entanglement": [],
   "use_cases": [_g("Electric-field sensing with a single NV", "demonstrated", ["dolde2011"]), _g("Materials at megabar pressure", "demonstrated", ["hsieh2019"])],
-  "fom": {"e": _fom("Electric-field sensitivity", "V/cm/√Hz", "lower", _todo("Electric-field sensitivity: confirm from the paper", ["dolde2011"]), None)},
+  "fom": {"e": _fom("Electric-field sensitivity", "V/cm/√Hz", "lower", _cur(140, "demonstrated", ["dolde2011"], "single NV, AC field, ambient conditions; equivalent to one elementary charge at 150 nm with 1 s of averaging"), None)},
   "route": {"variant": "sensor", "steps": ["S01", "S02", "S06", "S07", "S18"], "overrides": {"S06": "Shallow NV layer in an anvil culet for pressure work."},
             "extra": [], "atlas": ["M20", "M22", "M47"]},
   "layers": ["Sample under pressure", "NV layer in the anvil", "Diamond anvil"], "checks": [], "no_check": "No Stark or stress model in the package beyond adamas.nv strain.",
@@ -883,18 +884,44 @@ def build_process(dev: dict) -> list[dict]:
     for sid in dev["route"]["steps"]:
         s = steps[sid]
         out.append({"id": sid, "title": s["title"], "t_max_c": s["t_max_c"], "text": dev["route"]["overrides"].get(sid, s["why"]),
-                    "safety": s.get("safety", []), "missing": False, "label": "traveler"})
-        for x in extras.pop(sid, []):
-            out.append({"id": x["id"], "title": x["title"], "t_max_c": None, "text": x["text"], "safety": [], "missing": True, "label": x["label"], "refs": x["refs"], "atlas": x["atlas"]})
+                    "safety": s.get("safety", []), "missing": False, "extension": False, "label": "traveler"})
+        out += [_extra(x) for x in extras.pop(sid, [])]
     for xs in extras.values():
-        for x in xs:
-            out.append({"id": x["id"], "title": x["title"], "t_max_c": None, "text": x["text"], "safety": [], "missing": True, "label": x["label"], "refs": x["refs"], "atlas": x["atlas"]})
+        out += [_extra(x) for x in xs]
     return out
+
+
+def _extra(x: dict) -> dict:
+    """A device's extra step: the written extension step (adamas.traveler_ext) when there is one, else marked missing."""
+    from .traveler_ext import BY_ID
+    e = BY_ID.get(x["id"])
+    if e is None:
+        return {"id": x["id"], "title": x["title"], "t_max_c": None, "text": x["text"], "safety": [], "missing": True, "extension": False,
+                "label": x["label"], "refs": x["refs"], "atlas": x["atlas"]}
+    keys = sorted({k for _, _, src in e["params"] for k in re.findall(r"\[([a-z][a-z0-9]*\d{4}[a-z0-9]*)\]", src)})
+    return {"id": e["id"], "title": e["title"], "t_max_c": e["t_max_c"], "text": e["why"], "safety": e["safety"], "missing": False, "extension": True,
+            "label": e["label"] + (" · cryogenic" if e.get("cryogenic") else ""), "cls": e["label"], "refs": keys, "atlas": e["atlas"]}
+
+
+def route_atlas(dev: dict) -> list[str]:
+    """Machines for the device's whole build: the route's list plus those of its written extension steps, in Atlas order."""
+    from .atlas import ATLAS
+    from .traveler_ext import BY_ID
+    ids = set(dev["route"]["atlas"]) | {a for x in dev["route"].get("extra", []) for a in BY_ID.get(x["id"], {}).get("atlas", [])}
+    return [a for a in ATLAS if a in ids]
 
 
 def missing_steps() -> list[tuple[str, str, str]]:
     """(device, step id, title) for every build step the traveler does not have yet."""
-    return [(d["id"], x["id"], x["title"]) for d in DEVICES for x in d["route"].get("extra", [])]
+    from .traveler_ext import BY_ID
+    return [(d["id"], x["id"], x["title"]) for d in DEVICES for x in d["route"].get("extra", []) if x["id"] not in BY_ID]
+
+
+def extension_steps() -> list[tuple[str, str, str, str]]:
+    """(device, step id, title, evidence label) for every extra step written in adamas.traveler_ext."""
+    from .traveler_ext import BY_ID
+    from .traveler_ext import badge
+    return [(d["id"], x["id"], BY_ID[x["id"]]["title"], badge(BY_ID[x["id"]])) for d in DEVICES for x in d["route"].get("extra", []) if x["id"] in BY_ID]
 
 
 def open_numbers() -> list[tuple[str, str, str]]:
@@ -903,7 +930,7 @@ def open_numbers() -> list[tuple[str, str, str]]:
 
 
 def refs_used() -> set[str]:
-    keys = set()
+    keys = {k for d in DEVICES for s in build_process(d) if s["extension"] for k in s["refs"]}
     for d in DEVICES:
         keys |= set(d["status"]["refs"])
         for g in d["gates"] + d["entanglement"] + d["use_cases"]:
@@ -930,7 +957,7 @@ def to_json() -> dict:
         e = {k: v for k, v in d.items()}
         e["build"] = build_process(d)
         e["results"] = copy.deepcopy(_results()[d["id"]])
-        e["atlas_names"] = {a: ATLAS[a][0] for a in d["route"]["atlas"]}
+        e["atlas_names"] = {a: ATLAS[a][0] for a in route_atlas(d)}
         devs.append(e)
     return {"devices": devs, "statuses": STATUS_TEXT, "families": FAMILIES, "superconducting": SUPERCONDUCTING_NOTE,
             "dipolar_mhz_nm3": _dip(), "t2_room_ms": T2_ROOM_MS, "r_max_nm": r_max_nm()}
@@ -998,7 +1025,7 @@ def _device_md(d: dict, rates: dict) -> str:
             elif c.get("todo"):
                 cur, lab = "to confirm", f"{c['todo']} {_refs(c['refs'])}"
             else:
-                cur = (c.get("bound") or "") + _fmt(c["value"], f["unit"]) + (f" ± {_fmt(c['err'])}" if c.get("err") else "")
+                cur = (c.get("bound") or "") + (f"{_fmt(c['value'])} ± {_fmt(c['err'], f['unit'])}" if c.get("err") else _fmt(c["value"], f["unit"]))
                 lab = f"{c['label']}: {c['conditions']} {_refs(c['refs'])}".strip()
             tv = "—" if not t or t["value"] is None else _fmt(t["value"], f["unit"])
             tb = "" if not t else t["basis"] + (f" (`{t['python']}`)" if t.get("python") else "") + (" " + _refs(t["refs"]) if t.get("refs") else "")
@@ -1006,14 +1033,16 @@ def _device_md(d: dict, rates: dict) -> str:
         L += [""]
     else:
         L += ["None quantified yet.", ""]
-    L += ["## How to build it", "", f"Traveler variant: `{d['route']['variant']}` (docs/process/TRAVELER.md). Steps marked **missing** are not in the traveler yet (docs/STATUS.md).", "",
+    L += ["## How to build it", "", f"Traveler variant: `{d['route']['variant']}` (docs/process/TRAVELER.md). Extension steps are written in the traveler's extension section; steps marked **missing** are not in the traveler yet (docs/STATUS.md).", "",
           "| Step | What | Max °C | Notes |", "|---|---|---|---|"]
     for s in build_process(d):
-        note = ("**missing** (" + s["label"] + ") " + _refs(s.get("refs", []))) if s["missing"] else ("Safety: " + " ".join(s["safety"]) if s["safety"] else "")
+        note = (("**missing** (" + s["label"] + ") " + _refs(s.get("refs", []))) if s["missing"] else
+                ("**extension step** (" + s["label"] + ", docs/process/TRAVELER.md) " + _refs(s["refs"]) + (" Safety: " + " ".join(s["safety"]) if s["safety"] else "")) if s["extension"] else
+                ("Safety: " + " ".join(s["safety"]) if s["safety"] else ""))
         L.append(f"| {s['id']} | **{s['title']}.** {s['text']} | {s['t_max_c'] if s['t_max_c'] is not None else '—'} | {note} |")
     L += ["", "Hazardous steps need your institution's cleanroom, chemical, laser and high-voltage training before you start; the notes above do not replace it.", ""]
     from .atlas import ATLAS
-    L += ["Machines (Atlas): " + "; ".join(f"{a} {ATLAS[a][0]}" for a in d["route"]["atlas"]), ""]
+    L += ["Machines (Atlas): " + "; ".join(f"{a} {ATLAS[a][0]}" for a in route_atlas(d)), ""]
     L += ["## Pass/fail checks (simulated)", ""]
     if d["checks"]:
         L += ["| Check | Nominal (documented seed) | Degraded twin | Fault | Threshold source | Pass rate |", "|---|---|---|---|---|---|"]
@@ -1048,8 +1077,13 @@ def _index_md(rates: dict) -> str:
             ch = ", ".join(("pass" if _results()[d["id"]][i]["nominal"]["pass"] else "FAIL") + f" ({rates[(d['id'], i)]:.2f})" for i in range(len(d["checks"]))) or "—"
             L.append(f"| [{d['id']} {d['name']}]({d['id']}.md) | {d['status']['label']} | {d['function']} | {ch} |")
         L += [""]
-    L += ["## Build steps the traveler does not have yet", "", "| Device | Step | Title |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in missing_steps()] + [""]
-    L += ["## Numbers to confirm from the papers", "", "| Device | Figure of merit | To confirm |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in open_numbers()] + [""]
+    L += ["## Extension steps", "", "Device-specific steps written as step sheets in the extension section of "
+          "[docs/process/TRAVELER.md](../process/TRAVELER.md), with the evidence label of the step itself.", "",
+          "| Device | Step | Title | Evidence |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {e} |" for a, b, c, e in extension_steps()] + [""]
+    miss = missing_steps()
+    L += ["## Build steps the traveler does not have yet", ""] + (["| Device | Step | Title |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in miss] if miss else ["None: every device's build steps are in the traveler or its extension section."]) + [""]
+    L += ["## Numbers to confirm from the papers", ""]
+    L += (["| Device | Figure of merit | To confirm |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in open_numbers()] if open_numbers() else ["None."]) + [""]
     L += ["## How pass/fail is computed", "",
           "Each check simulates a measurement with a fixed seed, analyzes it with adamas.fitting where a fit applies, and compares it with a sourced threshold "
           "or an ADAMAS design threshold stated as such. Each has a degraded twin with one physical fault, which must fail. The pass rate column is the "

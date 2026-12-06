@@ -14,7 +14,8 @@ REF_FILES = [ROOT / "references" / "refs_a.psv", ROOT / "references" / "refs_b.p
              ROOT / "references" / "refs_i.psv",
              ROOT / "references" / "refs_j.psv",
              ROOT / "references" / "refs_k.psv",
-             ROOT / "references" / "refs_l.psv"]
+             ROOT / "references" / "refs_l.psv",
+             ROOT / "references" / "refs_m.psv"]
 
 TAG_NAMES = {
     "mat": "Materials physics and figures of merit",
@@ -28,7 +29,7 @@ TAG_NAMES = {
     "fab": "NV center fabrication and placement",
     "qc": "Quantum computing with diamond spins",
     "net": "Photonics, other color centers, and quantum networks",
-    "ind": "Industry and news (2025-2026)",
+    "ind": "Industry, products and news",
     "edu": "Teaching laboratories",
     "lit": "Lithography and nanofabrication",
     "pwr": "Power electronics and applications",

@@ -1,6 +1,6 @@
 # References
 
-**584 references.** 500 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
+**698 references.** 569 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
 
 Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if a key is missing here.
 
@@ -50,13 +50,14 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[kageura2024]`** Kageura, T.; Sasama, Y.; Yamada, K.; Kimura, K.; Onoda, S.; Yamaguchi, T. (2024). Surface transfer doping of hydrogen-terminated diamond probed by shallow nitrogen-vacancy centers. *Carbon*, 229, 119404.
 - 📚 **`[oshnik2025]`** Oshnik, N.; Westrich, S.; Burmeister, N.; et al. (2025). Nitrogen-vacancy centers in epitaxial laterally overgrown diamond: towards up-scaling of color center-based quantum technologies. *Materials for Quantum Technology*, 5(2), 025201.
 
-## Diamond growth and wafers (35)
+## Diamond growth and wafers (41)
 
 - ✅ **`[bundy1955]`** Bundy, F. P.; Hall, H. T.; Strong, H. M.; Wentorf, R. H. (1955). Man-made diamonds. *Nature*, 176, 51. [doi:10.1038/176051a0](https://doi.org/10.1038/176051a0)
 - ✅ **`[angus1968]`** Angus, J. C.; Will, H. A.; Stanko, W. S. (1968). Growth of diamond seed crystals by vapor deposition. *Journal of Applied Physics*, 39, 2915. [doi:10.1063/1.1656693](https://doi.org/10.1063/1.1656693)
 - ✅ **`[matsumoto1982]`** Matsumoto, S.; Sato, Y.; Kamo, M.; Setaka, N. (1982). Vapor deposition of diamond particles from methane. *Japanese Journal of Applied Physics*, 21, L183. [doi:10.1143/jjap.21.l183](https://doi.org/10.1143/jjap.21.l183)
 - ✅ **`[kamo1983]`** Kamo, M.; Sato, Y.; Matsumoto, S.; Setaka, N. (1983). Diamond synthesis from gas phase in microwave plasma. *Journal of Crystal Growth*, 62, 642. [doi:10.1016/0022-0248(83)90411-6](https://doi.org/10.1016/0022-0248(83)90411-6)
 - ✅ **`[bachmann1991]`** Bachmann, P. K.; Leers, D.; Lydtin, H. (1991). Towards a general concept of diamond chemical vapour deposition. *Diamond and Related Materials*, 1, 1. [doi:10.1016/0925-9635(91)90005-u](https://doi.org/10.1016/0925-9635(91)90005-u)
+- 📚 **`[parikh1992]`** Parikh, N. R.; Hunn, J. D.; McGucken, E.; Swanson, M. L.; White, C. W.; Rudder, R. A.; Malta, D. P.; Posthill, J. B.; Markunas, R. J. (1992). Single-crystal diamond plate liftoff achieved by ion implantation and subsequent annealing. *Applied Physics Letters*, 61, 3124.
 - ✅ **`[goodwin1993]`** Goodwin, D. G. (1993). Scaling laws for diamond chemical-vapor deposition. I. Diamond surface chemistry. *Journal of Applied Physics*, 74, 6888. [doi:10.1063/1.355063](https://doi.org/10.1063/1.355063)
 - ✅ **`[ohtsuka1996]`** Ohtsuka, K.; Suzuki, K.; Sawabe, A.; Inuzuka, T. (1996). Epitaxial growth of diamond on iridium. *Japanese Journal of Applied Physics*, 35, L1072. [doi:10.1143/jjap.35.l1072](https://doi.org/10.1143/jjap.35.l1072)
 - ✅ **`[gicquel2001]`** Gicquel, A.; Hassouni, K.; Silva, F.; Achard, J. (2001). CVD diamond films: from growth to applications. *Current Applied Physics*, 1, 479. [doi:10.1016/s1567-1739(01)00061-x](https://doi.org/10.1016/s1567-1739(01)00061-x)
@@ -68,12 +69,14 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[butler2009]`** Butler, J. E.; Mankelevich, Y. A.; Cheesman, A.; Ma, J.; Ashfold, M. N. R. (2009). Understanding the chemical vapor deposition of diamond: recent progress. *Journal of Physics: Condensed Matter*, 21, 364201. [doi:10.1088/0953-8984/21/36/364201](https://doi.org/10.1088/0953-8984/21/36/364201)
 - ✅ **`[friel2009]`** Friel, I.; Clewes, S. L.; Dhillon, H. K.; et al. (2009). Control of surface and bulk crystalline quality in single crystal diamond grown by chemical vapour deposition. *Diamond and Related Materials*, 18, 808. [doi:10.1016/j.diamond.2009.01.013](https://doi.org/10.1016/j.diamond.2009.01.013)
 - ✅ **`[mokuno2009]`** Mokuno, Y.; Chayahara, A.; Yamada, H.; Tsubouchi, N. (2009). Improving purity and size of single-crystal diamond plates produced by high-rate CVD growth and lift-off process using ion implantation. *Diamond and Related Materials*, 18, 1258. [doi:10.1016/j.diamond.2009.04.005](https://doi.org/10.1016/j.diamond.2009.04.005)
+- 📚 **`[chayahara2011]`** Chayahara, A.; Mokuno, Y.; Tsubouchi, N.; Yamada, H. (2011). Development of single-crystalline diamond wafers (English edition). *Synthesiology*, 3, 259.
 - ✅ **`[markham2011]`** Markham, M. L.; Dodson, J. M.; Scarsbrook, G. A.; et al. (2011). CVD diamond for spintronics. *Diamond and Related Materials*, 20, 134. [doi:10.1016/j.diamond.2010.11.016](https://doi.org/10.1016/j.diamond.2010.11.016)
 - ✅ **`[sumiya2012]`** Sumiya, H.; Tamasaku, K. (2012). Large defect-free synthetic type IIa diamond crystals synthesized via high pressure and high temperature. *Japanese Journal of Applied Physics*, 51, 090102. [doi:10.1143/jjap.51.090102](https://doi.org/10.1143/jjap.51.090102)
 - 📚 **`[lu2013]`** Lu, J.; Gu, Y.; Grotjohn, T. A.; Schuelke, T.; Asmussen, J. (2013). Experimentally defining the safe and efficient, high pressure microwave plasma assisted CVD operating regime for single crystal diamond synthesis. *Diamond and Related Materials*, 37, 17-28.
 - ✅ **`[schuelke2013]`** Schuelke, T.; Grotjohn, T. A. (2013). Diamond polishing. *Diamond and Related Materials*, 32, 17. [doi:10.1016/j.diamond.2012.11.007](https://doi.org/10.1016/j.diamond.2012.11.007)
 - ✅ **`[tallaire2013]`** Tallaire, A.; Achard, J.; Silva, F.; Brinza, O.; Gicquel, A. (2013). Growth of large size diamond single crystals by plasma assisted chemical vapour deposition: recent achievements and remaining challenges. *Comptes Rendus Physique*, 14, 169. [doi:10.1016/j.crhy.2012.10.008](https://doi.org/10.1016/j.crhy.2012.10.008)
 - ✅ **`[schreck2014]`** Schreck, M.; Asmussen, J.; Shikata, S.; Arnault, J.-C.; Fujimori, N. (2014). Large-area high-quality single crystal diamond. *MRS Bulletin*, 39, 504. [doi:10.1557/mrs.2014.96](https://doi.org/10.1557/mrs.2014.96)
+- 📚 **`[thomas2014]`** Thomas, E. L. H.; Nelson, G. W.; Mandal, S.; Foord, J. S.; Williams, O. A. (2014). Chemical mechanical polishing of thin film diamond. *Carbon*, 68, 473.
 - ✅ **`[yamada2014]`** Yamada, H.; Chayahara, A.; Mokuno, Y.; Kato, Y.; Shikata, S. (2014). A 2-in. mosaic wafer made of a single-crystal diamond. *Applied Physics Letters*, 104, 102110. [doi:10.1063/1.4868720](https://doi.org/10.1063/1.4868720)
 - ✅ **`[teraji2015]`** Teraji, T.; Yamamoto, T.; Watanabe, K.; et al. (2015). Homoepitaxial diamond film growth: high purity, high crystalline quality, isotopic enrichment, and single color center formation. *Physica Status Solidi A*, 212, 2365. [doi:10.1002/pssa.201532449](https://doi.org/10.1002/pssa.201532449)
 - ✅ **`[aida2016]`** Aida, H.; Kim, S.-W.; Ikejiri, K.; et al. (2016). Fabrication of freestanding heteroepitaxial diamond substrate via micropatterns and microneedles. *Applied Physics Express*, 9, 035504. [doi:10.7567/apex.9.035504](https://doi.org/10.7567/apex.9.035504)
@@ -83,15 +86,21 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[achard2020]`** Achard, J.; Jacques, V.; Tallaire, A. (2020). Chemical vapour deposition diamond single crystals with nitrogen-vacancy centres: a review of material synthesis and technology for quantum sensing applications. *Journal of Physics D: Applied Physics*, 53, 313001. [doi:10.1088/1361-6463/ab81d1](https://doi.org/10.1088/1361-6463/ab81d1)
 - ✅ **`[bolshakov2020]`** Bolshakov, A. P.; Ralchenko, V. G.; Shu, G.; et al. (2020). Single crystal diamond growth by MPCVD at subatmospheric pressures. *Materials Today Communications*, 25, 101635. [doi:10.1016/j.mtcomm.2020.101635](https://doi.org/10.1016/j.mtcomm.2020.101635)
 - ✅ **`[kim2020]`** Kim, S.-W.; Kawamata, Y.; Takaya, R.; Koyama, K.; Kasu, M. (2020). Growth of high-quality one-inch free-standing heteroepitaxial (001) diamond on (11-20) sapphire substrate. *Applied Physics Letters*, 117, 202102. [doi:10.1063/5.0024070](https://doi.org/10.1063/5.0024070)
+- 📚 **`[liu2020]`** Liu, N.; Sugawara, K.; Yoshitaka, N.; Yamada, H.; Takeuchi, D.; Akabane, Y.; Fujino, K.; Kawai, K.; Arima, K.; Yamamura, K. (2020). Damage-free highly efficient plasma-assisted polishing of a 20-mm square large mosaic single crystal diamond substrate. *Scientific Reports*, 10, 19432.
 - ✅ **`[kim2021]`** Kim, S.-W.; Takaya, R.; Hirano, S.; Kasu, M. (2021). Two-inch high-quality (001) diamond heteroepitaxial growth on sapphire (11-20) misoriented substrate by step-flow mode. *Applied Physics Express*, 14, 115501. [doi:10.35848/1882-0786/ac28e7](https://doi.org/10.35848/1882-0786/ac28e7)
+- 📚 **`[sakamoto2023]`** Sakamoto, K.; Tokunaga, D.; Itoh, S.; Hidai, H.; Matsusaka, S.; Omatsu, T.; Koyama, K.; Kim, S.-W.; Morita, N. (2023). Laser slicing of a diamond at the {100} plane using an irradiation sequence that restricts crack propagation along the {111} plane. *Diamond and Related Materials*, 110045.
 - 📚 **`[qu2024]`** Qu, P.; Jin, P.; Zhou, G.; Wang, Z.; Wang, Z. (2024). Growth of two-inch free-standing heteroepitaxial diamond on Ir/YSZ/Si (001) substrates via laser-patterned templates. *Journal of Semiconductors*, 45(9), 090501.
 - 📚 **`[fendt2025]`** Fendt, J.; Schreck, M. (2025). Maskless epitaxial overgrowth of diamond on 3D patterns formed by self-organization in an oxidation process. *Journal of Applied Physics*, 137(23), 235107.
 - 📚 **`[schreck2025]`** Schreck, M.; Peter, T. (2025). Wafer bow in diamond heteroepitaxy: causes, their analytical description, and viable solutions. *Journal of Applied Physics*, 137(1), 015108.
+- ✅ **`[e6cvd2026]`** Element Six (2026). Element Six CVD online store: electronic-grade single-crystal plates. *e6cvd.com*, accessed 10 November 2026.
 
-## Silicon baseline (12)
+## Silicon baseline (15)
 
 - ✅ **`[czochralski1918]`** Czochralski, J. (1918). Ein neues Verfahren zur Messung der Kristallisationsgeschwindigkeit der Metalle. *Zeitschrift fuer Physikalische Chemie*, 92, 219. [doi:10.1515/zpch-1918-9212](https://doi.org/10.1515/zpch-1918-9212)
+- 📚 **`[shewhart1931]`** Shewhart, W. A. (1931). Economic Control of Quality of Manufactured Product. *D. Van Nostrand*.
 - 📚 **`[teal1950]`** Teal, G. K.; Little, J. B. (1950). Growth of germanium single crystals. *Physical Review*, 78, 647.
+- 📚 **`[page1954]`** Page, E. S. (1954). Continuous inspection schemes. *Biometrika*, 41(1-2), 100.
+- 📚 **`[roberts1959]`** Roberts, S. W. (1959). Control chart tests based on geometric moving averages. *Technometrics*, 1(3), 239.
 - ✅ **`[murphy1964]`** Murphy, B. T. (1964). Cost-size optima of monolithic integrated circuits. *Proceedings of the IEEE*, 52, 1537. [doi:10.1109/proc.1964.3442](https://doi.org/10.1109/proc.1964.3442)
 - ✅ **`[dealgrove1965]`** Deal, B. E.; Grove, A. S. (1965). General relationship for the thermal oxidation of silicon. *Journal of Applied Physics*, 36, 3770. [doi:10.1063/1.1713945](https://doi.org/10.1063/1.1713945)
 - 📚 **`[moore1965]`** Moore, G. E. (1965). Cramming more components onto integrated circuits. *Electronics*, 38(8), 114.
@@ -103,7 +112,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[plummer2000]`** Plummer, J. D.; Deal, M. D.; Griffin, P. B. (2000). Silicon VLSI Technology: Fundamentals, Practice, and Modeling. *Prentice Hall*.
 - 📚 **`[irds2023]`** IEEE (2023). International Roadmap for Devices and Systems (IRDS), 2023 edition. *IEEE*.
 
-## Doping, surfaces, and processing (31)
+## Doping, surfaces, and processing (32)
 
 - ✅ **`[farrer1969]`** Farrer, R. G. (1969). On the substitutional nitrogen donor in diamond. *Solid State Communications*, 7, 685. [doi:10.1016/0038-1098(69)90593-6](https://doi.org/10.1016/0038-1098(69)90593-6)
 - ✅ **`[collins1971]`** Collins, A. T.; Williams, A. W. S. (1971). The nature of the acceptor centre in semiconducting diamond. *Journal of Physics C: Solid State Physics*, 4, 1789. [doi:10.1088/0022-3719/4/13/030](https://doi.org/10.1088/0022-3719/4/13/030)
@@ -136,8 +145,9 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[crawford2016]`** Crawford, K. G.; Cao, L.; Qi, D.; et al. (2016). Enhanced surface transfer doping of diamond by V2O5 with improved thermal stability. *Applied Physics Letters*, 108, 042103. [doi:10.1063/1.4940749](https://doi.org/10.1063/1.4940749)
 - ✅ **`[verona2016]`** Verona, C.; Ciccognani, W.; Colangeli, S.; et al. (2016). Comparative investigation of surface transfer doping of hydrogen terminated diamond by high electron affinity insulators. *Journal of Applied Physics*, 120, 025104. [doi:10.1063/1.4955469](https://doi.org/10.1063/1.4955469)
 - ✅ **`[crawford2021]`** Crawford, K. G.; Maini, I.; Macdonald, D. A.; Moran, D. A. J. (2021). Surface transfer doping of diamond: a review. *Progress in Surface Science*, 96, 100613. [doi:10.1016/j.progsurf.2021.100613](https://doi.org/10.1016/j.progsurf.2021.100613)
+- 📚 **`[meniailava2025]`** Meniailava, D.; Petrov, M.; Soucek, J.; Nesladek, M. (2025). Charge-state stability of single NV centers in HPHT-type IIa diamond. *arXiv*, 2511.12591.
 
-## Devices and circuits (47)
+## Devices and circuits (55)
 
 - ✅ **`[kawarada1994]`** Kawarada, H.; Aoki, M.; Ito, M. (1994). Enhancement mode metal-semiconductor field effect transistors using homoepitaxial diamonds. *Applied Physics Letters*, 65, 1563. [doi:10.1063/1.112915](https://doi.org/10.1063/1.112915)
 - ✅ **`[aleksov2003]`** Aleksov, A.; Kubovic, M.; Kaeb, N.; et al. (2003). Diamond field effect transistors - concepts and challenges. *Diamond and Related Materials*, 12, 391. [doi:10.1016/s0925-9635(02)00401-6](https://doi.org/10.1016/s0925-9635(02)00401-6)
@@ -152,9 +162,11 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[russell2012]`** Russell, S. A. O.; Sharabi, S.; Tallaire, A.; Moran, D. A. J. (2012). Hydrogen-terminated diamond field-effect transistors with cutoff frequency of 53 GHz. *IEEE Electron Device Letters*, 33, 1471. [doi:10.1109/led.2012.2210020](https://doi.org/10.1109/led.2012.2210020)
 - ✅ **`[isberg2013]`** Isberg, J.; Gabrysch, M.; Hammersberg, J.; et al. (2013). Generation, transport and detection of valley-polarized electrons in diamond. *Nature Materials*, 12, 760. [doi:10.1038/nmat3694](https://doi.org/10.1038/nmat3694)
 - ✅ **`[iwasaki2013jfet]`** Iwasaki, T.; Hoshino, Y.; Tsuzuki, K.; et al. (2013). High-temperature operation of diamond junction field-effect transistors with lateral p-n junctions. *IEEE Electron Device Letters*, 34, 1175. [doi:10.1109/led.2013.2271377](https://doi.org/10.1109/led.2013.2271377)
+- 📚 **`[shikata2013]`** Shikata, S.; Umezawa, H. (2013). Development of diamond-based power devices (English edition). *Synthesiology*, 6, 147.
 - ✅ **`[kawarada2014]`** Kawarada, H.; Tsuboi, H.; Naruo, T.; et al. (2014). C-H surface diamond field effect transistors for high temperature (400 C) and high voltage (500 V) operation. *Applied Physics Letters*, 105, 013510. [doi:10.1063/1.4884828](https://doi.org/10.1063/1.4884828)
 - ✅ **`[liu2014]`** Liu, J. W.; Liao, M. Y.; Imura, M.; et al. (2014). Diamond logic inverter with enhancement-mode metal-insulator-semiconductor field effect transistor. *Applied Physics Letters*, 105, 082110. [doi:10.1063/1.4894291](https://doi.org/10.1063/1.4894291)
 - ✅ **`[traore2014]`** Traore, A.; Muret, P.; Fiori, A.; et al. (2014). Zr/oxidized diamond interface for high power Schottky diodes. *Applied Physics Letters*, 104, 052105. [doi:10.1063/1.4864060](https://doi.org/10.1063/1.4864060)
+- 📚 **`[liu2016]`** Liu, J.; Ohsato, H.; Wang, X.; et al. (2016). Design and fabrication of high-performance diamond triple-gate field-effect transistors. *Scientific Reports*, 6, 34757.
 - ✅ **`[matsumoto2016]`** Matsumoto, T.; Kato, H.; Oyama, K.; et al. (2016). Inversion channel diamond metal-oxide-semiconductor field-effect transistor with normally off characteristics. *Scientific Reports*, 6, 31585. [doi:10.1038/srep31585](https://doi.org/10.1038/srep31585)
 - ✅ **`[neudeck2016]`** Neudeck, P. G.; Meredith, R. D.; Chen, L.; et al. (2016). Prolonged silicon carbide integrated circuit operation in Venus surface atmospheric conditions. *AIP Advances*, 6, 125119. [doi:10.1063/1.4973429](https://doi.org/10.1063/1.4973429)
 - ✅ **`[kasu2017]`** Kasu, M. (2017). Diamond field-effect transistors for RF power electronics: novel NO2 hole doping and low-temperature deposited Al2O3 passivation. *Japanese Journal of Applied Physics*, 56, 01AA01. [doi:10.7567/jjap.56.01aa01](https://doi.org/10.7567/jjap.56.01aa01)
@@ -162,15 +174,19 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[kitabayashi2017]`** Kitabayashi, Y.; Kudo, T.; Tsuboi, H.; et al. (2017). Normally-off C-H diamond MOSFETs with partial C-O channel achieving 2-kV breakdown voltage. *IEEE Electron Device Letters*, 38, 363. [doi:10.1109/led.2017.2661340](https://doi.org/10.1109/led.2017.2661340)
 - ✅ **`[liu2017]`** Liu, J. W.; Oosato, H.; Liao, M. Y.; Imura, M.; Watanabe, E.; Koide, Y. (2017). Logic circuits with hydrogenated diamond field-effect transistors. *IEEE Electron Device Letters*, 38, 922. [doi:10.1109/led.2017.2702744](https://doi.org/10.1109/led.2017.2702744)
 - ✅ **`[ren2017]`** Ren, Z.; Zhang, J.; Zhang, J.; et al. (2017). Diamond field effect transistors with MoO3 gate dielectric. *IEEE Electron Device Letters*, 38, 786. [doi:10.1109/led.2017.2695495](https://doi.org/10.1109/led.2017.2695495)
+- 📚 **`[wade2017]`** Wade, T.; Geis, M. W.; Fedynyshyn, T. H.; et al. (2017). Effect of surface roughness and H-termination chemistry on diamond's semiconducting surface conductance. *Diamond and Related Materials*, 76, 79.
+- 📚 **`[yang2017]`** Yang, Y.; Koeck, F. A.; Dutta, M.; et al. (2017). Al2O3 dielectric layers on H-terminated diamond: Controlling surface conductivity. *Journal of Applied Physics*, 122, 155304.
 - ✅ **`[bormashov2018]`** Bormashov, V. S.; Troschiev, S. Y.; Tarelkin, S. A.; et al. (2018). High power density nuclear battery prototype based on diamond Schottky diodes. *Diamond and Related Materials*, 84, 41. [doi:10.1016/j.diamond.2018.03.006](https://doi.org/10.1016/j.diamond.2018.03.006)
 - ✅ **`[geis2018]`** Geis, M. W.; Wade, T. C.; Wuorio, C. H.; et al. (2018). Progress toward diamond power field-effect transistors. *Physica Status Solidi A*, 215, 1800681. [doi:10.1002/pssa.201800681](https://doi.org/10.1002/pssa.201800681)
 - ✅ **`[huang2018]`** Huang, B.; Bai, X.; Lam, S. K.; Tsang, K. K. (2018). Diamond FinFET without hydrogen termination. *Scientific Reports*, 8, 3063. [doi:10.1038/s41598-018-20803-5](https://doi.org/10.1038/s41598-018-20803-5)
+- 📚 **`[liu2018]`** Liu, J.; Oosato, H.; Liao, M.; et al. (2018). Annealing effects on hydrogenated diamond NOR logic circuits. *Applied Physics Letters*, 112, 153501.
 - ✅ **`[oi2018]`** Oi, N.; Inaba, M.; Okubo, S.; et al. (2018). Vertical-type two-dimensional hole gas diamond metal oxide semiconductor field-effect transistors. *Scientific Reports*, 8, 10660. [doi:10.1038/s41598-018-28837-5](https://doi.org/10.1038/s41598-018-28837-5)
 - ✅ **`[sasama2018]`** Sasama, Y.; Komatsu, K.; Moriyama, S.; et al. (2018). High-mobility diamond field effect transistor with a monocrystalline h-BN gate dielectric. *APL Materials*, 6, 111105. [doi:10.1063/1.5055812](https://doi.org/10.1063/1.5055812)
 - ✅ **`[umezawa2018]`** Umezawa, H. (2018). Recent advances in diamond power semiconductor devices. *Materials Science in Semiconductor Processing*, 78, 147. [doi:10.1016/j.mssp.2018.01.007](https://doi.org/10.1016/j.mssp.2018.01.007)
 - ✅ **`[yu2018]`** Yu, X.; Zhou, J.; Qi, C.; et al. (2018). A high frequency hydrogen-terminated diamond MISFET with fT/fmax of 70/80 GHz. *IEEE Electron Device Letters*, 39, 1373. [doi:10.1109/led.2018.2862158](https://doi.org/10.1109/led.2018.2862158)
 - ✅ **`[imanishi2019]`** Imanishi, S.; Horikawa, K.; Oi, N.; et al. (2019). 3.8 W/mm RF power density for ALD Al2O3-based two-dimensional hole gas diamond MOSFET operating at saturation velocity. *IEEE Electron Device Letters*, 40, 279. [doi:10.1109/led.2018.2886596](https://doi.org/10.1109/led.2018.2886596)
 - ✅ **`[kim2019cmos]`** Kim, D.; Ibrahim, M. I.; Foy, C.; Trusheim, M. E.; Han, R.; Englund, D. R. (2019). A CMOS-integrated quantum sensor based on nitrogen-vacancy centres. *Nature Electronics*, 2, 284. [doi:10.1038/s41928-019-0275-5](https://doi.org/10.1038/s41928-019-0275-5)
+- 📚 **`[zhang2019]`** Zhang, M.; Lin, F.; Wang, W.; et al. (2019). Ohmic contact of Pt/Au on hydrogen-terminated single crystal diamond. *Coatings*, 9, 539.
 - ✅ **`[saha2020]`** Saha, N. C.; Oishi, T.; Kim, S.-W.; Kawamata, Y.; Koyama, K.; Kasu, M. (2020). 145-MW/cm2 heteroepitaxial diamond MOSFETs with NO2 p-type doping and an Al2O3 passivation layer. *IEEE Electron Device Letters*, 41, 1066.
 - ✅ **`[ibrahim2021]`** Ibrahim, M. I.; Foy, C.; Englund, D. R.; Han, R. (2021). High-scalability CMOS quantum magnetometer with spin-state excitation and detection of diamond color centers. *IEEE Journal of Solid-State Circuits*, 56, 1001. [doi:10.1109/jssc.2020.3027056](https://doi.org/10.1109/jssc.2020.3027056)
 - ✅ **`[saha2021]`** Saha, N. C.; Kim, S.-W.; Oishi, T.; Kawamata, Y.; Koyama, K.; Kasu, M. (2021). 345-MW/cm2 2608-V NO2 p-type doped diamond MOSFETs with an Al2O3 passivation overlayer on heteroepitaxial diamond. *IEEE Electron Device Letters*, 42, 903. [doi:10.1109/led.2021.3075687](https://doi.org/10.1109/led.2021.3075687)
@@ -181,18 +197,21 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[saha2023]`** Saha, N. C.; Kim, S.-W.; Koyama, K.; Oishi, T.; Kasu, M. (2023). 3659-V NO2 p-type doped diamond MOSFETs on misoriented heteroepitaxial diamond substrates. *IEEE Electron Device Letters*, 44, 112. [doi:10.1109/led.2022.3226426](https://doi.org/10.1109/led.2022.3226426)
 - 📚 **`[saha2023rel]`** Saha, N. C.; Shiratsuchi, T.; Kim, S.-W.; Koyama, K.; Oishi, T.; Kasu, M. (2023). Long stress (190 h) operation of NO2 p-type doped diamond MOSFETs. *IEEE Electron Device Letters*, 44(6), 975.
 - 📚 **`[saha2023sbd]`** Saha, N. C.; Irie, Y.; Seki, Y.; et al. (2023). 1651-V all-ion-implanted Schottky barrier diode on heteroepitaxial diamond with 3.6x10^5 on/off ratio. *IEEE Electron Device Letters*, 44(2), 293.
+- 📚 **`[day2024]`** Day, T.; Isarov, M.; Pappas, W. J.; et al. (2024). A room-temperature solid-state maser amplifier. *arXiv*, 2405.07486.
 - ✅ **`[liao2024]`** Liao, M.; Sun, H.; Koizumi, S. (2024). High-temperature and high-electron mobility metal-oxide-semiconductor field-effect transistors based on n-type diamond. *Advanced Science*, 11(13), 2306013. [doi:10.1002/advs.202306013](https://doi.org/10.1002/advs.202306013)
 - ✅ **`[zhao2024]`** Zhao, W.; Koizumi, S.; Liao, M. (2024). P-channel MOSFETs on phosphorous-doped n-type diamond. *IEEE Electron Device Letters*, 45(12), 2268. [doi:10.1109/led.2024.3485683](https://doi.org/10.1109/led.2024.3485683)
 - ✅ **`[chu2025]`** Chu, C.; Yang, S.; et al. (2025). GaN/diamond complementary power circuit (reported via Power Electronics Magazine; original: 71st IEEE International Electron Devices Meeting). *IEEE IEDM Technical Digest*, p. 26.8.1.
 - ✅ **`[kawai2025]`** Kawai, S.; Oi, N.; Isobe, T.; Ota, K.; Amazutsumi, K.; Fujishima, T.; Kawarada, H. (2025). Fast power switching with cascode diamond MOSFET-SiC MOSFET/GaN HEMT complementary half-bridge inverter. *APL Electronic Devices*, 1, 046103. [doi:10.1063/5.0290094](https://doi.org/10.1063/5.0290094)
+- 📚 **`[qu2024b]`** Qu, C.; Maini, I.; Guo, Q.; et al. (2025). Extreme enhancement-mode operation accumulation channel hydrogen-terminated diamond FETs with Vth < −6 V and high on-current. *Advanced Electronic Materials*, 11, 2400770.
 - 📚 **`[sasama2025]`** Sasama, Y.; Iwasaki, T.; Imura, M.; Watanabe, K.; Taniguchi, T.; Yamaguchi, T. (2025). Enhanced channel mobility of hexagonal boron nitride/hydrogen-terminated diamond heterojunction field-effect transistor. *Applied Physics Letters*, 127(14), 143502.
 
-## Thermal management and diamond-on-chip integration (15)
+## Thermal management and diamond-on-chip integration (16)
 
 - 📚 **`[carslaw1959]`** Carslaw, H. S.; Jaeger, J. C. (1959). Conduction of Heat in Solids (2nd ed.). *Oxford University Press*.
 - ✅ **`[glassbrenner1964]`** Glassbrenner, C. J.; Slack, G. A. (1964). Thermal conductivity of silicon and germanium from 3 K to the melting point. *Physical Review*, 134, A1058. [doi:10.1103/physrev.134.a1058](https://doi.org/10.1103/physrev.134.a1058)
 - 📚 **`[ho1972]`** Ho, C. Y.; Powell, R. W.; Liley, P. E. (1972). Thermal Conductivity of the Elements. *Journal of Physical and Chemical Reference Data*, 1(2), 279-421.
 - ✅ **`[francis2010]`** Francis, D.; Faili, F.; Babic, D.; et al. (2010). Formation and characterization of 4-inch GaN-on-diamond substrates. *Diamond and Related Materials*, 19, 229. [doi:10.1016/j.diamond.2009.08.017](https://doi.org/10.1016/j.diamond.2009.08.017)
+- 📚 **`[msolli2012]`** Msolli, S.; Baazaoui, A.; Dalverny, O.; et al. (2012). Viscoplastic behavior of diamond die attach subjected to high temperature conditions. *EuroSimE 2012*, core.ac.uk 12044321.
 - ✅ **`[cho2014]`** Cho, J.; Li, Y.; Hoke, W. E.; et al. (2014). Phonon scattering in strained transition layers for GaN heteroepitaxy. *Physical Review B*, 89, 115301. [doi:10.1103/physrevb.89.115301](https://doi.org/10.1103/physrevb.89.115301)
 - ✅ **`[moore2014]`** Moore, A. L.; Shi, L. (2014). Emerging challenges and materials for thermal management of electronics. *Materials Today*, 17, 163. [doi:10.1016/j.mattod.2014.04.003](https://doi.org/10.1016/j.mattod.2014.04.003)
 - ✅ **`[pomeroy2014]`** Pomeroy, J. W.; Bernardoni, M.; Dumka, D. C.; Fanning, D. M.; Kuball, M. (2014). Low thermal resistance GaN-on-diamond transistors characterized by three-dimensional Raman thermography mapping. *Applied Physics Letters*, 104, 083513. [doi:10.1063/1.4865583](https://doi.org/10.1063/1.4865583)
@@ -205,8 +224,9 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[aller2025]`** Aller, H. T.; Pfeifer, T. W.; Mamun, A.; et al. (2025). Low thermal resistance of diamond-AlGaN interfaces achieved using carbide interlayers. *Advanced Materials Interfaces*, 12(3), 2400575.
 - 📚 **`[xu2025]`** Xu, B.; Mu, F.; Liu, Y.; Guo, R.; Hu, S.; Shiomi, J. (2025). Record-low thermal boundary resistance at bonded GaN/diamond interface by controlling ultrathin heterogeneous amorphous layer. *Acta Materialia*, 282, 120458.
 
-## Nitrogen-vacancy (NV) center physics (60)
+## Nitrogen-vacancy (NV) center physics (61)
 
+- 📚 **`[bloch1946]`** Bloch, F. (1946). Nuclear induction. *Physical Review*, 70, 460.
 - ✅ **`[davies1976]`** Davies, G.; Hamer, M. F. (1976). Optical studies of the 1.945 eV vibronic band in diamond. *Proceedings of the Royal Society A*, 348, 285. [doi:10.1098/rspa.1976.0039](https://doi.org/10.1098/rspa.1976.0039)
 - ✅ **`[loubser1978]`** Loubser, J. H. N.; van Wyk, J. A. (1978). Electron spin resonance in the study of diamond. *Reports on Progress in Physics*, 41, 1201. [doi:10.1088/0034-4885/41/8/002](https://doi.org/10.1088/0034-4885/41/8/002)
 - ✅ **`[gruber1997]`** Gruber, A.; Draebenstedt, A.; Tietz, C.; et al. (1997). Scanning confocal optical microscopy and magnetic resonance on single defect centers. *Science*, 276, 2012. [doi:10.1126/science.276.5321.2012](https://doi.org/10.1126/science.276.5321.2012)
@@ -268,13 +288,14 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[joliffe2024]`** Joliffe, M.; Vorobyov, V.; Wrachtrup, J. (2024). Readout of strongly coupled NV center-pair spin states with deep neural networks. *arXiv*, 2412.19581.
 - ✅ **`[williams2026]`** Williams, H.; Newman, A.; Graham, S.; Stephen, C.; Morley, G. (2026). A portable LED-based diamond magnetometer for outreach and teaching labs. *American Journal of Physics*, 94, 489. [doi:10.1119/5.0295777](https://doi.org/10.1119/5.0295777)
 
-## Quantum sensing (18)
+## Quantum sensing (20)
 
 - 📚 **`[born1999]`** Born, M.; Wolf, E. (1999). Principles of Optics: Electromagnetic Theory of Propagation, Interference and Diffraction of Light (7th expanded ed.). *Cambridge University Press*.
 - ✅ **`[balasubramanian2008]`** Balasubramanian, G.; Chan, I. Y.; Kolesov, R.; et al. (2008). Nanoscale imaging magnetometry with diamond spins under ambient conditions. *Nature*, 455, 648. [doi:10.1038/nature07278](https://doi.org/10.1038/nature07278)
 - ✅ **`[maze2008]`** Maze, J. R.; Stanwix, P. L.; Hodges, J. S.; et al. (2008). Nanoscale magnetic sensing with an individual electronic spin in diamond. *Nature*, 455, 644. [doi:10.1038/nature07279](https://doi.org/10.1038/nature07279)
 - ✅ **`[taylor2008]`** Taylor, J. M.; Cappellaro, P.; Childress, L.; et al. (2008). High-sensitivity diamond magnetometer with nanoscale resolution. *Nature Physics*, 4, 810. [doi:10.1038/nphys1075](https://doi.org/10.1038/nphys1075)
 - ✅ **`[dolde2011]`** Dolde, F.; Fedder, H.; Doherty, M. W.; et al. (2011). Electric-field sensing using single diamond spins. *Nature Physics*, 7, 459. [doi:10.1038/nphys1969](https://doi.org/10.1038/nphys1969)
+- 📚 **`[maletinsky2012]`** Maletinsky, P.; Hong, S.; Grinolds, M. S.; Hausmann, B.; Lukin, M. D.; Walsworth, R. L.; Loncar, M.; Yacoby, A. (2012). A robust scanning diamond sensor for nanoscale imaging with single nitrogen-vacancy centres. *Nature Nanotechnology*, 7, 320.
 - ✅ **`[kucsko2013]`** Kucsko, G.; Maurer, P. C.; Yao, N. Y.; et al. (2013). Nanometre-scale thermometry in a living cell. *Nature*, 500, 54. [doi:10.1038/nature12373](https://doi.org/10.1038/nature12373)
 - ✅ **`[toyli2013]`** Toyli, D. M.; de las Casas, C. F.; Christle, D. J.; Dobrovitski, V. V.; Awschalom, D. D. (2013). Fluorescence thermometry enhanced by the quantum coherence of single spins in diamond. *Proceedings of the National Academy of Sciences*, 110, 8417. [doi:10.1073/pnas.1306825110](https://doi.org/10.1073/pnas.1306825110)
 - ✅ **`[rondin2014]`** Rondin, L.; Tetienne, J.-P.; Hingant, T.; et al. (2014). Magnetometry with nitrogen-vacancy defects in diamond. *Reports on Progress in Physics*, 77, 056503. [doi:10.1088/0034-4885/77/5/056503](https://doi.org/10.1088/0034-4885/77/5/056503)
@@ -288,8 +309,9 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[barry2020]`** Barry, J. F.; Schloss, J. M.; Bauch, E.; et al. (2020). Sensitivity optimization for NV-diamond magnetometry. *Reviews of Modern Physics*, 92, 015004. [doi:10.1103/revmodphys.92.015004](https://doi.org/10.1103/revmodphys.92.015004)
 - ✅ **`[turner2020]`** Turner, M. J.; Langellier, N.; Bainbridge, R.; et al. (2020). Magnetic field fingerprinting of integrated-circuit activity with a quantum diamond microscope. *Physical Review Applied*, 14, 014097. [doi:10.1103/physrevapplied.14.014097](https://doi.org/10.1103/physrevapplied.14.014097)
 - ✅ **`[stuerner2021]`** Stürner, F. M.; Brenneis, A.; Buck, T.; et al. (2021). Integrated and portable magnetometer based on nitrogen-vacancy ensembles in diamond. *Advanced Quantum Technologies*, 4, 2000111. [doi:10.1002/qute.202000111](https://doi.org/10.1002/qute.202000111)
+- 📚 **`[oh2023]`** Oh, S.; Lee, S.-J.; Shim, J. H.; et al. (2023). Quantum diamond microscopy with optimized magnetic field sensitivity and sub-ms temporal resolution. *arXiv*, 2301.05853.
 
-## NV center fabrication and placement (37)
+## NV center fabrication and placement (51)
 
 - ✅ **`[jamieson2005]`** Jamieson, D. N.; Yang, C.; Hopf, T.; et al. (2005). Controlled shallow single-ion implantation in silicon using an active substrate for sub-20-keV ions. *Applied Physics Letters*, 86, 202101. [doi:10.1063/1.1925320](https://doi.org/10.1063/1.1925320)
 - ✅ **`[meijer2005]`** Meijer, J.; Burchard, B.; Domhan, M.; et al. (2005). Generation of single color centers by focused nitrogen implantation. *Applied Physics Letters*, 87, 261909. [doi:10.1063/1.2103389](https://doi.org/10.1063/1.2103389)
@@ -304,6 +326,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[ishikawa2012]`** Ishikawa, T.; Fu, K.-M. C.; Santori, C.; et al. (2012). Optical and spin coherence properties of nitrogen-vacancy centers placed in a 100 nm thick isotopically purified diamond layer. *Nano Letters*, 12, 2083. [doi:10.1021/nl300350r](https://doi.org/10.1021/nl300350r)
 - ✅ **`[kasu2012]`** Kasu, M.; Sato, H.; Hirama, K. (2012). Thermal stabilization of hole channel on H-terminated diamond surface by using atomic-layer-deposited Al2O3 overlayer and its electric properties. *Applied Physics Express*, 5, 025701. [doi:10.1143/apex.5.025701](https://doi.org/10.1143/apex.5.025701)
 - ✅ **`[ohno2012]`** Ohno, K.; Heremans, F. J.; Bassett, L. C.; et al. (2012). Engineering shallow spins in diamond with nitrogen delta-doping. *Applied Physics Letters*, 101, 082413. [doi:10.1063/1.4748280](https://doi.org/10.1063/1.4748280)
+- 📚 **`[ovartchaiyapong2012]`** Ovartchaiyapong, P.; Pascal, L. M. A.; Myers, B. A.; Lauria, P.; Bleszynski Jayich, A. C. (2012). High quality factor single-crystal diamond mechanical resonators. *Applied Physics Letters*, 101, 163505.
 - 📚 **`[stacey2012]`** Stacey, A.; Karle, T. J.; McGuinness, L. P.; et al. (2012). Depletion of nitrogen-vacancy color centers in diamond via hydrogen passivation. *Applied Physics Letters*, 100(7), 071902.
 - ✅ **`[yamamoto2013]`** Yamamoto, T.; Umeda, T.; Watanabe, K.; et al. (2013). Extending spin coherence times of diamond qubits by high-temperature annealing. *Physical Review B*, 88, 075206. [doi:10.1103/physrevb.88.075206](https://doi.org/10.1103/physrevb.88.075206)
 - ✅ **`[chu2014]`** Chu, Y.; de Leon, N. P.; Shields, B. J.; et al. (2014). Coherent optical transitions in implanted nitrogen vacancy centers. *Nano Letters*, 14, 1982. [doi:10.1021/nl404836p](https://doi.org/10.1021/nl404836p)
@@ -312,27 +335,43 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[itoh2014]`** Itoh, K. M.; Watanabe, H. (2014). Isotope engineering of silicon and diamond for quantum computing and sensing applications. *MRS Communications*, 4, 143. [doi:10.1557/mrc.2014.32](https://doi.org/10.1557/mrc.2014.32)
 - ✅ **`[lesik2014]`** Lesik, M.; Tetienne, J.-P.; Tallaire, A.; et al. (2014). Perfect preferential orientation of nitrogen-vacancy defects in a synthetic diamond sample. *Applied Physics Letters*, 104, 113107. [doi:10.1063/1.4869103](https://doi.org/10.1063/1.4869103)
 - ✅ **`[michl2014]`** Michl, J.; Teraji, T.; Zaiser, S.; et al. (2014). Perfect alignment and preferential orientation of nitrogen-vacancy centers during chemical vapor deposition diamond growth on (111) surfaces. *Applied Physics Letters*, 104, 102407. [doi:10.1063/1.4868128](https://doi.org/10.1063/1.4868128)
+- 📚 **`[mizuochi2014]`** Mizuochi, N. (2014). Single photon emission and quantum information device by using NV center in diamond (in Japanese). *Kogaku (Japanese Journal of Optics)*, 43(8), 376–381.
 - ✅ **`[ohno2014]`** Ohno, K.; Heremans, F. J.; de las Casas, C. F.; et al. (2014). Three-dimensional localization of spins in diamond using 12C implantation. *Applied Physics Letters*, 105, 052406. [doi:10.1063/1.4890613](https://doi.org/10.1063/1.4890613)
 - ✅ **`[bayn2015]`** Bayn, I.; Chen, E. H.; Trusheim, M. E.; et al. (2015). Generation of ensembles of individually resolvable nitrogen vacancies using nanometer-scale apertures in ultrahigh-aspect ratio planar implantation masks. *Nano Letters*, 15, 1751. [doi:10.1021/nl504441m](https://doi.org/10.1021/nl504441m)
+- ✅ **`[hill2016]`** Hill, P.; Liu, H.; Leyman, R.; et al. (2016). Microfabrication of thin film diamond optical devices. *strathprints.strath.ac.uk*, accessed 17 November 2026.
 - ✅ **`[jakobi2016]`** Jakobi, I.; Momenzadeh, S. A.; Favaro de Oliveira, F.; et al. (2016). Efficient creation of dipolar coupled nitrogen-vacancy spin qubits in diamond. *Journal of Physics: Conference Series*, 752, 012001. [doi:10.1088/1742-6596/752/1/012001](https://doi.org/10.1088/1742-6596/752/1/012001)
 - ✅ **`[mclellan2016]`** McLellan, C. A.; Myers, B. A.; Kraemer, S.; et al. (2016). Patterned formation of highly coherent nitrogen-vacancy centers using a focused electron irradiation technique. *Nano Letters*, 16, 2450. [doi:10.1021/acs.nanolett.5b05304](https://doi.org/10.1021/acs.nanolett.5b05304)
+- 📚 **`[mitchell2016]`** Mitchell, M.; Khanaliloo, B.; Lake, D. P.; Masuda, T.; Hadden, J. P.; Barclay, P. E. (2016). Single-crystal diamond low-dissipation cavity optomechanics. *Optica*, 3, 963.
+- 📚 **`[moore2016]`** Moore, M.; Nailer, S. G.; Wierzchowski, W. K. (2016). Optical and X-ray topographic studies of dislocations, growth-sector boundaries, and stacking faults in synthetic diamonds. *Crystals*, 6, 71.
 - ✅ **`[scarabelli2016]`** Scarabelli, D.; Trusheim, M.; Gaathon, O.; Englund, D.; Wind, S. J. (2016). Nanoscale engineering of closely-spaced coupled spins in diamond. *Nano Letters*, 16, 4982. [doi:10.1021/acs.nanolett.6b01692](https://doi.org/10.1021/acs.nanolett.6b01692)
 - ✅ **`[schukraft2016]`** Schukraft, M.; Zheng, J.; Schroeder, T.; et al. (2016). Precision nanoimplantation of nitrogen vacancy centers into diamond photonic crystal cavities and waveguides. *APL Photonics*, 1, 020801. [doi:10.1063/1.4948746](https://doi.org/10.1063/1.4948746)
 - ✅ **`[chen2017]`** Chen, Y.-C.; Salter, P. S.; Knauer, S.; et al. (2017). Laser writing of coherent colour centres in diamond. *Nature Photonics*, 11, 77. [doi:10.1038/nphoton.2016.234](https://doi.org/10.1038/nphoton.2016.234)
 - ✅ **`[favaro2017]`** Favaro de Oliveira, F.; Antonov, D.; Wang, Y.; et al. (2017). Tailoring spin defects in diamond by lattice charging. *Nature Communications*, 8, 15409. [doi:10.1038/ncomms15409](https://doi.org/10.1038/ncomms15409)
 - ✅ **`[ozawa2017]`** Ozawa, H.; Tahara, K.; Ishiwata, H.; Hatano, M.; Iwasaki, T. (2017). Formation of perfectly aligned nitrogen-vacancy-center ensembles in chemical-vapor-deposition-grown diamond (111). *Applied Physics Express*, 10, 045501. [doi:10.7567/apex.10.045501](https://doi.org/10.7567/apex.10.045501)
 - ✅ **`[schroder2017]`** Schroeder, T.; Trusheim, M. E.; Walsh, M.; et al. (2017). Scalable focused ion beam creation of nearly lifetime-limited single quantum emitters in diamond nanostructures. *Nature Communications*, 8, 15376. [doi:10.1038/ncomms15376](https://doi.org/10.1038/ncomms15376)
+- 📚 **`[broadway2018]`** Broadway, D. A.; Dontschuk, N.; Tsai, A.; et al. (2018). Spatial mapping of band bending in semiconductor devices using in situ quantum sensors. *Nature Electronics*, 1, 502.
 - ✅ **`[luhmann2018]`** Lühmann, T.; Raatz, N.; John, R.; et al. (2018). Screening and engineering of colour centres in diamond. *Journal of Physics D: Applied Physics*, 51, 483002. [doi:10.1088/1361-6463/aadfab](https://doi.org/10.1088/1361-6463/aadfab)
+- 📚 **`[matsumae2018]`** Matsumae, T.; Kurashima, Y.; Umezawa, H.; Mokuno, Y.; Takagi, H. (2018). Room-temperature bonding of single-crystal diamond and Si using Au/Au atomic diffusion bonding in atmospheric air. *Microelectronic Engineering*, 195, 68.
+- 📚 **`[mitchell2019]`** Mitchell, M.; Lake, D. P.; Barclay, P. E. (2018). Realizing Q > 300,000 in diamond microdisks for optomechanics via etch optimization. *arXiv*, 1808.09883.
 - ✅ **`[chen2019]`** Chen, Y.-C.; Griffiths, B.; Weng, L.; et al. (2019). Laser writing of individual nitrogen-vacancy defects in diamond with near-unity yield. *Optica*, 6, 662. [doi:10.1364/optica.6.000662](https://doi.org/10.1364/optica.6.000662)
 - ✅ **`[grootberning2019]`** Groot-Berning, K.; Kornher, T.; Jacob, G.; et al. (2019). Deterministic single-ion implantation of rare-earth ions for nanometer-resolution color-center generation. *Physical Review Letters*, 123, 106802. [doi:10.1103/physrevlett.123.106802](https://doi.org/10.1103/physrevlett.123.106802)
+- 📚 **`[hicks2019]`** Hicks, M.-L.; Pakpour-Tabrizi, A. C.; Jackman, R. B. (2019). Diamond etching beyond 10 μm with near-zero micromasking. *Scientific Reports*, 9, 15619.
 - ✅ **`[luhmann2019]`** Lühmann, T.; John, R.; Wunderlich, R.; Meijer, J.; Pezzagna, S. (2019). Coulomb-driven single defect engineering for scalable qubits and spin sensors in diamond. *Nature Communications*, 10, 4956. [doi:10.1038/s41467-019-12556-0](https://doi.org/10.1038/s41467-019-12556-0)
 - ✅ **`[smith2019]`** Smith, J. M.; Meynell, S. A.; Bleszynski Jayich, A. C.; Meijer, J. (2019). Colour centre generation in diamond for quantum technologies. *Nanophotonics*, 8, 1889. [doi:10.1515/nanoph-2019-0196](https://doi.org/10.1515/nanoph-2019-0196)
 - ✅ **`[vandam2019]`** van Dam, S. B.; Walsh, M.; Degen, M. J.; et al. (2019). Optical coherence of diamond nitrogen-vacancy centers formed by ion implantation and annealing. *Physical Review B*, 99, 161203. [doi:10.1103/physrevb.99.161203](https://doi.org/10.1103/physrevb.99.161203)
+- 📚 **`[zhang2022]`** Zhang, X.; Wei, Q.; Wang, H.-X. (2022). Research studies on kerf quality of cutting single crystal diamond with water-jet guided laser. *Journal of Optoelectronics and Advanced Materials*, 24, 162.
+- 📚 **`[dai2023]`** Dai, C.; Wang, Y.; Lin, P.; Hao, Z.; Wang, C.; Feng, X.; Liu, X. (2023). Pressureless silver sintering die attach for a Schottky barrier diode. *Frontiers in Materials*, 10, 1297827.
+- 📚 **`[mccloskey2024]`** McCloskey, D. J.; Roberts, D.; Rodgers, L. V. H.; et al. (2024). Methods for color center preserving hydrogen-termination of diamond. *Advanced Materials Interfaces*, 11(24) (arXiv:2406.12249).
+- ✅ **`[mibl2024]`** Michigan Ion Beam Laboratory, University of Michigan (2024). Approved rates for use of the Michigan Ion Beam Laboratory (starting 1 September 2024). *mibl.engin.umich.edu*, accessed 10 November 2026.
+- ✅ **`[lattispec2026]`** Adámas Nanotechnologies (sold through LattiSpec) (2026). High NV content plates, 3.2 × 2.4 × 1.2 mm, HPHT type Ib (store listing). *lattispec.com*, accessed 10 November 2026.
 
-## Quantum computing with diamond spins (77)
+## Quantum computing with diamond spins (80)
 
+- 📚 **`[itano1993]`** Itano, W. M.; Bergquist, J. C.; Bollinger, J. J.; et al. (1993). Quantum projection noise: population fluctuations in two-level systems. *Physical Review A*, 47, 3554.
 - ✅ **`[kane1998]`** Kane, B. E. (1998). A silicon-based nuclear spin quantum computer. *Nature*, 393, 133. [doi:10.1038/30156](https://doi.org/10.1038/30156)
+- 📚 **`[wootters1998]`** Wootters, W. K. (1998). Entanglement of formation of an arbitrary state of two qubits. *Physical Review Letters*, 80, 2245.
 - ✅ **`[divincenzo2000]`** DiVincenzo, D. P. (2000). The physical implementation of quantum computation. *Fortschritte der Physik*, 48, 771. [doi:10.1002/3527603182.ch1](https://doi.org/10.1002/3527603182.ch1)
+- 📚 **`[nielsen2002]`** Nielsen, M. A. (2002). A simple formula for the average gate fidelity of a quantum dynamical operation. *Physics Letters A*, 303, 249.
 - ✅ **`[barrett2005]`** Barrett, S. D.; Kok, P. (2005). Efficient high-fidelity quantum computation using matter qubits and linear optics. *Physical Review A*, 71, 060310. [doi:10.1103/physreva.71.060310](https://doi.org/10.1103/physreva.71.060310)
 - ✅ **`[wrachtrup2006]`** Wrachtrup, J.; Jelezko, F. (2006). Processing quantum information in diamond. *Journal of Physics: Condensed Matter*, 18, S807. [doi:10.1088/0953-8984/18/21/s08](https://doi.org/10.1088/0953-8984/18/21/s08)
 - ✅ **`[dutt2007]`** Gurudev Dutt, M. V.; Childress, L.; Jiang, L.; et al. (2007). Quantum register based on individual electronic and nuclear spin qubits in diamond. *Science*, 316, 1312. [doi:10.1126/science.1139831](https://doi.org/10.1126/science.1139831)
@@ -409,8 +448,10 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[etxezarreta2025]`** Etxezarreta Martinez, J.; Schnabl, P.; Oliva del Moral, J.; et al. (2026). Leveraging biased noise for more efficient quantum error correction at the circuit level with two-level qubits. *Physical Review Applied*, 25(1), 014021.
 - 📚 **`[jager2026]`** Jäger, T.; Kwon, M.; Keller, M.; et al. (2026). Modeling quantum volume using randomized benchmarking of room-temperature NV center quantum registers. *npj Quantum Information*, 12(1), 6.
 
-## Photonics, other color centers, and quantum networks (37)
+## Photonics, other color centers, and quantum networks (40)
 
+- 📚 **`[ekert1991]`** Ekert, A. K. (1991). Quantum cryptography based on Bell's theorem. *Physical Review Letters*, 67, 661.
+- 📚 **`[bennett1992]`** Bennett, C. H.; Brassard, G.; Mermin, N. D. (1992). Quantum cryptography without Bell's theorem. *Physical Review Letters*, 68, 557.
 - ✅ **`[babinec2010]`** Babinec, T. M.; Hausmann, B. J. M.; Khan, M.; et al. (2010). A diamond nanowire single-photon source. *Nature Nanotechnology*, 5, 195. [doi:10.1038/nnano.2010.6](https://doi.org/10.1038/nnano.2010.6)
 - ✅ **`[hadden2010]`** Hadden, J. P.; Harrison, J. P.; Stanley-Clarke, A. C.; et al. (2010). Strongly enhanced photon collection from diamond defect centers under microfabricated integrated solid immersion lenses. *Applied Physics Letters*, 97, 241901. [doi:10.1063/1.3519847](https://doi.org/10.1063/1.3519847)
 - ✅ **`[togan2010]`** Togan, E.; Chu, Y.; Trifonov, A. S.; et al. (2010). Quantum entanglement between an optical photon and a solid-state spin qubit. *Nature*, 466, 730. [doi:10.1038/nature09256](https://doi.org/10.1038/nature09256)
@@ -434,6 +475,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[lenzini2018]`** Lenzini, F.; Gruhler, N.; Walter, N.; Pernice, W. H. P. (2018). Diamond as a platform for integrated quantum photonics. *Advanced Quantum Technologies*, 1, 1800061. [doi:10.1002/qute.201800061](https://doi.org/10.1002/qute.201800061)
 - ✅ **`[rose2018]`** Rose, B. C.; Huang, D.; Zhang, Z.-H.; et al. (2018). Observation of an environmentally insensitive solid-state spin defect in diamond. *Science*, 361, 60. [doi:10.1126/science.aao0290](https://doi.org/10.1126/science.aao0290)
 - ✅ **`[bradac2019]`** Bradac, C.; Gao, W.; Forneris, J.; Trusheim, M. E.; Aharonovich, I. (2019). Quantum nanophotonics with group IV defects in diamond. *Nature Communications*, 10, 5625. [doi:10.1038/s41467-019-13332-w](https://doi.org/10.1038/s41467-019-13332-w)
+- 📚 **`[wan2019]`** Wan, N. H.; Lu, T.-J.; Chen, K. C.; et al. (2019). Large-scale integration of near-indistinguishable artificial atoms in hybrid photonic circuits (preprint of wan2020). *arXiv*, 1911.05265.
 - ✅ **`[bhaskar2020]`** Bhaskar, M. K.; Riedinger, R.; Machielse, B.; et al. (2020). Experimental demonstration of memory-enhanced quantum communication. *Nature*, 580, 60. [doi:10.1038/s41586-020-2103-5](https://doi.org/10.1038/s41586-020-2103-5)
 - ✅ **`[trusheim2020]`** Trusheim, M. E.; Pingault, B.; Wan, N. H.; et al. (2020). Transform-limited photons from a coherent tin-vacancy spin in diamond. *Physical Review Letters*, 124, 023602. [doi:10.1103/physrevlett.124.023602](https://doi.org/10.1103/physrevlett.124.023602)
 - ✅ **`[wan2020]`** Wan, N. H.; Lu, T.-J.; Chen, K. C.; et al. (2020). Large-scale integration of artificial atoms in hybrid photonic circuits. *Nature*, 583, 226. [doi:10.1038/s41586-020-2441-3](https://doi.org/10.1038/s41586-020-2441-3)
@@ -449,23 +491,68 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[li2024]`** Li, L.; De Santis, L.; Harris, I. B. W.; et al. (2024). Heterogeneous integration of spin-photon interfaces with a CMOS platform. *Nature*, 630, 70. [doi:10.1038/s41586-024-07371-7](https://doi.org/10.1038/s41586-024-07371-7)
 - ✅ **`[stolk2024]`** Stolk, A. J.; van der Enden, K. L.; Slater, M.-C.; et al. (2024). Metropolitan-scale heralded entanglement of solid-state qubits. *Science Advances*, 10, eadp6442. [doi:10.1126/sciadv.adp6442](https://doi.org/10.1126/sciadv.adp6442)
 
-## Industry and news (2025-2026) (9)
+## Industry, products and news (54)
 
+- ✅ **`[nttbrl2009]`** NTT Basic Research Laboratories (2009). Research activities 2009, report 02 (diamond transistors in NO2). *rd.ntt*, accessed 17 November 2026.
+- ✅ **`[nttbrl2011]`** NTT Basic Research Laboratories (2011). Research activities 2011, report 05 (Al2O3-passivated diamond transistors). *rd.ntt*, accessed 17 November 2026.
+- ✅ **`[aipnews2018]`** AIP Publishing (2018). Diamond-based circuits can take the heat for advanced applications (news). *publishing.aip.org*, accessed 17 November 2026.
+- ✅ **`[lockheed2019]`** DSIAC (reprinted from GPS World) (2019). Quantum magnetometer senses its place (17 September 2019). *dsiac.dtic.mil*, accessed 16 November 2026.
+- ✅ **`[qnami2019]`** Qnami (distributed by HORIBA) (2019). Quantilever MX specification sheet (release version December 2019). *static.horiba.com*, accessed 16 November 2026.
+- ✅ **`[e6dnv2020]`** Element Six (2020). Element Six launches DNV-B1 quantum-grade diamond (news, 15 June 2020). *e6.com*, accessed 16 November 2026.
+- ✅ **`[e6dnv2021]`** Element Six (Business Wire) (2021). Element Six DNV-B14 quantum-grade diamond (press release, 20 September 2021). *businesswire.com*, accessed 16 November 2026.
 - ✅ **`[kasu2022talk]`** Kasu, M. (2022). 2-inch diamond wafer growth and high-power diamond MOSFET fabrication (seminar abstract reporting 2568 V, 7.54 mOhm cm2, 874.6 MW/cm2). *MIT.nano seminar series*, 29 November 2022.
+- ✅ **`[qb2022]`** Quantum Brilliance (2022). Pawsey commissions first room-temperature on-premises quantum computer in a supercomputing center (press release, 31 May 2022). *quantumbrilliance.com*, accessed 16 November 2026.
+- ✅ **`[diamondfoundry2023]`** Diamond Foundry (2023). World's first single-crystal diamond wafer (company insights page, 2 October 2023). *df.com*, accessed 16 November 2026.
+- ✅ **`[disco2024]`** DISCO Corporation (2024). KABRA laser slicing (press release). *disco.co.jp*, accessed 16 November 2026.
+- ✅ **`[kwantek2024]`** Kwan-tek (2024). Quantum diamond scan (service brochure). *kwan-tek.com*, accessed 17 November 2026.
+- ✅ **`[quantumdiamonds2024]`** The Quantum Insider (2024). QuantumDiamonds launches QD m.0 for semiconductor chip failure analysis (news, 1 October 2024). *thequantuminsider.com*, accessed 16 November 2026.
+- ✅ **`[cornes2025]`** Cornes Technologies (Seki Diamond Systems) (2025). SDS6K microwave plasma CVD system catalogue. *cornestech.co.jp*, accessed 16 November 2026.
+- ✅ **`[ncei2025]`** NOAA National Centers for Environmental Information (2025). Earth Magnetic Anomaly Grid (EMAG2) version 3. *ncei.noaa.gov*, accessed 18 November 2026.
 - ✅ **`[olcf2025]`** Oak Ridge Leadership Computing Facility (2025). Q&A: Inside Quantum Brilliance's quantum computer technology. *OLCF news*, 2 September 2025.
+- ✅ **`[ornl2025]`** Oak Ridge National Laboratory (2025). Q&A: inside Quantum Brilliance's quantum computer technology (news, 2 September 2025). *ornl.gov*, accessed 16 November 2026.
+- ✅ **`[adamasfnd2026]`** Adámas Nanotechnologies (2026). Functionalized red FND information (product page). *adamasnano.com (squarespace host)*, accessed 17 November 2026.
+- ✅ **`[akash2026]`** Journal of Electronic Defense (2026). Akash Systems puts GaN-on-diamond in orbit (news, 9 July 2026). *jedonline.com*, accessed 16 November 2026.
+- ✅ **`[alibabacvd2026]`** Alibaba.com (supplier not named) (2026). Synthetic diamond making machine for sale, 6 kW 60 mm CVD (marketplace listing). *alibaba.com*, accessed 18 November 2026.
+- ✅ **`[alibabampcvd2026]`** Alibaba.com (supplier not named) (2026). High-power MPCVD diamond growing machine (marketplace listing). *alibaba.com*, accessed 18 November 2026.
+- ✅ **`[asuultrafast2026]`** Arizona State University Ultrafast Laser Facility (2026). Rates. *cores.research.asu.edu*, accessed 18 November 2026.
+- ✅ **`[ciqtek2026]`** CIQTEK (distributed by Emona) (2026). Diamond Quantum Computer for Education (product page). *emona.com.au*, accessed 16 November 2026.
+- ✅ **`[coherentem152026]`** Coherent (2026). eM15 monocrystalline diamond cutting system (product page). *coherent.com*, accessed 17 November 2026.
+- ✅ **`[coherentqg2026]`** Coherent (2026). Single crystal diamond, quantum grade (datasheet). *coherent.com*, accessed 17 November 2026.
+- ✅ **`[dfsubstrate2026]`** Diamond Foundry (2026). 18 × 18 mm SCD semi substrate (store page). *df.com*, accessed 18 November 2026.
+- ✅ **`[diamondfoundry2026]`** Semiconductor Today (2026). Diamond Foundry unveils first 200 mm-diameter single-crystal diamond (news, 11 November 2026). *semiconductor-today.com*, accessed 16 November 2026.
+- ✅ **`[diamondmaterials2026]`** Diamond Materials GmbH (2026). Processing services (company page). *diamond-materials.com*, accessed 16 November 2026.
+- ✅ **`[diamondmaterialshs2026]`** Diamond Materials GmbH (2026). Diamond heat spreaders (product page). *diamond-materials.com*, accessed 17 November 2026.
 - ✅ **`[e6orbray2026]`** Semiconductor Today (2026). Element Six and Orbray accelerate wafer-scale single-crystal diamond for volume production. *Semiconductor Today (news)*, 16 June 2026.
+- ✅ **`[e6thermal2026]`** Element Six (2026). Thermal management diamond (product page). *e6.com*, accessed 16 November 2026.
+- ✅ **`[fraunhofercmw2026]`** Fraunhofer USA Center Midwest (2026). Diamond electronics (capabilities page). *cmw.fraunhofer.org*, accessed 16 November 2026.
+- ✅ **`[geometrics2026]`** Geometrics (2026). Magnetometer rentals. *geometrics.com*, accessed 18 November 2026.
+- ✅ **`[heidelbergumla2026]`** Heidelberg Instruments (2026). µMLA, the tabletop maskless aligner (fact sheet V5.0). *heidelberg-instruments.com (cdn.shopify.com)*, accessed 17 November 2026.
+- ✅ **`[hzdr2026]`** HZDR Innovation GmbH (2026). Ion implantation services. *hzdr-innovation.de*, accessed 16 November 2026.
+- ✅ **`[ibs2026]`** Ion Beam Services (2026). Ion implantation foundry services. *ionbeamservices.com*, accessed 16 November 2026.
+- ✅ **`[kwantek2026]`** Kwan-tek (2026). Quality control of quantum diamonds (service page). *kwan-tek.com*, accessed 17 November 2026.
+- ✅ **`[micchenguang2026]`** Chenguang Machinery and Electric Equipment Co., Ltd (Made-in-China.com) (2026). Lab grow single crystal diamond HPHT mono crystal diamond plate (marketplace listing). *made-in-china.com*, accessed 18 November 2026.
+- ✅ **`[micmoresuperhard2026]`** More Superhard Products Co., Ltd (Made-in-China.com) (2026). Single crystal diamond stone HPHT synthetic diamond plate (marketplace listing). *made-in-china.com*, accessed 18 November 2026.
+- ✅ **`[micromanipulator2026]`** Micromanipulator (2026). A hot chuck designed for your probe station (product page). *micromanipulator.com*, accessed 17 November 2026.
+- ✅ **`[mks2026]`** MKS Instruments (2026). Microwave solutions for single-crystal diamond wafers. *mks.com*, accessed 16 November 2026.
 - ✅ **`[ookuma2026]`** Jiji Press (2026). Diamond semiconductor plant completed in northeastern Japan. *Jiji Press (news)*, 29 May 2026.
+- ✅ **`[orbray2026]`** Orbray Co., Ltd. (2026). Diamond substrates (KENZAN Diamond): product page. *orbray.com*, accessed 16 November 2026.
+- ✅ **`[oxinst2026]`** Oxford Instruments Plasma Technology (2026). Plasma processing for quantum diamond and NV centres (application page). *plasma.oxinst.com*, accessed 16 November 2026.
 - ✅ **`[patsnap2026]`** Patsnap (2026). Diamond semiconductor wafer technology landscape 2026. *Patsnap R&D blog*, 15 May 2026.
 - ✅ **`[pen2026]`** Power Electronics News (2026). Analyzing industry efforts in scaling diamond semiconductor technology. *Power Electronics News*, 19 February 2026.
 - ✅ **`[qbtech2026]`** Quantum Brilliance (2026). Diamond quantum technology (technology overview page). *quantumbrilliance.com*, accessed September 2026.
+- ✅ **`[qcrsbquantum2026]`** Quantum Computing Report (2026). SBQuantum to launch diamond quantum magnetometer for MagQuest challenge (news). *quantumcomputingreport.com*, accessed 17 November 2026.
+- ✅ **`[qnami2026]`** Qnami (distributed by Quantum Design) (2026). ProteusQ specifications. *qd-europe.com*, accessed 16 November 2026.
+- ✅ **`[renishaw2026]`** Renishaw (2026). Carbon and diamond (Raman application page). *renishaw.com*, accessed 17 November 2026.
 - ✅ **`[saxonq2026]`** Greene, T. (2026). Engineers build world's first portable diamond-powered quantum computer (report on SaxonQ; vendor claims, not yet peer reviewed). *Live Science (news)*, 6 August 2026.
+- ✅ **`[sbquantum2026]`** The Quantum Insider (2026). SBQuantum to launch quantum sensor into space as part of the MagQuest challenge (news, 27 March 2026). *thequantuminsider.com*, accessed 16 November 2026.
 - ✅ **`[tqi2026]`** The Quantum Insider (2026). Top diamond NV-centre quantum computing companies in 2026. *The Quantum Insider*, 10 July 2026.
+- ✅ **`[ucmfs2026]`** Complutense University of Madrid, CAI Chemical Technologies (2026). Microfabrication of materials with femtosecond laser pulses (service rates). *cai.ucm.es*, accessed 18 November 2026.
 
 ## Teaching laboratories (1)
 
 - ✅ **`[sewani2020]`** Sewani, V. K.; Vallabhapurapu, H. H.; Yang, Y.; et al. (2020). Coherent control of NV- centers in diamond in a quantum teaching lab. *American Journal of Physics*, 88, 1156. [doi:10.1119/10.0001905](https://doi.org/10.1119/10.0001905)
 
-## Lithography and nanofabrication (29)
+## Lithography and nanofabrication (47)
 
 - ✅ **`[kanaya1972]`** Kanaya, K.; Okayama, S. (1972). Penetration and energy-loss theory of electrons in solid targets. *Journal of Physics D: Applied Physics*, 5, 43. [doi:10.1088/0022-3727/5/1/308](https://doi.org/10.1088/0022-3727/5/1/308)
 - ✅ **`[chang1975]`** Chang, T. H. P. (1975). Proximity effect in electron-beam lithography. *Journal of Vacuum Science and Technology*, 12, 1271. [doi:10.1116/1.568515](https://doi.org/10.1116/1.568515)
@@ -493,9 +580,27 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[vanschoot2017]`** van Schoot, J.; Troost, K.; Bornebroek, F.; et al. (2017). High-numerical aperture extreme ultraviolet scanner for 8-nm lithography and beyond. *Journal of Micro/Nanolithography, MEMS, and MOEMS*, 16(4), 041010. [doi:10.1117/1.jmm.16.4.041010](https://doi.org/10.1117/1.jmm.16.4.041010)
 - 📚 **`[bakshi2018]`** Bakshi, V. (Ed.) (2018). EUV Lithography (2nd ed.). *SPIE Press*.
 - 📚 **`[levinson2019]`** Levinson, H. J. (2019). Principles of Lithography (4th ed.). *SPIE Press*.
+- ✅ **`[maf2023]`** Molecular Analysis Facility, University of Washington (2023). Molecular Analysis Facility rates, effective 1 September 2023 (date no longer shown on 15 November 2026). *moles.washington.edu*, accessed 10 and 15 November 2026.
+- ✅ **`[osurc2023]`** Radiation Center, Oregon State University (2023). Radiation Center fees, 1 July 2023 to 30 June 2024. *radiationcenter.oregonstate.edu*, accessed 15 November 2026.
+- ✅ **`[cunyasrc2024]`** Photonics Initiative, CUNY Advanced Science Research Center (2024). ASRC Photonics core facility rates, effective 1 July 2024. *asrc.gc.cuny.edu*, accessed 15 November 2026.
+- ✅ **`[aalto2025]`** Aalto NeuroImaging, Aalto University (2025). Aalto NeuroImaging infrastructure rates (page updated 8 January 2025). *aalto.fi*, accessed 15 November 2026.
+- ✅ **`[aggiefab2025]`** AggieFab Nanofabrication Facility, Texas A&M University (2025). AggieFab fees, effective 1 October 2025. *aggiefab.tamu.edu*, accessed 15 November 2026.
+- ✅ **`[gatechims2025]`** Institute for Matter and Systems, Georgia Institute of Technology (2025). IMS cleanroom rates, effective 1 September 2025 (Laser Machining Lab hourly usage). *matter-systems.gatech.edu*, accessed 15 November 2026.
+- ✅ **`[umdrad2025]`** Radiation Facilities, University of Maryland (2025). Radiation Facilities fee schedule 2026-2027, effective 1 July 2025. *radiation.umd.edu*, accessed 15 November 2026.
 - ✅ **`[asmleuv2026]`** ASML (2026). EUV lithography systems (product page: 0.33 and 0.55 numerical aperture platforms). *asml.com*, accessed September 2026.
 - ✅ **`[asmlhighna2026]`** ASML (2026). High NA EUV reaches new readiness milestone with first high-volume logic product (press release). *asml.com*, 15 July 2026.
+- ✅ **`[asuaep2026]`** Advanced Electronics and Photonics core facility, Arizona State University (2026). AEP core facility rates (no date shown). *cores.research.asu.edu*, accessed 15 November 2026.
+- ✅ **`[ccmr2026]`** Cornell Center for Materials Research (2026). CCMR shared facility rates, internal Cornell use, fiscal year 2027 (effective 1 July 2026). *ccmr.cornell.edu*, accessed 10 and 15 November 2026.
+- ✅ **`[edmundoptics2026]`** Edmund Optics (UK store) (2026). 594 nm HeNe laser #28-062 and 635 nm laser diode #57-106 (store listings, prices excluding VAT). *edmundoptics.co.uk*, accessed 15 November 2026.
+- ✅ **`[element14sg2026]`** element14 Singapore (reseller) (2026). Infineon EVALDCLINKDPTTOBO1 800 V double-pulse test board (store listing). *sg.element14.com*, accessed 15 November 2026.
 - ✅ **`[imec2026]`** imec (2026). Imec receives the world's most advanced High NA EUV system (press release). *imec-int.com*, 18 March 2026.
+- ✅ **`[infraredcameras2026]`** Infrared Cameras Inc. (reseller) (2026). FLIR E8 Pro thermal camera (store listing). *buy.infraredcameras.com*, accessed 15 November 2026.
+- ✅ **`[quspin2026]`** QuSpin (2026). QZFM Gen-3 zero-field optically pumped magnetometer (product page with volume prices). *quspin.com*, accessed 15 November 2026.
+- ✅ **`[rigolna2026]`** RIGOL Technologies USA (2026). DG1000Z series function and arbitrary waveform generators (store listing). *rigolna.com*, accessed 15 November 2026.
+- ✅ **`[srs2026]`** Stanford Research Systems (2026). Product pages with base prices: DS345 function generator, SR860 lock-in amplifier, SR570 current preamplifier. *thinksrs.com*, accessed 15 November 2026.
+- ✅ **`[transcat2026]`** Transcat (reseller) (2026). GW Instek GPM-8213G digital AC power meter (store listing). *transcat.com*, accessed 15 November 2026.
+- ✅ **`[twinleaf2026]`** Twinleaf (2026). MS-1L and MS-2 four-layer magnetic shields (product pages). *twinleaf.com*, accessed 15 November 2026.
+- ✅ **`[wnf2026]`** Washington Nanofabrication Facility, University of Washington (2026). Washington Nanofabrication Facility rate structure, effective 1 March 2026 (hourly tool rates and access fees). *wnf.washington.edu*, accessed 10 and 15 November 2026.
 
 ## Power electronics and applications (20)
 
@@ -520,9 +625,10 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[meneghini2021]`** Meneghini, M.; De Santi, C.; Abid, I.; et al. (2021). GaN-based power devices: physics, reliability, and perspectives. *Journal of Applied Physics*, 130, 181101. [doi:10.1063/5.0061354](https://doi.org/10.1063/5.0061354)
 - 📚 **`[kassakian2023]`** Kassakian, J. G.; Perreault, D. J.; Verghese, G. C.; Schlecht, M. F. (2023). Principles of Power Electronics (2nd ed.). *Cambridge University Press*.
 
-## Applications and requirements (12)
+## Applications and requirements (13)
 
 - 📚 **`[howard1966]`** Howard, R. A. (1966). Information value theory. *IEEE Transactions on Systems Science and Cybernetics*, 2, 22-26.
+- 📚 **`[mankins1995]`** Mankins, J. C. (1995). Technology readiness levels: a white paper. *NASA Office of Space Access and Technology*, white paper.
 - 📚 **`[jansen1999]`** Jansen, M. J. W. (1999). Analysis of variance designs for model output. *Computer Physics Communications*, 117, 35-43.
 - ✅ **`[tapper2000]`** Tapper, R. J. (2000). Diamond detectors in particle physics. *Reports on Progress in Physics*, 63, 1273. [doi:10.1088/0034-4885/63/8/203](https://doi.org/10.1088/0034-4885/63/8/203)
 - 📚 **`[sobol2001]`** Sobol, I. M. (2001). Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. *Mathematics and Computers in Simulation*, 55, 271-280.
@@ -535,7 +641,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[webb2019]`** Webb, J. L.; Clement, J. D.; Troise, L.; et al. (2019). Nanotesla sensitivity magnetic field sensing using a compact diamond nitrogen-vacancy magnetometer. *Applied Physics Letters*, 114, 231103. [doi:10.1063/1.5095241](https://doi.org/10.1063/1.5095241)
 - ✅ **`[masanet2020]`** Masanet, E.; Shehabi, A.; Lei, N.; Smith, S.; Koomey, J. (2020). Recalibrating global data center energy-use estimates. *Science*, 367, 984. [doi:10.1126/science.aba3758](https://doi.org/10.1126/science.aba3758)
 
-## Digital design, processors, and design automation (21)
+## Digital design, processors, and design automation (23)
 
 - ✅ **`[elmore1948]`** Elmore, W. C. (1948). The transient response of damped linear networks with particular regard to wideband amplifiers. *Journal of Applied Physics*, 19, 55. [doi:10.1063/1.1697872](https://doi.org/10.1063/1.1697872)
 - ✅ **`[landauer1961]`** Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5, 183. [doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -558,6 +664,8 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[shalan2020]`** Shalan, M.; Edwards, T. (2020). Building OpenLANE: a 130nm OpenROAD-based tapeout-proven flow. *Proceedings of the International Conference on Computer-Aided Design (ICCAD)*, invited paper.
 - ✅ **`[biggs2021]`** Biggs, J.; Myers, J.; Kufel, J.; et al. (2021). A natively flexible 32-bit Arm microprocessor. *Nature*, 595, 532. [doi:10.1038/s41586-021-03625-w](https://doi.org/10.1038/s41586-021-03625-w)
 - ✅ **`[ozer2024]`** Ozer, E.; Kufel, J.; Prakash, S.; et al. (2024). Bendable non-silicon RISC-V microprocessor. *Nature*, 634, 341. [doi:10.1038/s41586-024-07976-y](https://doi.org/10.1038/s41586-024-07976-y)
+- ✅ **`[europractice2026]`** EUROPRACTICE (2026). Schedules and prices 2026 (multi-project wafer runs). *europractice-ic.com*, accessed 10 November 2026.
+- ✅ **`[tinytapeout2026]`** Tiny Tapeout (2026). Analog specs: pricing for the sky130A shuttle. *tinytapeout.com*, accessed 10 November 2026.
 
 ## Analog design and compact models (13)
 
@@ -575,7 +683,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[tsividis2011]`** Tsividis, Y.; McAndrew, C. (2011). Operation and Modeling of the MOS Transistor (3rd ed.). *Oxford University Press*.
 - 📚 **`[razavi2017]`** Razavi, B. (2017). Design of Analog CMOS Integrated Circuits (2nd ed.). *McGraw-Hill*.
 
-## Quantum control, open systems, and error correction (34)
+## Quantum control, open systems, and error correction (36)
 
 - ✅ **`[rabi1937]`** Rabi, I. I. (1937). Space quantization in a gyrating magnetic field. *Physical Review*, 51, 652. [doi:10.1103/physrev.51.652](https://doi.org/10.1103/physrev.51.652)
 - ✅ **`[hahn1950]`** Hahn, E. L. (1950). Spin echoes. *Physical Review*, 80, 580. [doi:10.1103/physrev.80.580](https://doi.org/10.1103/physrev.80.580)
@@ -586,6 +694,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[gorini1976]`** Gorini, V.; Kossakowski, A.; Sudarshan, E. C. G. (1976). Completely positive dynamical semigroups of N-level systems. *Journal of Mathematical Physics*, 17, 821.
 - ✅ **`[lindblad1976]`** Lindblad, G. (1976). On the generators of quantum dynamical semigroups. *Communications in Mathematical Physics*, 48, 119. [doi:10.1007/bf01608499](https://doi.org/10.1007/bf01608499)
 - ✅ **`[gullion1990]`** Gullion, T.; Baker, D. B.; Conradi, M. S. (1990). New, compensated Carr-Purcell sequences. *Journal of Magnetic Resonance*, 89, 479. [doi:10.1016/0022-2364(90)90331-3](https://doi.org/10.1016/0022-2364(90)90331-3)
+- 📚 **`[wimperis1994]`** Wimperis, S. (1994). Broadband, narrowband, and passband composite pulses for use in advanced NMR experiments. *Journal of Magnetic Resonance, Series A*, 109, 221.
 - ✅ **`[shor1995]`** Shor, P. W. (1995). Scheme for reducing decoherence in quantum computer memory. *Physical Review A*, 52, R2493. [doi:10.1103/physreva.52.r2493](https://doi.org/10.1103/physreva.52.r2493)
 - ✅ **`[steane1996]`** Steane, A. M. (1996). Error correcting codes in quantum theory. *Physical Review Letters*, 77, 793. [doi:10.1103/physrevlett.77.793](https://doi.org/10.1103/physrevlett.77.793)
 - 📚 **`[gottesman1997]`** Gottesman, D. (1997). Stabilizer codes and quantum error correction (doctoral thesis). *California Institute of Technology; arXiv*, quant-ph/9705052.
@@ -606,14 +715,19 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[magesan2011]`** Magesan, E.; Gambetta, J. M.; Emerson, J. (2011). Scalable and robust randomized benchmarking of quantum processes. *Physical Review Letters*, 106, 180504. [doi:10.1103/physrevlett.106.180504](https://doi.org/10.1103/physrevlett.106.180504)
 - ✅ **`[johansson2012]`** Johansson, J. R.; Nation, P. D.; Nori, F. (2012). QuTiP: an open-source Python framework for the dynamics of open quantum systems. *Computer Physics Communications*, 183, 1760. [doi:10.1016/j.cpc.2012.02.021](https://doi.org/10.1016/j.cpc.2012.02.021)
 - ✅ **`[peruzzo2014]`** Peruzzo, A.; McClean, J.; Shadbolt, P.; et al. (2014). A variational eigenvalue solver on a photonic quantum processor. *Nature Communications*, 5, 4213. [doi:10.1038/ncomms5213](https://doi.org/10.1038/ncomms5213)
+- 📚 **`[binder2017]`** Binder, J. M.; Stark, A.; Tomek, N.; et al. (2017). Qudi: a modular python suite for experiment control and data processing. *SoftwareX*, arXiv:1611.09146.
 - ✅ **`[cross2019]`** Cross, A. W.; Bishop, L. S.; Sheldon, S.; Nation, P. D.; Gambetta, J. M. (2019). Validating quantum computers using randomized model circuits. *Physical Review A*, 100, 032328. [doi:10.1103/physreva.100.032328](https://doi.org/10.1103/physreva.100.032328)
 - ✅ **`[gidney2021stim]`** Gidney, C. (2021). Stim: a fast stabilizer circuit simulator. *Quantum*, 5, 497. [doi:10.22331/q-2021-07-06-497](https://doi.org/10.22331/q-2021-07-06-497)
 - ✅ **`[gulka2021]`** Gulka, M.; Wirtitsch, D.; Ivady, V.; et al. (2021). Room-temperature control and electrical readout of individual nitrogen-vacancy nuclear spins. *Nature Communications*, 12, 4421. [doi:10.1038/s41467-021-24494-x](https://doi.org/10.1038/s41467-021-24494-x)
 - ✅ **`[higgott2022]`** Higgott, O. (2022). PyMatching: a Python package for decoding quantum codes with minimum-weight perfect matching. *ACM Transactions on Quantum Computing*, 3, 16. [doi:10.1145/3505637](https://doi.org/10.1145/3505637)
 - ✅ **`[bravyi2024]`** Bravyi, S.; Cross, A. W.; Gambetta, J. M.; et al. (2024). High-threshold and low-overhead fault-tolerant quantum memory. *Nature*, 627, 778. [doi:10.1038/s41586-024-07107-7](https://doi.org/10.1038/s41586-024-07107-7)
 
-## Beyond: adjacent platforms and frontier applications (31)
+## Beyond: adjacent platforms and frontier applications (35)
 
+- 📚 **`[clauser1969]`** Clauser, J. F.; Horne, M. A.; Shimony, A.; Holt, R. A. (1969). Proposed experiment to test local hidden-variable theories. *Physical Review Letters*, 23, 880.
+- 📚 **`[cirelson1980]`** Cirel'son, B. S. (1980). Quantum generalizations of Bell's inequality. *Letters in Mathematical Physics*, 4, 93.
+- 📚 **`[ghirardi1980]`** Ghirardi, G. C.; Rimini, A.; Weber, T. (1980). A general argument against superluminal transmission through the quantum mechanical measurement process. *Lettere al Nuovo Cimento*, 27, 293.
+- 📚 **`[wootters1982]`** Wootters, W. K.; Zurek, W. H. (1982). A single quantum cannot be cloned. *Nature*, 299, 802.
 - ✅ **`[bennett1993]`** Bennett, C. H.; Brassard, G.; Crepeau, C.; Jozsa, R.; Peres, A.; Wootters, W. K. (1993). Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels. *Physical Review Letters*, 70, 1895. [doi:10.1103/physrevlett.70.1895](https://doi.org/10.1103/physrevlett.70.1895)
 - ✅ **`[briegel1998]`** Briegel, H.-J.; Dur, W.; Cirac, J. I.; Zoller, P. (1998). Quantum repeaters: the role of imperfect local operations in quantum communication. *Physical Review Letters*, 81, 5932. [doi:10.1103/physrevlett.81.5932](https://doi.org/10.1103/physrevlett.81.5932)
 - ✅ **`[kimble2008]`** Kimble, H. J. (2008). The quantum internet. *Nature*, 453, 1023. [doi:10.1038/nature07127](https://doi.org/10.1038/nature07127)

@@ -746,6 +746,84 @@ def fig_build_p2(out: Path) -> Path:
     return p2_figure(out)
 
 
+def fig_build_p3(out: Path) -> Path:
+    """Figure 56: expected results of build-program phase P3 (adamas.build_program.p3_figure)."""
+    from .build_program import p3_figure
+    return p3_figure(out)
+
+
+def fig_build_p4(out: Path) -> Path:
+    """Figure 57: expected results of build-program phase P4 (adamas.build_program.p4_figure)."""
+    from .build_program import p4_figure
+    return p4_figure(out)
+
+
+def fig_build_p5(out: Path) -> Path:
+    """Figure 58: expected results of build-program phase P5 (adamas.build_program.p5_figure)."""
+    from .build_program import p5_figure
+    return p5_figure(out)
+
+
+def fig_build_p6(out: Path) -> Path:
+    """Figure 59: expected results of build-program phase P6 (adamas.build_program.p6_figure)."""
+    from .build_program import p6_figure
+    return p6_figure(out)
+
+
+def fig_build_p7(out: Path) -> Path:
+    """Figure 60: expected results of build-program phase P7 (adamas.build_program.p7_figure)."""
+    from .build_program import p7_figure
+    return p7_figure(out)
+
+
+def fig_retrofit_map(out: Path) -> Path:
+    """Figure 62: the Retrofit Map (adamas.retrofit.figure)."""
+    from .retrofit import figure
+    return figure(out)
+
+
+def fig_step_coverage(out: Path) -> Path:
+    """Figure 63: every traveler step and the real routes that perform it (adamas.retrofit.figure_steps)."""
+    from .retrofit import figure_steps
+    return figure_steps(out)
+
+
+def fig_qec_codes(out: Path) -> Path:
+    """Figure 64: no code, the three-qubit code and the nine-qubit code under bit and phase flips (adamas.qec.figure)."""
+    from .qec import figure
+    return figure(out)
+
+
+def fig_bloch(out: Path) -> Path:
+    """Figure 65: the qubit on the Bloch sphere: relaxation, gates as turns, entanglement (adamas.bloch.figure)."""
+    from .bloch import figure
+    return figure(out)
+
+
+def fig_composite(out: Path) -> Path:
+    """Figure 66: plain versus BB1 composite pulses under amplitude and detuning errors (adamas.bloch.composite_figure)."""
+    from .bloch import composite_figure
+    return composite_figure(out)
+
+
+def fig_blueprint(out: Path) -> Path:
+    """Figure 67: blueprint sheet 1, the system schematic of the qubit tile (adamas.blueprint.figure)."""
+    from .blueprint import figure
+    return figure(out)
+
+
+def fig_blueprint_section(out: Path) -> Path:
+    """Figure 68: blueprint sheet 2, the cross-section of one register cell (adamas.blueprint.section_figure)."""
+    from .blueprint import section_figure
+    return section_figure(out)
+
+
+def fig_build_p8(out: Path) -> Path:
+    """Figure 61: P8's comparison and evidence ledger (adamas.build_program.p8_figure)."""
+    from .build_program import p8_figure
+    return p8_figure(out)
+
+
 def fig_build_p1(out: Path) -> Path:
     """Figure 54: expected results of build-program phase P1 (adamas.build_program.p1_figure)."""
     from .build_program import p1_figure
@@ -755,7 +833,7 @@ def fig_build_p1(out: Path) -> Path:
 ABBR_ = {"Si": "silicon", "4H-SiC": "silicon carbide", "GaN": "gallium nitride", "Diamond": "diamond (holes)"}
 
 
-ALL = [fig_ron_temperature, fig_converter_loss, fig_application_map, fig_thermal_ceiling, fig_radar, fig_quantum_sizing, fig_readiness, fig_pdk0_die, fig_published_gate_check, fig_placed_dia4, fig_resource_estimate, fig_process_flow, fig_thermal_budget, fig_cross_sections, fig_expected_tier_a, fig_expected_tier_b, fig_expected_tier_cd, fig_experiment_ladder, fig_a1_kit, fig_uncertainty, fig_xzzx_native, fig_xzzx_machine, fig_what_to_measure, fig_equations_in_action, fig_build_p1, fig_build_p2]
+ALL = [fig_ron_temperature, fig_converter_loss, fig_application_map, fig_thermal_ceiling, fig_radar, fig_quantum_sizing, fig_readiness, fig_pdk0_die, fig_published_gate_check, fig_placed_dia4, fig_resource_estimate, fig_process_flow, fig_thermal_budget, fig_cross_sections, fig_expected_tier_a, fig_expected_tier_b, fig_expected_tier_cd, fig_experiment_ladder, fig_a1_kit, fig_uncertainty, fig_xzzx_native, fig_xzzx_machine, fig_what_to_measure, fig_equations_in_action, fig_build_p1, fig_build_p2, fig_build_p3, fig_build_p4, fig_build_p5, fig_build_p6, fig_build_p7, fig_build_p8, fig_retrofit_map, fig_step_coverage, fig_qec_codes, fig_bloch, fig_composite, fig_blueprint, fig_blueprint_section]
 
 
 def make_all(out: str | Path = "docs/img") -> list[Path]:

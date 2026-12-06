@@ -28,11 +28,11 @@ None.
 
 | Figure of merit | Current | Label and conditions | Target | Basis |
 |---|---|---|---|---|
-| Sensitivity | to confirm | Biomagnetic sensitivity: confirm from the paper [barry2016] | — |  |
+| Sensitivity | 15 ± 1 pT/√Hz | demonstrated: NV ensemble, ambient conditions, 13 × 200 × 2000 µm sensing volume, 4.0 kHz noise bandwidth; one action potential gives a signal-to-noise ratio of about 1.2; about 1.6 times worse below 40 µs time resolution [barry2016] | — |  |
 
 ## How to build it
 
-Traveler variant: `sensor` (docs/process/TRAVELER.md). Steps marked **missing** are not in the traveler yet (docs/STATUS.md).
+Traveler variant: `sensor` (docs/process/TRAVELER.md). Extension steps are written in the traveler's extension section; steps marked **missing** are not in the traveler yet (docs/STATUS.md).
 
 | Step | What | Max °C | Notes |
 |---|---|---|---|

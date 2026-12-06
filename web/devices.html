@@ -73,8 +73,11 @@ ul.plain{margin:0;padding-left:18px;font-size:13.5px}
 <script type="module">
 import { boot, data } from './assets/site.js';
 import * as Q from './assets/sim/qdl.js';
+import { mountBloch } from './assets/blochview.js';
+import { DEVICE_SCENE, DEVICE_EXTRA, DEVICE_NOTE } from './assets/sim/blochscenes.js';
 boot('Device Library');
-const $ = id => document.getElementById(id), Dt = (await data()).qdl, DEV = Dt.devices;
+const DATA = await data(), $ = id => document.getElementById(id), Dt = DATA.qdl, DEV = Dt.devices, RF = DATA.retrofit || { products: [], colors: {} };
+const onMarket = id => RF.products.filter(p => p.device === id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const refs = ks => (ks || []).map(k => `<span class="ref">[${esc(k)}]</span>`).join(' ');
 const badge = s => `<span class="st ${esc(s)}">${esc(s)}</span>`;
@@ -101,7 +104,7 @@ const shown = () => DEV.filter(d => (fam === 'all' || d.family === fam) && (stat
 function grid() {
   const list = shown();
   $('grid').innerHTML = list.map(d => `<button class="dev" type="button" data-id="${esc(d.id)}" aria-pressed="${d.id === sel}">
-    <span class="id">${esc(d.id)} · ${esc(Dt.families[d.family])}</span><span class="h">${esc(d.name)}</span><span>${badge(d.status.label)}</span>
+    <span class="id">${esc(d.id)} · ${esc(Dt.families[d.family])}</span><span class="h">${esc(d.name)}</span><span>${badge(d.status.label)}${onMarket(d.id).some(p => p.level === 'in production' && !p.material) ? ` <span class="st" style="background:${RF.colors['in production']};color:#08121c">on the market</span>` : onMarket(d.id).some(p => p.level === 'in production') ? ` <span class="st" style="background:${RF.colors['on diamond']};color:#08121c">material on the market</span>` : ''}</span>
     <span class="p">${esc(d.function)}</span>${d.analogy ? `<span class="ana">Analogy only: ${esc(d.analogy.label)}</span>` : ''}</button>`).join('');
   $('grid').querySelectorAll('.dev').forEach(b => b.onclick = () => pick(b.dataset.id, true));
   $('count').textContent = `${list.length} of ${DEV.length} devices shown`;
@@ -139,7 +142,7 @@ function checks(d) {
     <p class="note">Simulated with a fixed seed and analyzed with the Data Lab's fitting code. The degraded twin has one physical fault and must fail. Pass rates over many seeds: docs/devices/${d.id}.md.</p>`;
 }
 function route(d) {
-  return `<ol class="route">${d.build.map(s => `<li class="${s.missing ? 'miss' : ''}"><span class="sid">${esc(s.id)}</span><div><b>${esc(s.title)}</b>${s.missing ? ` <span class="st proposed" style="display:inline-block">not in traveler</span>` : ''}
+  return `<ol class="route">${d.build.map(s => `<li class="${s.missing ? 'miss' : ''}"><span class="sid">${esc(s.id)}</span><div><b>${esc(s.title)}</b>${s.missing ? ` <span class="st proposed" style="display:inline-block">not in traveler</span>` : s.extension ? ` <span class="st ${esc(s.cls || s.label)}" style="display:inline-block">extension step · ${esc(s.label)}</span>` : ''}
     <span>${esc(s.text)}${s.t_max_c !== null ? ` · up to ${s.t_max_c} °C` : ''}</span>${s.safety && s.safety.length ? `<span class="safety">Safety: ${esc(s.safety.join(' '))}</span>` : ''}${s.refs ? `<span>${refs(s.refs)}</span>` : ''}</div></li>`).join('')}</ol>
     <p class="note">Hazardous steps need your institution's cleanroom, chemical, laser and high-voltage training first; these notes do not replace it. Full step sheets: <a href="process.html">Process Traveler</a>.</p>
     <p class="note">Machines: ${Object.entries(d.atlas_names).map(([k, v]) => `${esc(k)} ${esc(v)}`).join('; ')}</p>`;
@@ -167,16 +170,19 @@ function detail() {
     <div class="cols"><div class="box"><h3>What it should do</h3><p style="margin:0 0 8px">${esc(d.function)}</p><p class="note" style="font-size:14px;color:var(--ink)">${esc(d.explanation)}</p>
       <p class="note">${esc(Dt.statuses[st.label])}. ${refs(st.refs)} ${esc(st.note)}</p></div>
       <div class="box"><h3>Cross-section</h3>${section(d.layers)}</div></div>
+    ${onMarket(d.id).length ? `<div class="box" style="margin-top:14px;border-color:${RF.colors['in production']}"><h3>Real today: products and deployments</h3>${onMarket(d.id).map(p => `<p style="margin:6px 0"><b>${esc(p.name)}</b> <span class="ref">${esc(p.level)}</span><br>${esc(p.fact)} ${refs(p.refs.filter(k => !p.fact.includes('[' + k + ']')))}</p>`).join('')}<p class="note">These show the device type exists; they are not the ADAMAS device and are not compared with other qubits. Full list: docs/process/RETROFIT.md.</p></div>` : ''}
     <div class="cols"><div class="box"><h3>Gates it can hold</h3>${rows(d.gates, 'None: this device does not run gates.')}</div>
       <div class="box"><h3>Entanglement</h3>${rows(d.entanglement, 'None.')}</div></div>
     <div class="cols"><div class="box"><h3>Use cases</h3>${rows(d.use_cases, 'None listed.')}</div>
       <div class="box"><h3>Figures of merit</h3>${fom(d)}</div></div>
     ${d.id === 'QDL-04' ? liveCoupler() : ''}
+    ${DEVICE_SCENE[d.id] ? `<div class="box"><h3>Its qubit on the Bloch sphere</h3><div class="cols"><div data-bloch="${DEVICE_SCENE[d.id]}"></div>${DEVICE_EXTRA[d.id] ? `<div data-bloch="${DEVICE_EXTRA[d.id]}"></div>` : ''}</div></div>` : ''}
     <div class="cols"><div class="box"><h3>How to build it</h3>${route(d)}</div>
       <div class="box"><h3>Pass/fail checks</h3>${checks(d)}<h3 style="margin-top:14px">Failure modes</h3><ul class="plain">${d.failures.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h3 style="margin-top:14px">Open problems</h3><ul class="plain">${d.open_problems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <p class="note">Labs: ${lk.labs.map(h => `<a href="${esc(h)}">${esc(h.replace('labs/', '').replace('.html', ''))}</a>`).join(', ') || '—'} · Experiments: ${esc(lk.experiments.join(', ') || '—')} · Write-up: docs/devices/${d.id}.md</p></div></div>`;
   wireLive($('detail'));
+  $('detail').querySelectorAll('[data-bloch]').forEach(el => mountBloch(el, el.dataset.bloch, DATA.bloch, DEVICE_NOTE[sel] || ''));
 }
 function pick(id, focus) {
   sel = id; try { window.history.replaceState(null, '', '#' + id); } catch (e) { /* file:// */ }

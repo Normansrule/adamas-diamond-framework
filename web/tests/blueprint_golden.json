@@ -1,0 +1,1659 @@
+{
+ "w": 420.0,
+ "h": 297.0,
+ "badges": {
+  "demonstrated": "D",
+  "reported": "R",
+  "simulated": "S",
+  "proposed": "P",
+  "cryogenic": "C"
+ },
+ "wire_kinds": {
+  "mw": "microwave and RF drive",
+  "dc": "gate voltage or photocurrent (electrical)",
+  "green": "green pump light",
+  "red": "red signal light",
+  "spin": "quantum coupling between spins",
+  "link": "link to another tile"
+ },
+ "legend_notes": [
+  "dashed box: proposed or cryogenic",
+  "bottom row of the chip: one set per cell"
+ ],
+ "sheets": [
+  {
+   "id": 1,
+   "title": "ROOM-TEMPERATURE QUBIT TILE · SYSTEM SCHEMATIC",
+   "blocks": [
+    {
+     "id": "cmos",
+     "device": "QDL-27",
+     "lines": [
+      "CMOS CONTROL CHIPLET",
+      "QDL-27 · 300 K"
+     ],
+     "x": 18,
+     "y": 32,
+     "w": 90,
+     "h": 128,
+     "kind": "frame",
+     "status": "demonstrated",
+     "badge": null
+    },
+    {
+     "id": "syn",
+     "device": "QDL-27",
+     "lines": [
+      "Microwave and RF",
+      "synthesizer"
+     ],
+     "x": 26,
+     "y": 42,
+     "w": 74,
+     "h": 20,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "drv",
+     "device": null,
+     "lines": [
+      "Gate-voltage driver",
+      "(ADAMAS design)"
+     ],
+     "x": 26,
+     "y": 70,
+     "w": 74,
+     "h": 20,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    },
+    {
+     "id": "pd",
+     "device": "QDL-27",
+     "lines": [
+      "Photodiode and filter"
+     ],
+     "x": 26,
+     "y": 98,
+     "w": 74,
+     "h": 20,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "amp",
+     "device": null,
+     "lines": [
+      "Photocurrent amplifier",
+      "(ADAMAS design)"
+     ],
+     "x": 26,
+     "y": 126,
+     "w": 74,
+     "h": 20,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    },
+    {
+     "id": "light",
+     "device": null,
+     "lines": [
+      "Green LED or laser",
+      "(as packaged in QDL-28)"
+     ],
+     "x": 26,
+     "y": 170,
+     "w": 74,
+     "h": 22,
+     "kind": "block",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "chip",
+     "device": null,
+     "lines": [
+      "DIAMOND CHIP",
+      "¹²C cap on substrate · 300 K"
+     ],
+     "x": 128,
+     "y": 32,
+     "w": 172,
+     "h": 168,
+     "kind": "frame",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "mw",
+     "device": "QDL-08",
+     "lines": [
+      "Microwave and RF line (coplanar waveguide), terminated"
+     ],
+     "x": 138,
+     "y": 40,
+     "w": 152,
+     "h": 16,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "reg",
+     "device": null,
+     "lines": [
+      "REGISTER OF TWO CELLS"
+     ],
+     "x": 132,
+     "y": 62,
+     "w": 164,
+     "h": 86,
+     "kind": "frame",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "cellA",
+     "device": null,
+     "lines": [
+      "CELL A"
+     ],
+     "x": 136,
+     "y": 70,
+     "w": 60,
+     "h": 74,
+     "kind": "frame",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "cellB",
+     "device": null,
+     "lines": [
+      "CELL B"
+     ],
+     "x": 232,
+     "y": 70,
+     "w": 60,
+     "h": 74,
+     "kind": "frame",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "eA",
+     "device": "QDL-01",
+     "lines": [
+      "NV electron qubit"
+     ],
+     "x": 141,
+     "y": 80,
+     "w": 50,
+     "h": 18,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "nA",
+     "device": "QDL-02",
+     "lines": [
+      "Nuclear-spin memory",
+      "(¹⁵N or ¹³C)"
+     ],
+     "x": 141,
+     "y": 120,
+     "w": 50,
+     "h": 18,
+     "kind": "block",
+     "status": "reported",
+     "badge": "R"
+    },
+    {
+     "id": "eB",
+     "device": "QDL-01",
+     "lines": [
+      "NV electron qubit"
+     ],
+     "x": 237,
+     "y": 80,
+     "w": 50,
+     "h": 18,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "nB",
+     "device": "QDL-02",
+     "lines": [
+      "Nuclear-spin memory",
+      "(¹⁵N or ¹³C)"
+     ],
+     "x": 237,
+     "y": 120,
+     "w": 50,
+     "h": 18,
+     "kind": "block",
+     "status": "reported",
+     "badge": "R"
+    },
+    {
+     "id": "reset",
+     "device": "QDL-06",
+     "lines": [
+      "Optical reset"
+     ],
+     "x": 136,
+     "y": 152,
+     "w": 38,
+     "h": 16,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "elec",
+     "device": "QDL-07",
+     "lines": [
+      "Charge-control",
+      "electrodes"
+     ],
+     "x": 178,
+     "y": 152,
+     "w": 36,
+     "h": 16,
+     "kind": "block",
+     "status": "reported",
+     "badge": "R"
+    },
+    {
+     "id": "pcel",
+     "device": "QDL-05",
+     "lines": [
+      "Photocurrent",
+      "electrodes"
+     ],
+     "x": 218,
+     "y": 152,
+     "w": 34,
+     "h": 16,
+     "kind": "block",
+     "status": "demonstrated",
+     "badge": "D"
+    },
+    {
+     "id": "coll",
+     "device": "QDL-09",
+     "lines": [
+      "Photon collector"
+     ],
+     "x": 256,
+     "y": 152,
+     "w": 36,
+     "h": 16,
+     "kind": "block",
+     "status": "reported",
+     "badge": "R"
+    },
+    {
+     "id": "links",
+     "device": null,
+     "lines": [
+      "LINKS TO OTHER TILES"
+     ],
+     "x": 320,
+     "y": 32,
+     "w": 82,
+     "h": 168,
+     "kind": "frame",
+     "status": null,
+     "badge": null
+    },
+    {
+     "id": "photonic",
+     "device": "QDL-11",
+     "lines": [
+      "Photonic link node",
+      "CRYOGENIC ONLY (4 K)"
+     ],
+     "x": 328,
+     "y": 44,
+     "w": 66,
+     "h": 26,
+     "kind": "block",
+     "status": "cryogenic",
+     "badge": "C"
+    },
+    {
+     "id": "opto",
+     "device": "QDL-13",
+     "lines": [
+      "Optomechanical repeater"
+     ],
+     "x": 328,
+     "y": 78,
+     "w": 66,
+     "h": 22,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    },
+    {
+     "id": "phonon",
+     "device": "QDL-14",
+     "lines": [
+      "Phonon (strain) bus"
+     ],
+     "x": 328,
+     "y": 106,
+     "w": 66,
+     "h": 22,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    },
+    {
+     "id": "magnon",
+     "device": "QDL-15",
+     "lines": [
+      "Ferromagnet coupler"
+     ],
+     "x": 328,
+     "y": 134,
+     "w": 66,
+     "h": 22,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    },
+    {
+     "id": "nuclear",
+     "device": "QDL-16",
+     "lines": [
+      "Nuclear-spin coupler"
+     ],
+     "x": 328,
+     "y": 162,
+     "w": 66,
+     "h": 22,
+     "kind": "block",
+     "status": "proposed",
+     "badge": "P"
+    }
+   ],
+   "wires": [
+    {
+     "from": "syn",
+     "to": "mw",
+     "kind": "mw",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       100,
+       52.0
+      ],
+      [
+       119,
+       52.0
+      ],
+      [
+       119,
+       48.0
+      ],
+      [
+       138,
+       48.0
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "mw",
+     "to": "cellA",
+     "kind": "mw",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       166,
+       56
+      ],
+      [
+       166,
+       70
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "mw",
+     "to": "cellB",
+     "kind": "mw",
+     "device": null,
+     "label": [
+      "microwave and RF"
+     ],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       262,
+       56
+      ],
+      [
+       262,
+       70
+      ]
+     ],
+     "proposed": false,
+     "lab": [
+      263.5,
+      66
+     ]
+    },
+    {
+     "from": "eA",
+     "to": "nA",
+     "kind": "spin",
+     "device": "QDL-03",
+     "label": [
+      "controlled-NOT",
+      "(CNOT)"
+     ],
+     "status": "demonstrated",
+     "badge": "D",
+     "points": [
+      [
+       166.0,
+       98
+      ],
+      [
+       166.0,
+       120
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "eB",
+     "to": "nB",
+     "kind": "spin",
+     "device": "QDL-03",
+     "label": [
+      "controlled-NOT",
+      "(CNOT)"
+     ],
+     "status": "demonstrated",
+     "badge": "D",
+     "points": [
+      [
+       262.0,
+       98
+      ],
+      [
+       262.0,
+       120
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "eA",
+     "to": "eB",
+     "kind": "spin",
+     "device": "QDL-04",
+     "label": [
+      "dipolar coupler"
+     ],
+     "status": "demonstrated",
+     "badge": "D",
+     "points": [
+      [
+       191,
+       89.0
+      ],
+      [
+       237,
+       89.0
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "nA",
+     "to": "nB",
+     "kind": "spin",
+     "device": "QDL-10",
+     "label": [
+      "dark-spin chain"
+     ],
+     "status": "proposed",
+     "badge": "P",
+     "points": [
+      [
+       191,
+       129.0
+      ],
+      [
+       237,
+       129.0
+      ]
+     ],
+     "proposed": true,
+     "lab": null
+    },
+    {
+     "from": "drv",
+     "to": "elec",
+     "kind": "dc",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       100,
+       80
+      ],
+      [
+       116,
+       80
+      ],
+      [
+       116,
+       174
+      ],
+      [
+       196,
+       174
+      ],
+      [
+       196,
+       168
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "elec",
+     "to": "reg",
+     "kind": "dc",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       196,
+       152
+      ],
+      [
+       196,
+       148
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "light",
+     "to": "reset",
+     "kind": "green",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       100,
+       181
+      ],
+      [
+       124,
+       181
+      ],
+      [
+       124,
+       160
+      ],
+      [
+       136,
+       160
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "reset",
+     "to": "reg",
+     "kind": "green",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       155,
+       152
+      ],
+      [
+       155,
+       148
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "reg",
+     "to": "pcel",
+     "kind": "dc",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       235,
+       148
+      ],
+      [
+       235,
+       152
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "pcel",
+     "to": "amp",
+     "kind": "dc",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       235,
+       168
+      ],
+      [
+       235,
+       184
+      ],
+      [
+       110,
+       184
+      ],
+      [
+       110,
+       136
+      ],
+      [
+       100,
+       136
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "reg",
+     "to": "coll",
+     "kind": "red",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       274,
+       148
+      ],
+      [
+       274,
+       152
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "coll",
+     "to": "pd",
+     "kind": "red",
+     "device": null,
+     "label": [],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       274,
+       168
+      ],
+      [
+       274,
+       190
+      ],
+      [
+       113,
+       190
+      ],
+      [
+       113,
+       108
+      ],
+      [
+       100,
+       108
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    },
+    {
+     "from": "cellB",
+     "to": "links",
+     "kind": "link",
+     "device": null,
+     "label": [
+      "link port"
+     ],
+     "status": null,
+     "badge": null,
+     "points": [
+      [
+       292,
+       107
+      ],
+      [
+       320,
+       107
+      ]
+     ],
+     "proposed": false,
+     "lab": null
+    }
+   ],
+   "parts": [
+    {
+     "device": "QDL-27",
+     "name": "CMOS control and readout chiplet",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "kim2019cmos",
+      "ibrahim2021"
+     ],
+     "note": ""
+    },
+    {
+     "device": "QDL-08",
+     "name": "Microwave drive line (coplanar waveguide)",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "fuchs2009",
+      "kim2019cmos"
+     ],
+     "note": "Classical device."
+    },
+    {
+     "device": "QDL-01",
+     "name": "NV electron-spin qubit cell",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "Single-qubit gate fidelity: 0.999952 (demonstrated)",
+     "conditions": "room temperature, randomized benchmarking",
+     "refs": [
+      "rong2015"
+     ],
+     "note": "Superconducting qubits operate near 10 to 20 mK (dilution-refrigerator base below 20 mK, 14 mK under a 50-qubit load [krinner2019]). Nothing here implies parity with them."
+    },
+    {
+     "device": "QDL-02",
+     "name": "Nuclear-spin memory",
+     "status": "reported",
+     "badge": "R",
+     "temperature_k": 300,
+     "key": "Memory time: 1 s (reported)",
+     "conditions": "¹³C, isotopically purified, decoupling plus laser dissipation, room temperature",
+     "refs": [
+      "maurer2012"
+     ],
+     "note": "The second-scale memory time needs isotopically purified diamond, decoupling and laser dissipation [maurer2012]."
+    },
+    {
+     "device": "QDL-06",
+     "name": "Optical reset (initialization)",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "Electron polarization after pumping: 0.82 (simulated)",
+     "conditions": "rate model, β = 1, 3 µs (adamas.photophysics)",
+     "refs": [
+      "adamas.photophysics"
+     ],
+     "note": ""
+    },
+    {
+     "device": "QDL-07",
+     "name": "Charge-control electrodes",
+     "status": "reported",
+     "badge": "R",
+     "temperature_k": 300,
+     "key": "NV⁻ fraction under electrical control: 0.55 (reported)",
+     "conditions": "Stable NV⁻ population of 0.55 to 0.6 on one NV in high-pressure high-temperature (HPHT) type IIa diamond at 5 to 20 V bias, room temperature (preprint); [grotz2012] states no fraction",
+     "refs": [
+      "meniailava2025"
+     ],
+     "note": "Electrical charge control is reported; holding NV⁻ near 100 % under readout light is not."
+    },
+    {
+     "device": "QDL-05",
+     "name": "Spin readout (four routes)",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "Nuclear single-shot readout fidelity: 0.96 (demonstrated)",
+     "conditions": "¹³C nucleus, 120 ms per readout, room temperature",
+     "refs": [
+      "dreau2013"
+     ],
+     "note": "Single-shot readout at room temperature is demonstrated for nuclear spins only."
+    },
+    {
+     "device": "QDL-09",
+     "name": "Optical waveguide and photon collector",
+     "status": "reported",
+     "badge": "R",
+     "temperature_k": 300,
+     "key": "Collection gain over bulk: 10 × (demonstrated)",
+     "conditions": "photon flux of a single NV in a nanowire against bulk diamond, at ten times less pump power; room temperature",
+     "refs": [
+      "babinec2010"
+     ],
+     "note": "Collection gains are measured at room temperature; the factor depends on the structure (ten-fold flux for nanowires [babinec2010]). The status stays reported because the solid-immersion lens and waveguide gains are not confirmed here."
+    },
+    {
+     "device": "QDL-11",
+     "name": "Photonic link node (cryogenic)",
+     "status": "cryogenic",
+     "badge": "C",
+     "temperature_k": 4,
+     "key": "Zero-phonon fraction of the emission: 0.03 (demonstrated)",
+     "conditions": "room-temperature emission; cavities raise it more than tenfold below 10 K",
+     "refs": [
+      "faraon2011"
+     ],
+     "note": "Demonstrated only at cryogenic temperature (about 4 K). Superconducting qubits operate near 10 to 20 mK (dilution-refrigerator base below 20 mK, 14 mK under a 50-qubit load [krinner2019]). Nothing here implies parity with them."
+    },
+    {
+     "device": "QDL-13",
+     "name": "Optomechanical repeater node",
+     "status": "proposed",
+     "badge": "P",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "ji2022"
+     ],
+     "note": "Proposal; nothing built."
+    },
+    {
+     "device": "QDL-14",
+     "name": "Phonon (strain) bus through a diamond nanobeam",
+     "status": "proposed",
+     "badge": "P",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "rabl2010",
+      "ovartchaiyapong2014",
+      "teissier2014"
+     ],
+     "note": "Spin-strain coupling demonstrated; spin-spin link proposed."
+    },
+    {
+     "device": "QDL-15",
+     "name": "Ferromagnet-mediated coupler",
+     "status": "proposed",
+     "badge": "P",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "trifunovic2013"
+     ],
+     "note": "Proposal."
+    },
+    {
+     "device": "QDL-16",
+     "name": "Nuclear-spin-mediated coupler",
+     "status": "proposed",
+     "badge": "P",
+     "temperature_k": 300,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "bermudez2011"
+     ],
+     "note": "Proposal."
+    },
+    {
+     "device": "QDL-03",
+     "name": "Electron-nuclear conditional gate",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "CNOT gate fidelity: 0.9992 (demonstrated)",
+     "conditions": "electron and ¹⁴N, room temperature, noise filtering",
+     "refs": [
+      "xie2023"
+     ],
+     "note": "Superconducting qubits operate near 10 to 20 mK (dilution-refrigerator base below 20 mK, 14 mK under a 50-qubit load [krinner2019]). Nothing here implies parity with them."
+    },
+    {
+     "device": "QDL-04",
+     "name": "NV-NV dipolar coupler",
+     "status": "demonstrated",
+     "badge": "D",
+     "temperature_k": 300,
+     "key": "Two-qubit gate fidelity: 0.96 (demonstrated)",
+     "conditions": "9.5 nm pair, ambient conditions, charge state pre-selected",
+     "refs": [
+      "joas2025"
+     ],
+     "note": "Superconducting qubits operate near 10 to 20 mK (dilution-refrigerator base below 20 mK, 14 mK under a 50-qubit load [krinner2019]). Nothing here implies parity with them."
+    },
+    {
+     "device": "QDL-10",
+     "name": "Dark-spin chain bus",
+     "status": "proposed",
+     "badge": "P",
+     "temperature_k": null,
+     "key": "—",
+     "conditions": "",
+     "refs": [
+      "yao2012"
+     ],
+     "note": "Theory; chains not yet built."
+    }
+   ],
+   "title_block": {
+    "x": 306,
+    "y": 206,
+    "w": 96,
+    "h": 76,
+    "rows": [
+     [
+      "PROJECT",
+      "ADAMAS room-temperature diamond quantum program"
+     ],
+     [
+      "DRAWING",
+      "ROOM-TEMPERATURE QUBIT TILE · SYSTEM SCHEMATIC"
+     ],
+     [
+      "SHEET",
+      "1 of 2"
+     ],
+     [
+      "REVISION",
+      "v0.57.0"
+     ],
+     [
+      "SCALE",
+      "NOT TO SCALE"
+     ],
+     [
+      "STATUS",
+      "schematic; device data cited, layout illustrative"
+     ],
+     [
+      "DRAWN BY",
+      "adamas.blueprint (generated, tested)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "title": "REGISTER PAIR (CELLS A AND B) · CROSS-SECTION A–A",
+   "blocks": [
+    {
+     "id": "cmos",
+     "device": "QDL-27",
+     "lines": [
+      "CMOS die: synthesizer, photodiode, filter"
+     ],
+     "x": 30.0,
+     "y": 206.0,
+     "w": 240.0,
+     "h": 26,
+     "kind": "layer",
+     "status": "demonstrated",
+     "badge": "D",
+     "thick": "thickness not in the traveler"
+    },
+    {
+     "id": "bond",
+     "device": "QDL-27",
+     "lines": [
+      "Bond (flip-chip or wire bond)"
+     ],
+     "x": 30.0,
+     "y": 198.0,
+     "w": 240.0,
+     "h": 8,
+     "kind": "layer",
+     "status": "demonstrated",
+     "badge": "D",
+     "thick": "thickness not in the traveler"
+    },
+    {
+     "id": "sub",
+     "device": null,
+     "lines": [
+      "Diamond substrate"
+     ],
+     "x": 30.0,
+     "y": 162.0,
+     "w": 240.0,
+     "h": 36,
+     "kind": "layer",
+     "status": null,
+     "badge": null,
+     "thick": "thickness not in the traveler"
+    },
+    {
+     "id": "cap",
+     "device": "QDL-01",
+     "lines": [
+      "¹²C-enriched diamond cap with NV centers"
+     ],
+     "x": 30.0,
+     "y": 132.0,
+     "w": 240.0,
+     "h": 30,
+     "kind": "layer",
+     "status": "demonstrated",
+     "badge": "D",
+     "thick": "50 to 100 nm (S03)"
+    },
+    {
+     "id": "ox",
+     "device": "QDL-01",
+     "lines": [
+      "Al₂O₃ gate insulator and passivation"
+     ],
+     "x": 30.0,
+     "y": 124.0,
+     "w": 240.0,
+     "h": 8,
+     "kind": "layer",
+     "status": "demonstrated",
+     "badge": "D",
+     "thick": "about 10 nm (option A, with NO₂) or 100 to 200 nm (option B) (S13)"
+    },
+    {
+     "id": "gnd1",
+     "device": "QDL-08",
+     "lines": [
+      "ground"
+     ],
+     "x": 46,
+     "y": 117.0,
+     "w": 34,
+     "h": 7,
+     "kind": "metal",
+     "status": "demonstrated",
+     "badge": null,
+     "thick": "Ti/Au 20/130 nm (S16, example)"
+    },
+    {
+     "id": "sig",
+     "device": "QDL-08",
+     "lines": [
+      "signal"
+     ],
+     "x": 110,
+     "y": 117.0,
+     "w": 22,
+     "h": 7,
+     "kind": "metal",
+     "status": "demonstrated",
+     "badge": null,
+     "thick": "Ti/Au 20/130 nm (S16, example)"
+    },
+    {
+     "id": "gnd2",
+     "device": "QDL-08",
+     "lines": [
+      "ground"
+     ],
+     "x": 162,
+     "y": 117.0,
+     "w": 34,
+     "h": 7,
+     "kind": "metal",
+     "status": "demonstrated",
+     "badge": null,
+     "thick": "Ti/Au 20/130 nm (S16, example)"
+    },
+    {
+     "id": "gate",
+     "device": "QDL-07",
+     "lines": [
+      "gate"
+     ],
+     "x": 210,
+     "y": 118.0,
+     "w": 18,
+     "h": 6,
+     "kind": "metal",
+     "status": "reported",
+     "badge": null,
+     "thick": "Ti/Au 10/80 nm (S14, example)"
+    },
+    {
+     "id": "pc",
+     "device": "QDL-05",
+     "lines": [
+      "photocurrent"
+     ],
+     "x": 234,
+     "y": 118.0,
+     "w": 30,
+     "h": 6,
+     "kind": "metal",
+     "status": "demonstrated",
+     "badge": null,
+     "thick": "Ti/Au 20/130 nm (S16, example)"
+    }
+   ],
+   "nvs": [
+    {
+     "id": "nv1",
+     "x": 138.0,
+     "y": 141.0
+    },
+    {
+     "id": "nv2",
+     "x": 152.0,
+     "y": 141.0
+    }
+   ],
+   "dims": [
+    {
+     "id": "depth",
+     "x": 100.0,
+     "y0": 132.0,
+     "y1": 141.0,
+     "text": "NV depth 3.8 to 15 nm",
+     "note": "¹⁵N⁺ implanted at 2.5 to 10 keV (traveler step S06) at about 1.5 nm per keV with about 40 % straggle, a rule of thumb from shallow-implant data [pezzagna2010] (adamas.coupling); a run of SRIM, the Stopping and Range of Ions in Matter program [ziegler2010], replaces it. Nearly all NVs lie inside the cap: mean depth plus three straggles at 10 keV = 33 nm, 17 nm above the bottom of the thinnest ¹²C-enriched cap (50 nm, traveler step S03 [teraji2015] [balasubramanian2009])",
+     "note_lines": [
+      "NV depth 3.8 to 15 nm: ¹⁵N⁺ implanted at 2.5 to 10 keV (traveler step S06) at about 1.5 nm per keV with about 40 % straggle, a",
+      "rule of thumb from shallow-implant data [pezzagna2010] (adamas.coupling); a run of SRIM, the Stopping and Range of Ions in Matter",
+      "program [ziegler2010], replaces it. Nearly all NVs lie inside the cap: mean depth plus three straggles at 10 keV = 33 nm, 17 nm",
+      "above the bottom of the thinnest ¹²C-enriched cap (50 nm, traveler step S03 [teraji2015] [balasubramanian2009])"
+     ],
+     "note_y": 255
+    },
+    {
+     "id": "pair",
+     "x0": 138.0,
+     "x1": 152.0,
+     "y": 148.0,
+     "text": "pair spacing ≤ 15.6 nm",
+     "note": "largest spacing at which the coherence-limited gate bound still reaches 0.99, with the dipolar coupling computed from physical constants (adamas.coupling) and T₂ = 1.8 ms [balasubramanian2009] (adamas.qdl.r_max_nm)",
+     "note_lines": [
+      "pair spacing ≤ 15.6 nm: largest spacing at which the coherence-limited gate bound still reaches 0.99, with the dipolar coupling",
+      "computed from physical constants (adamas.coupling) and T₂ = 1.8 ms [balasubramanian2009] (adamas.qdl.r_max_nm)"
+     ],
+     "note_y": 270.3
+    }
+   ],
+   "callouts": [
+    {
+     "x": 274.0,
+     "y": 120.0,
+     "text": [
+      "gold coplanar waveguide (QDL-08),",
+      "gate (QDL-07), photocurrent (QDL-05);",
+      "waveguide and photocurrent: Ti/Au 20/130 nm (S16, example)",
+      "gate: Ti/Au 10/80 nm (S14, example)"
+     ]
+    },
+    {
+     "x": 274.0,
+     "y": 141.0,
+     "text": [
+      "two NV qubits, one per cell, in the gap",
+      "beside the signal line (QDL-01, QDL-04)"
+     ]
+    }
+   ],
+   "plan": {
+    "x": 30.0,
+    "y": 36.0,
+    "w": 240.0,
+    "h": 62.0,
+    "cut_y": 67.0,
+    "title": "PLAN VIEW (cut A–A marked)",
+    "strips": [
+     {
+      "id": "gnd1",
+      "x": 46,
+      "w": 34,
+      "text": "ground",
+      "full": true
+     },
+     {
+      "id": "sig",
+      "x": 110,
+      "w": 22,
+      "text": "signal",
+      "full": true
+     },
+     {
+      "id": "gnd2",
+      "x": 162,
+      "w": 34,
+      "text": "ground",
+      "full": true
+     },
+     {
+      "id": "gate",
+      "x": 210,
+      "w": 18,
+      "text": "gate",
+      "full": false
+     },
+     {
+      "id": "pc",
+      "x": 234,
+      "w": 30,
+      "text": "photocurrent",
+      "full": false
+     }
+    ],
+    "nvs": [
+     {
+      "id": "nv1",
+      "x": 138.0,
+      "y": 67.0
+     },
+     {
+      "id": "nv2",
+      "x": 152.0,
+      "y": 67.0
+     }
+    ]
+   },
+   "depth_nm": [
+    3.75,
+    15.0
+   ],
+   "implant_kev": [
+    2.5,
+    10.0
+   ],
+   "r_max_nm": 15.586745538932217,
+   "thicknesses": [
+    {
+     "id": "cmos",
+     "step": null,
+     "text": null,
+     "nm": null,
+     "refs": [],
+     "example": false,
+     "reason": "set by the CMOS foundry process, which the ADAMAS traveler does not cover",
+     "label": "thickness not in the traveler",
+     "nm_text": "—",
+     "layer": "CMOS die: synthesizer, photodiode, filter",
+     "drawn_larger": null
+    },
+    {
+     "id": "bond",
+     "step": null,
+     "text": null,
+     "nm": null,
+     "refs": [],
+     "example": false,
+     "reason": "not given: step S19 names the die attach but no thickness",
+     "label": "thickness not in the traveler",
+     "nm_text": "—",
+     "layer": "Bond (flip-chip or wire bond)",
+     "drawn_larger": null
+    },
+    {
+     "id": "sub",
+     "step": null,
+     "text": null,
+     "nm": null,
+     "refs": [],
+     "example": false,
+     "reason": "not given: step S01 gives the plate size but no thickness",
+     "label": "thickness not in the traveler",
+     "nm_text": "—",
+     "layer": "Diamond substrate",
+     "drawn_larger": null
+    },
+    {
+     "id": "cap",
+     "step": "S03",
+     "text": "1 to 5 µm for devices; 50 to 100 nm ¹²C cap for qubits",
+     "nm": [
+      50.0,
+      100.0
+     ],
+     "refs": [
+      "teraji2015",
+      "balasubramanian2009"
+     ],
+     "example": false,
+     "reason": null,
+     "label": "50 to 100 nm (S03)",
+     "nm_text": "50 to 100 nm",
+     "layer": "¹²C-enriched diamond cap with NV centers",
+     "drawn_larger": "3 × 10⁵ to 6 × 10⁵"
+    },
+    {
+     "id": "ox",
+     "step": "S13",
+     "text": "Option A (with NO₂): ≤ 150 °C, about 10 nm; Option B (high temperature, high voltage): About 450 °C, 100 to 200 nm; enables 400 °C operation and about 2 kV",
+     "nm": [
+      10.0,
+      200.0
+     ],
+     "options": [
+      {
+       "option": "Option A (with NO₂)",
+       "text": "≤ 150 °C, about 10 nm",
+       "nm": [
+        10.0,
+        10.0
+       ],
+       "refs": [
+        "kasu2012",
+        "hirama2012"
+       ]
+      },
+      {
+       "option": "Option B (high temperature, high voltage)",
+       "text": "About 450 °C, 100 to 200 nm; enables 400 °C operation and about 2 kV",
+       "nm": [
+        100.0,
+        200.0
+       ],
+       "refs": [
+        "kawarada2014",
+        "kawarada2017"
+       ]
+      }
+     ],
+     "refs": [
+      "hirama2012",
+      "kasu2012",
+      "kawarada2014",
+      "kawarada2017"
+     ],
+     "example": false,
+     "reason": null,
+     "label": "about 10 nm (option A, with NO₂) or 100 to 200 nm (option B) (S13)",
+     "nm_text": "about 10 nm (option A, made for use with NO₂) or 100 to 200 nm (option B)",
+     "layer": "Al₂O₃ gate insulator and passivation",
+     "drawn_larger": "4 × 10⁴ to 8 × 10⁵"
+    },
+    {
+     "id": "gate",
+     "step": "S14",
+     "text": "Al, Au, or Ti/Au (for example 10/80 nm)",
+     "nm": [
+      90.0,
+      90.0
+     ],
+     "refs": [
+      "kasu2012",
+      "kawarada2023"
+     ],
+     "example": true,
+     "reason": null,
+     "label": "Ti/Au 10/80 nm (S14, example)",
+     "nm_text": "10 + 80 = 90 nm (example)",
+     "layer": "gate (QDL-07)",
+     "drawn_larger": "7 × 10⁴"
+    },
+    {
+     "id": "gnd1",
+     "step": "S16",
+     "text": "Ti/Au, for example 20/130 nm",
+     "nm": [
+      150.0,
+      150.0
+     ],
+     "refs": [],
+     "example": true,
+     "reason": null,
+     "label": "Ti/Au 20/130 nm (S16, example)",
+     "nm_text": "20 + 130 = 150 nm (example)",
+     "layer": "ground, left (QDL-08)",
+     "drawn_larger": "5 × 10⁴"
+    },
+    {
+     "id": "sig",
+     "step": "S16",
+     "text": "Ti/Au, for example 20/130 nm",
+     "nm": [
+      150.0,
+      150.0
+     ],
+     "refs": [],
+     "example": true,
+     "reason": null,
+     "label": "Ti/Au 20/130 nm (S16, example)",
+     "nm_text": "20 + 130 = 150 nm (example)",
+     "layer": "signal (QDL-08)",
+     "drawn_larger": "5 × 10⁴"
+    },
+    {
+     "id": "gnd2",
+     "step": "S16",
+     "text": "Ti/Au, for example 20/130 nm",
+     "nm": [
+      150.0,
+      150.0
+     ],
+     "refs": [],
+     "example": true,
+     "reason": null,
+     "label": "Ti/Au 20/130 nm (S16, example)",
+     "nm_text": "20 + 130 = 150 nm (example)",
+     "layer": "ground, right (QDL-08)",
+     "drawn_larger": "5 × 10⁴"
+    },
+    {
+     "id": "pc",
+     "step": "S16",
+     "text": "Ti/Au, for example 20/130 nm",
+     "nm": [
+      150.0,
+      150.0
+     ],
+     "refs": [],
+     "example": true,
+     "reason": null,
+     "label": "Ti/Au 20/130 nm (S16, example)",
+     "nm_text": "20 + 130 = 150 nm (example)",
+     "layer": "photocurrent (QDL-05)",
+     "drawn_larger": "4 × 10⁴"
+    }
+   ],
+   "nv_cap": {
+    "bound_nm": 33.0,
+    "mean_nm": 15.0,
+    "straggle_nm": 6.0,
+    "cap_min_nm": 50.0,
+    "margin_nm": 17.0,
+    "inside": true,
+    "energy_kev": 10.0,
+    "text": {
+     "bound_nm": "33",
+     "margin_nm": "17",
+     "cap_min_nm": "50",
+     "energy_kev": "10"
+    }
+   },
+   "title_block": {
+    "x": 306,
+    "y": 206,
+    "w": 96,
+    "h": 76,
+    "rows": [
+     [
+      "PROJECT",
+      "ADAMAS room-temperature diamond quantum program"
+     ],
+     [
+      "DRAWING",
+      "REGISTER PAIR (CELLS A AND B) · CROSS-SECTION A–A"
+     ],
+     [
+      "SHEET",
+      "2 of 2"
+     ],
+     [
+      "REVISION",
+      "v0.57.0"
+     ],
+     [
+      "SCALE",
+      "NOT TO SCALE"
+     ],
+     [
+      "STATUS",
+      "schematic; device data cited, layout illustrative"
+     ],
+     [
+      "DRAWN BY",
+      "adamas.blueprint (generated, tested)"
+     ]
+    ]
+   }
+  }
+ ],
+ "anchors": [
+  [
+   [
+    109.5,
+    52.0,
+    false
+   ],
+   [
+    166.0,
+    63.0,
+    true
+   ],
+   [
+    262.0,
+    66,
+    true
+   ],
+   [
+    166.0,
+    109.0,
+    true
+   ],
+   [
+    262.0,
+    109.0,
+    true
+   ],
+   [
+    214.0,
+    89.0,
+    false
+   ],
+   [
+    214.0,
+    129.0,
+    false
+   ],
+   [
+    116.0,
+    127.0,
+    true
+   ],
+   [
+    196.0,
+    150.0,
+    true
+   ],
+   [
+    112.0,
+    181.0,
+    false
+   ],
+   [
+    155.0,
+    150.0,
+    true
+   ],
+   [
+    235.0,
+    150.0,
+    true
+   ],
+   [
+    172.5,
+    184.0,
+    false
+   ],
+   [
+    274.0,
+    150.0,
+    true
+   ],
+   [
+    193.5,
+    190.0,
+    false
+   ],
+   [
+    306.0,
+    107.0,
+    false
+   ]
+  ],
+  []
+ ]
+}

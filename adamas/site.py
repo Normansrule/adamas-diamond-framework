@@ -62,6 +62,16 @@ def site_data() -> dict:
     data["build"] = build_program.to_json()
     from . import qdl
     data["qdl"] = qdl.to_json()
+    from . import journey
+    data["journey"] = journey.to_json()
+    from . import entangle
+    data["entangle"] = entangle.to_json()
+    from . import retrofit
+    data["retrofit"] = retrofit.to_json()
+    from . import bloch
+    data["bloch"] = bloch.to_json()
+    from . import blueprint
+    data["blueprint"] = blueprint.to_json()
     net = ROOT / "circuits" / "digital" / "dia4_netlist.v"
     if net.exists():
         sys.path.insert(0, str(ROOT / "circuits" / "digital"))
@@ -136,7 +146,7 @@ def gallery_items() -> list[dict]:
     import ast
     import re
     caps = {}
-    for f in ["figures.py", "figures_expert.py", "figures_apps.py", "animations.py", "build_program.py"]:
+    for f in ["figures.py", "figures_expert.py", "figures_apps.py", "animations.py", "build_program.py", "bloch.py", "blueprint.py"]:
         src = (ROOT / "adamas" / f).read_text(encoding="utf-8")
         for node in ast.parse(src).body:
             if isinstance(node, ast.FunctionDef):
@@ -191,6 +201,8 @@ PAGES = [  # (title, href, kind, description) for the search index; labs and too
     ("Experiments", "experiments.html", "page", "ten experiments US$100 and up, parts, prices, 3-D apparatus, ODMR kit"),
     ("Data Lab", "datalab.html", "page", "fit CSV data: ODMR, Rabi, Ramsey, echo, Arrhenius, transistor, g2"),
     ("Device Library", "devices.html", "page", "Quantum Device Library: 28 room-temperature diamond devices, gates, entanglement, use cases, figures of merit, build route, pass/fail checks"),
+    ("Blueprint", "blueprint.html", "page", "blueprint schematic of the qubit tile: control chiplet, register cells, links, cross-section, parts list, not to scale"),
+    ("Fab Journey", "journey.html", "page", "build step by step at four scopes: kitchen table, teaching lab, cleanroom qubit pair, wafer scale; parts, cross-sections, checkpoints, safety, print to PDF"),
     ("Build program", "build.html", "page", "phases P0 to P8, decision gates, P1 magnetometer and thermometer, simulated kits"),
     ("Confidence", "confidence.html", "page", "validation matrix, uncertainty, Monte Carlo, tornado, Sobol, value of information, what to measure next"),
     ("Preprint (PDF)", "paper/adamas.pdf", "page", "paper, results, references"), ("Talk (PDF)", "paper/talk.pdf", "page", "12 slides"), ("Poster (PDF)", "paper/poster.pdf", "page", "A0 poster"),
@@ -198,7 +210,7 @@ PAGES = [  # (title, href, kind, description) for the search index; labs and too
     ("Wafer Lab", "labs/wafer.html", "lab", "yield, defects, dies per wafer, Poisson, Murphy"), ("Fab Walkthrough", "labs/fab.html", "lab", "process, layers, cleanroom"),
     ("Transistor Lab", "labs/transistor.html", "lab", "I-V curves, inverter, ring oscillator, SPICE"), ("Power Lab", "labs/power.html", "lab", "EV inverter, switch loss, SiC, GaN"),
     ("Diamond CPU", "labs/cpu.html", "lab", "DIA-4 processor, assembly, emulator, Verilog"), ("Qubit Lab", "labs/qubit.html", "lab", "Bloch sphere, Rabi, Ramsey, echo"),
-    ("Photon Lab", "labs/photon.html", "lab", "optical cycle, fluorescence, readout contrast, measured contrast"), ("Addressing Lab", "labs/addressing.html", "lab", "two NV centers in one laser spot, spectral addressing, field gradient, crosstalk, Airy spot"), ("Gate Bias Lab", "labs/bias.html", "lab", "CZ versus CNOT, noise bias, Pauli propagation, XZZX, hook errors"), ("Break the Code", "labs/qec.html", "lab", "surface code, error correction, decoder"),
+    ("Photon Lab", "labs/photon.html", "lab", "optical cycle, fluorescence, readout contrast, measured contrast"), ("Addressing Lab", "labs/addressing.html", "lab", "two NV centers in one laser spot, spectral addressing, field gradient, crosstalk, Airy spot"), ("Gate Bias Lab", "labs/bias.html", "lab", "CZ versus CNOT, noise bias, Pauli propagation, XZZX, hook errors"), ("Entanglement Lab", "labs/entangle.html", "lab", "entanglement communication, no-communication theorem, no faster-than-light signaling, teleportation needs classical bits, Bell CHSH test, NV quantum network Delft"), ("Break the Code", "labs/qec.html", "lab", "surface code, error correction, decoder"),
     ("Machine Builder", "labs/machine.html", "lab", "resource estimate, qubits, runtime, code distance"), ("The Chip Stack", "labs/stack.html", "lab", "architecture, layers"),
     ("Who is building it", "labs/globe.html", "lab", "globe, labs, companies"),
 ]

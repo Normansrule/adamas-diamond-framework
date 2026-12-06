@@ -1,0 +1,83 @@
+<!doctype html><html lang="en" data-base="."><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><title>Blueprint · ADAMAS</title>
+<style>
+.eyebrow{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+.sheetbox{margin:14px 0 6px;border:1px solid var(--line);border-radius:4px;overflow-x:auto;background:#123d73}
+.bp-sheet{display:block;width:100%;min-width:1100px;height:auto}
+.sheetbox:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.bp-bg{fill:#123d73}.bp-grid line{stroke:#2b5d96;stroke-width:.3}.bp-border{fill:none;stroke:#eaf2ff;stroke-width:1.1}.bp-border.thin{stroke-width:.5}
+.bp-sheet text{font-family:var(--mono),ui-monospace,monospace;fill:#eaf2ff;font-size:2.3px}
+.bp-title{font-size:4.4px!important;font-weight:700}.bp-nts{fill:#8fe3ff!important;font-size:3px!important;font-weight:700}
+.bp-frame rect{fill:none;stroke:#8fe3ff;stroke-width:.6;stroke-dasharray:4 2}.bp-frame text{fill:#8fe3ff!important;font-size:2.1px!important}
+.bp-b rect,rect.bp-b{fill:#123d73;stroke:#eaf2ff;stroke-width:.6}.bp-b.dashed rect{stroke-dasharray:2.2 1.2}.bp-b.layer rect{stroke-width:.45}
+.bp-id{fill:#8fe3ff!important;font-size:1.9px!important}.bp-t.small{font-size:1.9px!important}
+.bp-b rect.bp-badge,.bp-badge{fill:#eaf2ff;stroke:#eaf2ff}.bp-badge-t{fill:#123d73!important;font-weight:700}
+a.bp-b:hover rect,a.bp-b:focus rect{fill:#1b4f8f;stroke:#8fe3ff;stroke-width:.9}a.bp-b:focus{outline:none}a.bp-b:focus-visible rect{stroke:#ffd76a;stroke-width:1.1}
+.bp-w{fill:none;stroke:#eaf2ff;stroke-width:.9}.bp-w.thin{stroke-width:.5}.bp-w.dashdot{stroke-dasharray:3 1 .6 1}.bp-w.dashed{stroke-dasharray:2 1}
+.bp-w.dotted{stroke-dasharray:.6 .9;stroke-width:1}.bp-w.longdash{stroke-dasharray:4 1.2}.bp-w.spin{stroke:#8fe3ff}.bp-w.proposed{opacity:.65}
+.bp-wl{font-size:1.8px!important}.bp-k{fill:#8fe3ff!important;font-size:1.7px!important}.bp-k.strong{font-weight:700;font-size:1.9px!important}.bp-v{font-size:1.7px!important}.bp-v.strong{font-weight:700}
+.bp-tb rect{fill:#123d73;stroke:#eaf2ff;stroke-width:.6}.bp-tb line{stroke:#eaf2ff;stroke-width:.25}
+.bp-nv{fill:#8fe3ff;stroke:#eaf2ff;stroke-width:.3}.bp-cut{stroke:#8fe3ff;stroke-width:.6;stroke-dasharray:5 1 1 1}.bp-a{fill:#8fe3ff!important;font-size:3px!important;font-weight:700}
+.bp-dim{stroke:#8fe3ff;stroke-width:.45}.bp-arr{fill:#8fe3ff}.bp-dt{fill:#8fe3ff!important;font-size:2px!important}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--mute);font-weight:500;font-size:12px}.tscroll{overflow-x:auto}.ref{font:500 11.5px var(--mono);color:var(--mute)}
+.st{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:3px;border:1px solid;white-space:nowrap}
+.st.demonstrated{color:var(--green);border-color:rgba(72,229,163,.5)}.st.reported{color:var(--gold);border-color:rgba(255,196,107,.5)}
+.st.simulated{color:var(--cyan);border-color:rgba(111,243,255,.5)}.st.proposed{color:var(--violet);border-color:rgba(157,123,255,.6);border-style:dashed}
+.st.cryogenic{color:#9cc3ff;border-color:rgba(156,195,255,.6);border-style:dotted}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media print{@page{size:A3 landscape;margin:8mm}header,nav,footer,.navrow,.noprint,.lead,.note{display:none!important}.sheetsec{break-before:page}.sheetsec:first-of-type{break-before:auto}
+.sheetsec h2{break-after:avoid}.sheetbox{break-inside:avoid;border:0;overflow:visible}.bp-sheet{min-width:0}}
+</style></head><body>
+<main class="wrap">
+<section class="block" style="padding-bottom:4px">
+  <p class="eyebrow">Blueprint · schematic, not to scale</p>
+  <h1 style="font-size:clamp(30px,4.6vw,54px);margin:6px 0 10px">The qubit tile, <span class="grad">drawn as a blueprint</span></h1>
+  <p class="lead" style="max-width:880px">Two drawing sheets show how the Device Library's parts fit into one room-temperature qubit tile: the control chiplet, the diamond chip with two register cells, and the links to other tiles, then a cross-section of one cell. Every block is a Device Library entry; its status badge and numbers come from that entry. Placement and sizes are illustrative.</p>
+  <div class="navrow"><button class="btn" id="print" data-icon="print">Print both sheets (PDF)</button><a class="btn" href="labs/stack.html">The Chip Stack in 3-D</a><a class="btn" href="devices.html">Device Library</a></div>
+</section>
+<section class="block sheetsec" style="padding-top:0" aria-labelledby="s1H">
+  <h2 id="s1H">Sheet 1: system schematic</h2>
+  <p class="note">Select a block to open its Device Library entry. Badges: D demonstrated, R reported, S simulated, P proposed, C cryogenic. On a narrow screen the sheet scrolls sideways; <a href="img/fig67_blueprint_system.png">open it as an image</a> to zoom.</p>
+  <div class="sheetbox" id="sheet1" tabindex="0" role="region" aria-label="Sheet 1, scrolls sideways"></div>
+</section>
+<section class="block sheetsec" style="padding-top:0" aria-labelledby="s2H">
+  <h2 id="s2H">Sheet 2: cross-section of the register pair</h2>
+  <p class="note">The cut A–A runs through both cells. <a href="img/fig68_blueprint_section.png">Open it as an image</a>.</p>
+  <div class="sheetbox" id="sheet2" tabindex="0" role="region" aria-label="Sheet 2, scrolls sideways"></div>
+  <div class="card noprint" id="dims"></div>
+</section>
+<section class="block noprint" aria-labelledby="tH"><h2 id="tH">Layer thicknesses (from the traveler)</h2><p class="note" id="capnote"></p><div class="tscroll"><table class="tbl" id="thick"></table></div></section>
+<section class="block noprint" aria-labelledby="pH"><h2 id="pH">Parts list</h2><div class="tscroll"><table class="tbl" id="parts"></table></div></section>
+<section class="block noprint" aria-labelledby="wH"><h2 id="wH">Wires</h2><div class="tscroll"><table class="tbl" id="wires"></table></div></section>
+<section class="block noprint"><div class="card" id="honest"></div></section>
+</main>
+<script type="module">
+import { boot, data } from './assets/site.js';
+import { sheetSVG } from './assets/blueprint.js';
+boot('Blueprint');
+const DATA = await data(), BP = DATA.blueprint, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const [s1, s2] = BP.sheets;
+$('sheet1').innerHTML = sheetSVG(s1, BP.w, BP.h, 'devices.html', BP.wire_kinds, BP.legend_notes);
+$('sheet2').innerHTML = sheetSVG(s2, BP.w, BP.h, 'devices.html');
+$('dims').innerHTML = '<h3>Dimensions on sheet 2 (computed)</h3><ul class="plain">' + s2.dims.map(d => `<li><b>${esc(d.text)}</b>: ${esc(d.note)}.</li>`).join('') + '</ul>';
+const C = s2.nv_cap;
+$('capnote').textContent = `Each thickness is read from the traveler step that makes the layer; the sheet stays not to scale, and the last column says how many times larger each layer is drawn. Nearly all NVs sit in the ¹²C-enriched (nuclear-spin-depleted) cap: the mean implant depth plus three straggles at ${C.text.energy_kev} keV is ${C.text.bound_nm} nm, ${C.text.margin_nm} nm less than the thinnest cap (${C.text.cap_min_nm} nm; computed, channeling tails not modeled). The qubit variant skips the NO₂ step (S12), which option A of S13 is made for, but does not choose between the two Al₂O₃ options.`;
+$('thick').innerHTML = '<thead><tr><th>Layer</th><th>Thickness</th><th>Traveler step</th><th>Source</th><th>Drawn larger by</th></tr></thead><tbody>' +
+  s2.thicknesses.map(t => `<tr><td>${esc(t.layer)}</td><td>${esc(t.nm_text)}</td><td>${t.step ? `<a href="process.html">${t.step}</a>: ${esc(t.text)}` : esc(t.reason)}</td><td class="ref">${t.refs.length ? t.refs.map(x => '[' + esc(x) + ']').join(' ') : (t.step ? 'no source in the traveler' : '—')}</td><td>${esc(t.drawn_larger ?? '—')}</td></tr>`).join('') + '</tbody>';
+const st = s => s ? `<span class="st ${s}">${s}</span>` : '—';
+$('parts').innerHTML = '<thead><tr><th>Device</th><th>Name</th><th>Status</th><th>Temperature</th><th>Key number</th><th>Source</th></tr></thead><tbody>' +
+  s1.parts.map(r => `<tr><td><a href="devices.html#${r.device}">${r.device}</a></td><td>${esc(r.name)}</td><td>${st(r.status)}</td><td>${r.temperature_k == null ? '—' : r.temperature_k + ' K'}</td><td>${esc(r.key)}${r.conditions ? `<br><span class="ref">${esc(r.conditions)}</span>` : ''}</td><td class="ref">${r.refs.map(x => '[' + esc(x) + ']').join(' ')}</td></tr>`).join('') + '</tbody>';
+const name = id => { const b = s1.blocks.find(b => b.id === id) || { lines: [id] }; return b.kind === 'frame' ? b.lines[0] : b.lines.join(' '); };
+$('wires').innerHTML = '<thead><tr><th>From</th><th>To</th><th>Carries</th><th>Device</th></tr></thead><tbody>' +
+  s1.wires.map(w => `<tr><td>${esc(name(w.from))}</td><td>${esc(name(w.to))}</td><td>${esc(BP.wire_kinds[w.kind])}</td><td>${w.device ? `<a href="devices.html#${w.device}">${w.device}</a> ${st(w.status)}` : '—'}</td></tr>`).join('') + '</tbody>';
+$('honest').innerHTML = `<h3>Reading these sheets honestly</h3><ul class="plain"><li>They are schematics, not a layout: no block is drawn to size, and the cross-section's layers and nitrogen-vacancy (NV) depth are drawn large so they can be read. Layer thicknesses are printed from the traveler; the Ti/Au metal thicknesses are the traveler's examples.</li>
+  <li>The gate-voltage driver and the photocurrent amplifier are ADAMAS design, badged proposed. The control chiplet's continuous-wave drive is demonstrated; pulsed gates from it are proposed (QDL-27).</li>
+  <li>The reset, electrode and collector blocks are drawn once for the register; every cell has its own.</li>
+  <li>The photonic link (QDL-11) works only at cryogenic temperature; the room-temperature links (QDL-13 to QDL-16) and the dark-spin chain (QDL-10) are proposals.</li>
+  <li>A demonstrated badge means that part was shown on its own; the whole tile is the ADAMAS design and has not been built.</li></ul>`;
+$('print').onclick = () => window.print();
+</script>
+</body></html>
