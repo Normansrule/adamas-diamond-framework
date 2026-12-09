@@ -13,7 +13,7 @@ _Generated from `adamas/traveler.py` (`make traveler`); edit the Python, not thi
 | Power switch (EV, grid, data center) | S06, S07, S11E, S18 | High-temperature ALD (option B) for 400 °C and kilovolt operation, or NO₂ + low-temperature ALD (option A) for the highest current. |
 | RF power amplifier (5G, radar, space) | S06, S07, S11E, S18 | NO₂ doping + thin low-temperature ALD (option A); gate length 0.1 to 1 µm by electron-beam lithography. |
 | High-temperature / radiation-hard logic | S06, S07, S12, S18 | No NO₂ (it desorbs when hot); high-temperature ALD (option B); E/D logic cells of PDK-0. |
-| NV quantum sensor (magnetometer) | S08, S09, S10, S11, S11E, S12, S13, S14, S15, S16, S17 | Material and NV steps only: dense ensemble implant, oxygen surface, optical and microwave test. |
+| NV quantum sensor (magnetometer) | S03, S04, S05, S08, S09, S10, S11, S11E, S12, S13, S14, S15, S16, S17 | NV steps only, as the sensor routes of the Device Library run them: where a route makes NVs, a blanket implant (a dense ensemble or a low dose for single centers) into the polished plate inspected at S01, with no grown layer and no alignment marks, then the anneal, an oxygen surface, and optical and microwave test (ADAMAS route choice). |
 | Room-temperature qubit register chip | S12 | Full flow with ¹²C cap, aperture implant, photocurrent electrodes on the QELEC layer; no NO₂ near qubits. S08 must use the low-temperature hydrogen option: a 600 to 800 °C hydrogen plasma would turn the NV centers made in S06 and S07 into dark NVH (proposed route, not yet qualified). |
 
 ![Thermal budget](../img/fig42_thermal_budget.png)
@@ -172,7 +172,7 @@ _Generated from `adamas/traveler.py` (`make traveler`); edit the Python, not thi
 
 | Check | Pass criterion | Source |
 |---|---|---|
-| Aperture diameter (SEM of test field) | 10 to 60 nm | ADAMAS |
+| Aperture diameter (SEM of test field) | 10 to 60 nm; NV quantum sensor variant: not run (blanket implant, no apertures) | ADAMAS |
 | Implant dose logged | pass / fail | ADAMAS |
 
 **Safety.** Ion implanter: radiation (X-ray) interlocks and high voltage.

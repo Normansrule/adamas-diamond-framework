@@ -2,7 +2,17 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.58.0 (2026-12-06).
+Last updated: v0.59.0 (2026-12-09).
+
+## Open in v0.59.0: the sensor variant follows its routes
+
+The sensor variant now skips S03, S04 and S05, as every sensor route of the Device Library does, and does not run the aperture check of S06. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| A grown layer for sensors | Skipping S03 is an ADAMAS route choice that follows the Device Library routes; a sensor made on a grown, nitrogen-doped or ¹²C-enriched layer would need S03 back with its own window | Add a sensor route on a grown layer, with its source, if one is wanted |
+| Damage removal before a shallow sensor implant | Skipping S03 also skips its pre-growth H₂ plasma etch [tallaire2013], the flow's only step that removes subsurface polishing damage; the shallow single-NV sensor routes implant a few nm into the polished surface, and S01 checks roughness only | An extension step before S06 for sensors (for example a plasma etch), with its source |
+| Sensor checks for ensembles | S07's checks (yield, echo T₂ of a shallow NV, NV⁻ fraction) and S18's ODMR (optically detected magnetic resonance) contrast of a single NV are written for single shallow NVs; an ensemble sensor would be judged by its sensitivity instead | A cited ensemble check, for example the linewidth or sensitivity of QDL-12 |
 
 ## Open in v0.58.0: traveler checks that fit each variant
 
@@ -12,7 +22,7 @@ The traveler can now give a variant its own pass window for a check (`adamas.tra
 |---|---|---|
 | Other variant windows | Only S03 has a variant window so far; the sensor variant's dense ensemble implant, for example, still uses the aperture check of S06 | Review each check against each variant's parameters and add windows where they differ, each read from a parameter |
 | A buffer under the qubit cap | S03 says "1 to 5 µm for devices; 50 to 100 nm ¹²C cap for qubits", and the qubit chip also carries transistors; the traveler, the blueprint and the S03 qubit check all read this as a cap grown straight on the polished substrate, which puts the NVs and the transistor channel within about 100 nm of the polished interface | Decide, with a source, whether the qubit chip grows a 1 to 5 µm buffer under the cap; if so, split S03 into buffer and cap checks (`traveler.checks` can only replace a window today, not add a check) |
-| Sensor variant and S03 | The sensor variant runs S03 with the 1 to 5 µm window, while every sensor route in the Device Library skips S03 | Make the two agree |
+| Sensor variant and S03 | Closed in v0.59.0: the sensor variant skips S03, S04 and S05, as its routes do | — |
 | Pilot-line control limits | The control charts of the Fab Journey's pilot-line level use the default windows of the full flow | Give the charts a variant when the pilot line runs one product |
 
 ## Open in v0.57.0: layer thicknesses on the blueprint

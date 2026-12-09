@@ -18,8 +18,8 @@ VARIANTS = {
            "note": "NO₂ doping + thin low-temperature ALD (option A); gate length 0.1 to 1 µm by electron-beam lithography."},
     "hot_logic": {"name": "High-temperature / radiation-hard logic", "skip": ["S06", "S07", "S12", "S18"],
                   "note": "No NO₂ (it desorbs when hot); high-temperature ALD (option B); E/D logic cells of PDK-0."},
-    "sensor": {"name": "NV quantum sensor (magnetometer)", "skip": ["S08", "S09", "S10", "S11", "S11E", "S12", "S13", "S14", "S15", "S16", "S17"],
-               "note": "Material and NV steps only: dense ensemble implant, oxygen surface, optical and microwave test."},
+    "sensor": {"name": "NV quantum sensor (magnetometer)", "skip": ["S03", "S04", "S05", "S08", "S09", "S10", "S11", "S11E", "S12", "S13", "S14", "S15", "S16", "S17"],
+               "note": "NV steps only, as the sensor routes of the Device Library run them: where a route makes NVs, a blanket implant (a dense ensemble or a low dose for single centers) into the polished plate inspected at S01, with no grown layer and no alignment marks, then the anneal, an oxygen surface, and optical and microwave test (ADAMAS route choice)."},
     "qubit": {"name": "Room-temperature qubit register chip", "skip": ["S12"], "h_term_max_c": 500,
               "note": "Full flow with ¹²C cap, aperture implant, photocurrent electrodes on the QELEC layer; no NO₂ near qubits. S08 must use the low-temperature hydrogen option: a 600 to 800 °C hydrogen plasma would turn the NV centers made in S06 and S07 into dark NVH (proposed route, not yet qualified)."},
 }
@@ -268,13 +268,19 @@ def qubit_cap_nm() -> tuple[float, float, str]:
     return float(m.group(1)), float(m.group(2)), src
 
 
+NOT_RUN = "n/a"                       # unit of a check a variant does not run; its source field then says why
+
+
 def variant_checks(variant: str) -> dict:
     """A variant's own pass windows, {step: {check: (unit, low, high, source)}}, built when asked (not at import, so a
     reworded parameter fails the tests, not the import of the package). The qubit variant checks the S03 layer as the
-    ¹²C cap, not as a 1 to 5 µm device layer."""
+    ¹²C cap, not as a 1 to 5 µm device layer. A check a variant does not run has unit NOT_RUN and the reason as source:
+    the sensor variant implants without apertures, so the aperture check of S06 does not apply."""
     if variant == "qubit":
         lo, hi, src = qubit_cap_nm()
         return {"S03": {"Layer thickness": ("µm", lo / 1000, hi / 1000, src)}}
+    if variant == "sensor":
+        return {"S06": {"Aperture diameter (SEM of test field)": (NOT_RUN, None, None, "blanket implant, no apertures")}}
     return {}
 
 
@@ -344,14 +350,22 @@ def to_markdown() -> str:
         L += [f"| {a} | {b} | {c or 'ADAMAS'} |" for a, b, c in s["params"]]
         L += ["", "| Check | Pass criterion | Source |", "|---|---|---|"]
         def crit(unit, lo, hi):
+            if unit == NOT_RUN:
+                return "not run"
             c = "pass / fail" if lo is None and hi is None else (f"≥ {lo:g} {unit}" if hi is None else f"≤ {hi:g} {unit}" if lo is None else f"{lo:g} to {hi:g} {unit}")
             return c.strip()
         for k, (name, unit, lo, hi, src) in enumerate(s["checks"]):
             extra = []
             for vid, v in VARIANTS.items():
                 n2, u2, lo2, hi2, src2 = checks(s, vid)[k]
-                if (u2, lo2, hi2, src2) != (unit, lo, hi, src):
-                    extra.append(f"{v['name'].split(' (')[0].lower()} variant: {crit(u2, lo2, hi2)} {src2}")
+                vn = v["name"].split(" (")[0]
+                vn = vn if vn[:2].isupper() else vn[0].lower() + vn[1:]          # keep acronyms such as NV
+                if s["id"] in v["skip"]:
+                    continue
+                if u2 == NOT_RUN:
+                    extra.append(f"{vn} variant: not run ({src2})")
+                elif (u2, lo2, hi2, src2) != (unit, lo, hi, src):
+                    extra.append(f"{vn} variant: {crit(u2, lo2, hi2)} {src2}")
             L.append(f"| {name} | {crit(unit, lo, hi)}{''.join('; ' + e for e in extra)} | {src} |")
         L += ["", "**Safety.** " + " ".join(s["safety"]), ""]
         L += ["| Symptom | Likely cause | Action |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in s["failures"]]

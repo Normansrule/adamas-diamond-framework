@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.59.0 (the sensor variant follows its routes)
+
+No new numbers or references. The sensor variant's skip list now equals the steps its Device Library routes leave out, and a test keeps them equal; the S06 aperture check is marked not run for it, with the reason. Skipping the grown layer is labeled an ADAMAS route choice.
+
 ### Status after v0.58.0 (traveler checks that fit each variant)
 
 The qubit variant's S03 window is read from the S03 parameter text and its sources, so the check and the parameter cannot disagree; a test also ties it to the cap on the blueprint. No new numbers or references. The change fixes a real inconsistency: the qubit route of the Fab Journey showed a 1 to 5 µm pass window for a 50 to 100 nm cap.

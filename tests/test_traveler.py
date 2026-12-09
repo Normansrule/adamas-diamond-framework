@@ -68,3 +68,34 @@ def test_qubit_route_and_blueprint_cap_agree_with_the_s03_check():
     cap = next(t for t in blueprint.thicknesses() if t["id"] == "cap")
     assert [crit["min"] * 1000, crit["max"] * 1000] == cap["nm"]
     assert all(c[2] is None or c[3] is None or c[2] <= c[3] for vid in tv.VARIANTS for s in tv.STEPS for c in tv.checks(s, vid))
+
+
+def test_variants_run_the_steps_their_device_routes_use():
+    """Every step a Device Library route uses is run by the route's variant, and the sensor variant runs exactly the steps
+    its routes use, so its checks are not those of a flow no sensor follows (v0.59.0)."""
+    from collections import defaultdict
+    from adamas import qdl, traveler as tv
+    used = defaultdict(set)
+    for d in qdl.DEVICES:
+        used[d["route"]["variant"]] |= set(d["route"]["steps"])
+    for vid, steps in used.items():
+        run = {s["id"] for s in tv.STEPS} - set(tv.VARIANTS[vid]["skip"])
+        assert steps <= run, (vid, sorted(steps - run))
+    assert {s["id"] for s in tv.STEPS} - set(tv.VARIANTS["sensor"]["skip"]) == used["sensor"]
+    assert tv.thermal_violations("sensor") == []
+
+
+def test_a_variant_can_mark_a_check_not_run():
+    from adamas import traveler as tv
+    s06 = tv.checks("S06", "sensor")
+    assert s06[0] == ("Aperture diameter (SEM of test field)", tv.NOT_RUN, None, None, "blanket implant, no apertures")
+    assert s06[1] == tv.checks("S06")[1]                                     # the dose is still logged
+    assert tv.checks("S06", "qubit") == tv.checks("S06")                      # the qubit chip uses apertures
+    for vid in tv.VARIANTS:                                                   # no window is set for a skipped step
+        for sid, over in tv.variant_checks(vid).items():
+            assert sid not in tv.VARIANTS[vid]["skip"]
+            for unit, lo, hi, src in over.values():
+                assert unit != tv.NOT_RUN or (lo is None and hi is None and src and not src.startswith("not run"))
+    md = tv.to_markdown()
+    assert "| Aperture diameter (SEM of test field) | 10 to 60 nm; NV quantum sensor variant: not run (blanket implant, no apertures) | ADAMAS |" in md
+    assert "room-temperature qubit register chip variant: 0.05 to 0.1 µm" in md and "NV quantum sensor variant: 0.05" not in md
