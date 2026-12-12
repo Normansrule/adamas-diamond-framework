@@ -129,6 +129,8 @@ def cmd_build(a) -> int:
         print("wrote", entangle.write())
         print("wrote", bloch.write())
         print("wrote", blueprint.write())
+        from . import ideas
+        print("wrote", ideas.write())
         for m in (traveler, retrofit, experiments, glossary, validation, action, readme):
             print("wrote", m.write())
         return 0

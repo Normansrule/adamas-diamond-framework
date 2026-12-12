@@ -1,0 +1,1680 @@
+{
+ "ideas": [
+  {
+   "id": "B01",
+   "title": "Chip failure finder",
+   "domain": "electronics industry",
+   "structure": "plate",
+   "parts": [
+    "QDL-19"
+   ],
+   "anchor": {
+    "device": "QDL-19",
+    "use": "Failure analysis of integrated circuits",
+    "label": "demonstrated",
+    "refs": [
+     "turner2020"
+    ]
+   },
+   "flow": null,
+   "what": "Image the magnetic field of the currents in a powered integrated circuit through its back side to find shorts and broken lines.",
+   "first_test": "Image a test chip with a known open line and see whether the break shows in the current map.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M20",
+    "M22",
+    "M38",
+    "M43"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-19",
+     "name": "Quantum diamond microscope",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B02",
+   "title": "Hot-spot thermometer on a power transistor",
+   "domain": "energy",
+   "structure": "die",
+   "parts": [
+    "QDL-20",
+    "QDL-08"
+   ],
+   "anchor": {
+    "device": "QDL-20",
+    "use": "Hot-spot mapping in chips",
+    "label": "proposed",
+    "refs": [
+     "turner2020"
+    ]
+   },
+   "flow": "power",
+   "what": "Put NV windows, made by the aperture implant, next to the channel of a diamond power switch from the power flow, so the switch reports its own hot spot.",
+   "first_test": "Compare the NV temperature reading with an infrared camera on a switch under load.",
+   "flow_gaps": [
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "caveat": "The use it rests on is itself proposed, and its source images currents, not temperature: no thermal source backs this idea yet. No library part is the switch; it comes from the power flow.",
+   "flow_conflicts": [
+    "S08 hydrogen at 800 °C after NV creation would passivate the NV centers"
+   ],
+   "atlas": [
+    "M11",
+    "M13",
+    "M28",
+    "M31",
+    "M37",
+    "M41",
+    "M44",
+    "M51"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-20",
+     "name": "Diamond thermometer (bulk and nanodiamond)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-08",
+     "name": "Microwave drive line (coplanar waveguide)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "power",
+    "qubit",
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B03",
+   "title": "Nerve-signal sensor",
+   "domain": "medicine and life",
+   "structure": "module",
+   "parts": [
+    "QDL-21",
+    "QDL-28",
+    "QDL-27"
+   ],
+   "anchor": {
+    "device": "QDL-21",
+    "use": "Non-invasive neural recording",
+    "label": "demonstrated",
+    "refs": [
+     "barry2016"
+    ]
+   },
+   "flow": null,
+   "what": "Record the magnetic field of firing nerve cells from outside the tissue, with the readout on a CMOS chiplet.",
+   "first_test": "Repeat the published recording on a nerve preparation with the packaged module instead of a lab setup.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X27a",
+     "after": "S19",
+     "title": "CMOS die from a multi-project wafer (MPW) shuttle",
+     "label": "demonstrated",
+     "refs": [
+      "kim2019cmos"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19",
+    "X27a"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M00",
+    "M26",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M38",
+    "M40",
+    "M58"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-21",
+     "name": "Biomagnetic sensor (neuron action potentials)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-28",
+     "name": "Packaged sensor module",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-27",
+     "name": "CMOS control and readout chiplet",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit",
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B04",
+   "title": "Thermometer inside living cells",
+   "domain": "medicine and life",
+   "structure": "nano",
+   "parts": [
+    "QDL-20"
+   ],
+   "anchor": {
+    "device": "QDL-20",
+    "use": "Temperature inside living cells",
+    "label": "demonstrated",
+    "refs": [
+     "kucsko2013"
+    ]
+   },
+   "flow": null,
+   "what": "Load nanodiamonds into cells and read the temperature at each particle optically.",
+   "first_test": "Heat a cell sample by a known amount on a stage and check the nanodiamond readings track it.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X20a",
+     "after": "S07",
+     "title": "Nanodiamond milling and surface treatment",
+     "label": "demonstrated",
+     "refs": [
+      "kucsko2013"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "X20a",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M31",
+    "M37",
+    "M44"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-20",
+     "name": "Diamond thermometer (bulk and nanodiamond)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B05",
+   "title": "Chemistry of tiny samples",
+   "domain": "chemistry and materials",
+   "structure": "chip",
+   "parts": [
+    "QDL-18",
+    "QDL-22",
+    "QDL-27"
+   ],
+   "anchor": {
+    "device": "QDL-18",
+    "use": "Chemistry of tiny samples",
+    "label": "demonstrated",
+    "refs": [
+     "glenn2018"
+    ]
+   },
+   "flow": null,
+   "what": "Take NMR (nuclear magnetic resonance) spectra of a droplet on the chip surface, with a hyperpolarizer aiming to raise the signal; transfer of polarization to the sample has not been shown.",
+   "first_test": "Measure a known liquid with and without the hyperpolarizer and compare the signal.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X27a",
+     "after": "S19",
+     "title": "CMOS die from a multi-project wafer (MPW) shuttle",
+     "label": "demonstrated",
+     "refs": [
+      "kim2019cmos"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19",
+    "X27a"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M00",
+    "M20",
+    "M22",
+    "M26",
+    "M29",
+    "M31",
+    "M38",
+    "M47",
+    "M51",
+    "M53"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-18",
+     "name": "Nanoscale nuclear magnetic resonance (NMR) sensor",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-22",
+     "name": "Optical hyperpolarizer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-27",
+     "name": "CMOS control and readout chiplet",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit",
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B06",
+   "title": "Single-protein detector",
+   "domain": "chemistry and materials",
+   "structure": "chip",
+   "parts": [
+    "QDL-18"
+   ],
+   "anchor": {
+    "device": "QDL-18",
+    "use": "Single-protein detection",
+    "label": "demonstrated",
+    "refs": [
+     "lovchinsky2016"
+    ]
+   },
+   "flow": null,
+   "what": "Detect the nuclear spins of one protein placed on a shallow NV.",
+   "first_test": "Repeat the published detection on a chip made on the ADAMAS traveler.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M20",
+    "M22",
+    "M47",
+    "M51"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-18",
+     "name": "Nanoscale nuclear magnetic resonance (NMR) sensor",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B07",
+   "title": "Brighter MRI contrast agent",
+   "domain": "medicine and life",
+   "structure": "nano",
+   "parts": [
+    "QDL-22"
+   ],
+   "anchor": {
+    "device": "QDL-22",
+    "use": "Brighter agents for magnetic resonance imaging (MRI) and NMR",
+    "label": "proposed",
+    "refs": [
+     "ajoy2018"
+    ]
+   },
+   "flow": null,
+   "what": "Polarize the diamond particles' own carbon nuclei with their NV centers, so the particles themselves act as a bright agent for MRI (magnetic resonance imaging).",
+   "first_test": "Measure the nuclear polarization of the powder against a thermal reference.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M31",
+    "M38",
+    "M53"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-22",
+     "name": "Optical hyperpolarizer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B08",
+   "title": "Navigation pack without satellites",
+   "domain": "earth and navigation",
+   "structure": "module",
+   "parts": [
+    "QDL-23",
+    "QDL-12",
+    "QDL-28"
+   ],
+   "anchor": {
+    "device": "QDL-23",
+    "use": "Navigation without GPS",
+    "label": "proposed",
+    "refs": [
+     "ledbetter2012"
+    ]
+   },
+   "flow": null,
+   "what": "Combine a diamond gyroscope with a magnetometer that matches the local magnetic field to a map, for places without GPS (Global Positioning System) signals.",
+   "first_test": "Bench-test the gyroscope's drift on a rate table before any field test.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M53",
+    "M59"
+   ],
+   "weakest": "proposed",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-23",
+     "name": "Diamond gyroscope",
+     "status": "proposed",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-12",
+     "name": "Ensemble magnetometer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-28",
+     "name": "Packaged sensor module",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B09",
+   "title": "Magnetic survey array",
+   "domain": "earth and navigation",
+   "structure": "module",
+   "parts": [
+    "QDL-12",
+    "QDL-28"
+   ],
+   "anchor": {
+    "device": "QDL-12",
+    "use": "Magnetic anomaly and current sensing",
+    "label": "demonstrated",
+    "refs": [
+     "barry2020"
+    ]
+   },
+   "flow": null,
+   "what": "Mount several packaged magnetometers on a frame to map magnetic anomalies in the ground or in a structure.",
+   "first_test": "Map a buried steel object of known size and compare with a commercial magnetometer.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-12",
+     "name": "Ensemble magnetometer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-28",
+     "name": "Packaged sensor module",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B10",
+   "title": "Materials under megabar pressure",
+   "domain": "chemistry and materials",
+   "structure": "culet",
+   "parts": [
+    "QDL-24"
+   ],
+   "anchor": {
+    "device": "QDL-24",
+    "use": "Materials at megabar pressure",
+    "label": "demonstrated",
+    "refs": [
+     "hsieh2019"
+    ]
+   },
+   "flow": null,
+   "what": "Image stress and magnetism of a sample squeezed between diamond anvils, from NVs in the culet.",
+   "first_test": "Image the stress field of the empty cell as it is loaded, before adding a sample.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M20",
+    "M22",
+    "M47"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-24",
+     "name": "Electric-field and stress sensor",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B11",
+   "title": "Low-noise microwave receiver",
+   "domain": "communication",
+   "structure": "plate",
+   "parts": [
+    "QDL-25"
+   ],
+   "anchor": {
+    "device": "QDL-25",
+    "use": "Low-noise microwave amplifier",
+    "label": "proposed",
+    "refs": [
+     "breeze2018"
+    ]
+   },
+   "flow": null,
+   "what": "Use the room-temperature maser as the first amplifier of a microwave receiver.",
+   "first_test": "Measure the gain and noise of the maser against a calibrated noise source.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X25a",
+     "after": "S07",
+     "title": "Cavity assembly (sapphire or dielectric resonator)",
+     "label": "demonstrated",
+     "refs": [
+      "breeze2018"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S06",
+    "S07",
+    "X25a"
+   ],
+   "caveat": "The source shows the maser oscillating; use as an amplifier is proposed.",
+   "flow_conflicts": [],
+   "atlas": [
+    "M31",
+    "M38",
+    "M41",
+    "M43"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-25",
+     "name": "Room-temperature maser",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B12",
+   "title": "Benchtop many-body physics",
+   "domain": "physics research",
+   "structure": "plate",
+   "parts": [
+    "QDL-26"
+   ],
+   "anchor": {
+    "device": "QDL-26",
+    "use": "Time crystals and hydrodynamics",
+    "label": "demonstrated",
+    "refs": [
+     "choi2017",
+     "zu2021"
+    ]
+   },
+   "flow": null,
+   "what": "Drive a dense NV ensemble with pulse trains to study how many interacting spins behave.",
+   "first_test": "Reproduce a published time-crystal response before trying new pulse sequences.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M20",
+    "M22",
+    "M51"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-26",
+     "name": "Many-body quantum simulator (dense ensemble)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B13",
+   "title": "Magnetic data-storage imager",
+   "domain": "electronics industry",
+   "structure": "tip",
+   "parts": [
+    "QDL-17"
+   ],
+   "anchor": {
+    "device": "QDL-17",
+    "use": "Condensed-matter and data-storage imaging",
+    "label": "demonstrated",
+    "refs": [
+     "casola2018"
+    ]
+   },
+   "flow": null,
+   "what": "Scan a single-NV tip over a storage medium to image its magnetic bits.",
+   "first_test": "Image a sample with a known bit pattern and compare with magnetic force microscopy.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X17a",
+     "after": "S07",
+     "title": "Pillar tip etch and cantilever mount",
+     "label": "reported",
+     "refs": [
+      "casola2018"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "X17a",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M12",
+    "M16",
+    "M21",
+    "M24",
+    "M47",
+    "M49"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-17",
+     "name": "Scanning-probe magnetometer tip",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B14",
+   "title": "Imager for magnetic bacteria",
+   "domain": "medicine and life",
+   "structure": "plate",
+   "parts": [
+    "QDL-19"
+   ],
+   "anchor": {
+    "device": "QDL-19",
+    "use": "Imaging magnetotactic bacteria",
+    "label": "demonstrated",
+    "refs": [
+     "lesage2013"
+    ]
+   },
+   "flow": null,
+   "what": "Image the magnetic particles inside living bacteria lying on the plate.",
+   "first_test": "Image a sample of magnetotactic bacteria next to a non-magnetic control strain.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M20",
+    "M22",
+    "M38",
+    "M43"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-19",
+     "name": "Quantum diamond microscope",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B15",
+   "title": "Classroom quantum kit",
+   "domain": "teaching",
+   "structure": "module",
+   "parts": [
+    "QDL-28",
+    "QDL-12"
+   ],
+   "anchor": {
+    "device": "QDL-28",
+    "use": "Teaching",
+    "label": "demonstrated",
+    "refs": [
+     "sewani2020"
+    ]
+   },
+   "flow": null,
+   "what": "A packaged magnetometer students use to see spin resonance and measure a magnetic field.",
+   "first_test": "Run the Course's experiments with the kit and check each one gives the expected resonance.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-28",
+     "name": "Packaged sensor module",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-12",
+     "name": "Ensemble magnetometer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B16",
+   "title": "Two-qubit register chip",
+   "domain": "computing",
+   "structure": "stack",
+   "parts": [
+    "QDL-01",
+    "QDL-02",
+    "QDL-03",
+    "QDL-05",
+    "QDL-06",
+    "QDL-08",
+    "QDL-27"
+   ],
+   "anchor": {
+    "device": "QDL-03",
+    "use": "Two-qubit gate inside one register",
+    "label": "demonstrated",
+    "refs": [
+     "xie2023"
+    ]
+   },
+   "flow": null,
+   "what": "One NV with its nuclear memory on a chip bonded to its CMOS (complementary metal-oxide-semiconductor) control chiplet: a two-qubit register at room temperature.",
+   "first_test": "Run the conditional gate between the electron and the nucleus on the bonded chip.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X27a",
+     "after": "S19",
+     "title": "CMOS die from a multi-project wafer (MPW) shuttle",
+     "label": "demonstrated",
+     "refs": [
+      "kim2019cmos"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "X27a"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M00",
+    "M01",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M20",
+    "M21",
+    "M22",
+    "M26",
+    "M28",
+    "M29",
+    "M38",
+    "M39",
+    "M41",
+    "M42",
+    "M46",
+    "M47",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55"
+   ],
+   "weakest": "reported",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-01",
+     "name": "NV electron-spin qubit cell",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-02",
+     "name": "Nuclear-spin memory",
+     "status": "reported",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-03",
+     "name": "Electron-nuclear conditional gate",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-05",
+     "name": "Spin readout (four routes)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-06",
+     "name": "Optical reset (initialization)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-08",
+     "name": "Microwave drive line (coplanar waveguide)",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-27",
+     "name": "CMOS control and readout chiplet",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B17",
+   "title": "Error-corrected memory cell",
+   "domain": "computing",
+   "structure": "chip",
+   "parts": [
+    "QDL-01",
+    "QDL-02",
+    "QDL-03"
+   ],
+   "anchor": {
+    "device": "QDL-02",
+    "use": "Ancilla for room-temperature error correction",
+    "label": "demonstrated",
+    "refs": [
+     "waldherr2014"
+    ]
+   },
+   "flow": null,
+   "what": "Use nuclear spins next to one NV as ancillas that correct errors on a stored qubit.",
+   "first_test": "Repeat the published error-correction round on an ADAMAS chip.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S13",
+    "S16",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M01",
+    "M10",
+    "M12",
+    "M20",
+    "M21",
+    "M22",
+    "M47",
+    "M49",
+    "M51",
+    "M52",
+    "M53"
+   ],
+   "weakest": "reported",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-01",
+     "name": "NV electron-spin qubit cell",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-02",
+     "name": "Nuclear-spin memory",
+     "status": "reported",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-03",
+     "name": "Electron-nuclear conditional gate",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B18",
+   "title": "Spin-chain processor",
+   "domain": "computing",
+   "structure": "chip",
+   "parts": [
+    "QDL-10",
+    "QDL-04",
+    "QDL-01"
+   ],
+   "anchor": {
+    "device": "QDL-10",
+    "use": "Wiring a room-temperature processor",
+    "label": "proposed",
+    "refs": [
+     "yao2012"
+    ]
+   },
+   "flow": null,
+   "what": "Connect distant NV registers through a chain of dark spins, as in the scalable architecture.",
+   "first_test": "First show state transfer along a short chain between two NVs.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X10a",
+     "after": "S06",
+     "title": "Dark-spin chain placement",
+     "label": "proposed",
+     "refs": [
+      "yao2012"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "X10a",
+    "S07",
+    "S13",
+    "S16",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M01",
+    "M10",
+    "M12",
+    "M20",
+    "M21",
+    "M22",
+    "M24",
+    "M25",
+    "M47",
+    "M49",
+    "M51",
+    "M52"
+   ],
+   "weakest": "proposed",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-10",
+     "name": "Dark-spin chain bus",
+     "status": "proposed",
+     "temperature_k": null
+    },
+    {
+     "device": "QDL-04",
+     "name": "NV-NV dipolar coupler",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-01",
+     "name": "NV electron-spin qubit cell",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B19",
+   "title": "Room-temperature network node",
+   "domain": "communication",
+   "structure": "photonic",
+   "parts": [
+    "QDL-13",
+    "QDL-09",
+    "QDL-02"
+   ],
+   "anchor": {
+    "device": "QDL-13",
+    "use": "Room-temperature quantum network",
+    "label": "proposed",
+    "refs": [
+     "ji2022"
+    ]
+   },
+   "flow": null,
+   "what": "Link registers with an optomechanical converter instead of cold photonics.",
+   "first_test": "Show coherent spin-to-mechanics coupling on one node.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X13a",
+     "after": "S07",
+     "title": "Optomechanical resonator fabrication",
+     "label": "proposed",
+     "refs": [
+      "ji2022"
+     ]
+    },
+    {
+     "id": "X09a",
+     "after": "S07",
+     "title": "Nanophotonic etch (nanopillars or waveguides)",
+     "label": "reported",
+     "refs": [
+      "babinec2010",
+      "burek2012"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "X13a",
+    "X09a",
+    "S13",
+    "S16",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M10",
+    "M12",
+    "M16",
+    "M20",
+    "M22",
+    "M47",
+    "M51",
+    "M52",
+    "M53"
+   ],
+   "weakest": "proposed",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-13",
+     "name": "Optomechanical repeater node",
+     "status": "proposed",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-09",
+     "name": "Optical waveguide and photon collector",
+     "status": "reported",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-02",
+     "name": "Nuclear-spin memory",
+     "status": "reported",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B20",
+   "title": "Cryogenic repeater node",
+   "domain": "communication",
+   "structure": "photonic",
+   "parts": [
+    "QDL-11",
+    "QDL-02",
+    "QDL-09"
+   ],
+   "anchor": {
+    "device": "QDL-11",
+    "use": "Quantum network and repeater",
+    "label": "cryogenic",
+    "refs": [
+     "pompili2021",
+     "hermans2022"
+    ]
+   },
+   "flow": null,
+   "what": "A photonic link node with a nuclear memory: the network route, which works only cold.",
+   "first_test": "Entangle two nodes and store the result in the nuclear memory.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X11a",
+     "after": "S07",
+     "title": "Nanophotonic etch (cavity)",
+     "label": "cryogenic",
+     "refs": [
+      "faraon2011"
+     ]
+    },
+    {
+     "id": "X09a",
+     "after": "S07",
+     "title": "Nanophotonic etch (nanopillars or waveguides)",
+     "label": "reported",
+     "refs": [
+      "babinec2010",
+      "burek2012"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "X11a",
+    "X09a",
+    "S13",
+    "S16",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M10",
+    "M12",
+    "M16",
+    "M20",
+    "M22",
+    "M47",
+    "M49",
+    "M50",
+    "M51",
+    "M52",
+    "M53"
+   ],
+   "weakest": "cryogenic",
+   "cryogenic": true,
+   "parts_status": [
+    {
+     "device": "QDL-11",
+     "name": "Photonic link node (cryogenic)",
+     "status": "cryogenic",
+     "temperature_k": 4
+    },
+    {
+     "device": "QDL-02",
+     "name": "Nuclear-spin memory",
+     "status": "reported",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-09",
+     "name": "Optical waveguide and photon collector",
+     "status": "reported",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B21",
+   "title": "Electrically driven single-photon source",
+   "domain": "communication",
+   "structure": "diode",
+   "parts": [
+    "QDL-07"
+   ],
+   "anchor": {
+    "device": "QDL-07",
+    "use": "Electrically driven single-photon source",
+    "label": "demonstrated",
+    "refs": [
+     "mizuochi2012"
+    ]
+   },
+   "flow": null,
+   "what": "Drive an NV in a diamond p-i-n diode with current so it emits single photons without a laser.",
+   "first_test": "Measure photon antibunching under electrical drive.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X07a",
+     "after": "S03",
+     "title": "p-i-n doped growth (boron and phosphorus layers)",
+     "label": "proposed",
+     "refs": [
+      "mizuochi2012"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S03",
+    "X07a",
+    "S06",
+    "S07",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M01",
+    "M13",
+    "M14",
+    "M23",
+    "M55"
+   ],
+   "weakest": "reported",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-07",
+     "name": "Charge-control electrodes",
+     "status": "reported",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B22",
+   "title": "Chip-scale magnetometer on CMOS",
+   "domain": "electronics industry",
+   "structure": "stack",
+   "parts": [
+    "QDL-27",
+    "QDL-12"
+   ],
+   "anchor": {
+    "device": "QDL-27",
+    "use": "Chip-scale magnetometer",
+    "label": "demonstrated",
+    "refs": [
+     "kim2019cmos",
+     "ibrahim2021"
+    ]
+   },
+   "flow": null,
+   "what": "A diamond plate on a CMOS chip that makes the microwave drive and reads the light.",
+   "first_test": "Reproduce the published chip-scale sensitivity with a diamond made on the ADAMAS sensor route.",
+   "flow_gaps": [],
+   "extras": [
+    {
+     "id": "X27a",
+     "after": "S19",
+     "title": "CMOS die from a multi-project wafer (MPW) shuttle",
+     "label": "demonstrated",
+     "refs": [
+      "kim2019cmos"
+     ]
+    }
+   ],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19",
+    "X27a"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M00",
+    "M26",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-27",
+     "name": "CMOS control and readout chiplet",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-12",
+     "name": "Ensemble magnetometer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "qubit",
+    "sensor"
+   ],
+   "label": "proposed"
+  },
+  {
+   "id": "B23",
+   "title": "Field magnetometer",
+   "domain": "earth and navigation",
+   "structure": "module",
+   "parts": [
+    "QDL-28",
+    "QDL-12"
+   ],
+   "anchor": {
+    "device": "QDL-28",
+    "use": "Field magnetometry",
+    "label": "demonstrated",
+    "refs": [
+     "stuerner2021"
+    ]
+   },
+   "flow": null,
+   "what": "A rugged packaged magnetometer for measurements outside the lab.",
+   "first_test": "Log the Earth's field outdoors for a day next to a reference magnetometer.",
+   "flow_gaps": [],
+   "extras": [],
+   "route": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S18",
+    "S19"
+   ],
+   "caveat": "",
+   "flow_conflicts": [],
+   "atlas": [
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36"
+   ],
+   "weakest": "demonstrated",
+   "cryogenic": false,
+   "parts_status": [
+    {
+     "device": "QDL-28",
+     "name": "Packaged sensor module",
+     "status": "demonstrated",
+     "temperature_k": 300
+    },
+    {
+     "device": "QDL-12",
+     "name": "Ensemble magnetometer",
+     "status": "demonstrated",
+     "temperature_k": 300
+    }
+   ],
+   "variants": [
+    "sensor"
+   ],
+   "label": "proposed"
+  }
+ ],
+ "structures": {
+  "plate": "Bulk plate: a polished diamond plate with a layer of NV (nitrogen-vacancy) centers near one face, read by a camera, a photodiode or a microwave cavity",
+  "chip": "Patterned chip: shallow NVs under electrodes and a microwave line, made on the full traveler",
+  "stack": "Chip stack: a diamond chip bonded to a CMOS (complementary metal-oxide-semiconductor) control chiplet",
+  "tip": "Scanning tip: a diamond pillar with one NV at its end, scanned over a sample",
+  "nano": "Nanodiamond or diamond powder: particles that carry NV centers or polarized nuclei into a liquid or a living cell",
+  "culet": "Anvil culet: the flat tip of a diamond anvil with an NV layer, inside a pressure cell",
+  "module": "Packaged module: diamond, light source, filter, photodiode and antenna in one box",
+  "photonic": "Photonic chip: NVs coupled to waveguides or resonators that carry light between nodes",
+  "die": "Transistor die with NV windows: diamond electronics and NV sensors on one die",
+  "diode": "Diode chip: NV centers in the intrinsic layer of a grown diamond p-i-n diode"
+ },
+ "domains": [
+  "medicine and life",
+  "electronics industry",
+  "energy",
+  "earth and navigation",
+  "chemistry and materials",
+  "physics research",
+  "computing",
+  "communication",
+  "teaching"
+ ],
+ "order": [
+  "demonstrated",
+  "reported",
+  "simulated",
+  "proposed",
+  "cryogenic"
+ ]
+}

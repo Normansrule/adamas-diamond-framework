@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.60.0 (build ideas)
+
+Every idea is labeled proposed. Its anchor is an existing use case of one of its parts, copied with that use's label and sources, and a test checks it against the library; part statuses, routes and machines are read, and a test checks that the ideas' own text holds no digits. The one new result, that the power-switch thermometer breaks the hydrogen rule, comes from the traveler's existing rule. The review narrowed claims that went past their sources (the MRI (magnetic resonance imaging) agent, the hyperpolarized chip, the maser receiver, the hot-spot thermometer) and fixed one wrong flow. No new numbers or references.
+
 ### Status after v0.59.0 (the sensor variant follows its routes)
 
 No new numbers or references. The sensor variant's skip list now equals the steps its Device Library routes leave out, and a test keeps them equal; the S06 aperture check is marked not run for it, with the reason. Skipping the grown layer is labeled an ADAMAS route choice.

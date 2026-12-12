@@ -1,0 +1,59 @@
+<!doctype html><html lang="en" data-base="."><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><title>Build Ideas · ADAMAS</title>
+<style>
+.eyebrow{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+.filters{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.idea h2{margin:4px 0 6px;font-size:18px}#sdesc{font-size:13.5px;color:var(--mute);margin:0}.idea p{margin:6px 0;font-size:14.5px}
+.meta{font:500 12px var(--mono);color:var(--mute)}.ref{font:500 11.5px var(--mono);color:var(--mute)}
+.st{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:3px;border:1px solid;white-space:nowrap}
+.st.demonstrated{color:var(--green);border-color:rgba(72,229,163,.5)}.st.reported{color:var(--gold);border-color:rgba(255,196,107,.5)}
+.st.simulated{color:var(--cyan);border-color:rgba(111,243,255,.5)}.st.proposed{color:var(--violet);border-color:rgba(157,123,255,.6);border-style:dashed}
+.st.cryogenic{color:#9cc3ff;border-color:rgba(156,195,255,.6);border-style:dotted}
+.warn{color:var(--gold);font-size:13.5px}.idea ul{margin:6px 0;padding-left:18px;font-size:13.5px}
+.count{font:500 13px var(--mono);color:var(--mute)}
+</style></head><body>
+<main class="wrap">
+<section class="block" style="padding-bottom:4px">
+  <p class="eyebrow">Build ideas · applications, structures, builds</p>
+  <h1 style="font-size:clamp(30px,4.6vw,54px);margin:6px 0 10px">What you can build <span class="grad">from the library's parts</span></h1>
+  <p class="lead" style="max-width:900px" id="lead"></p>
+  <div class="filters">
+    <div class="seg" id="fdom" role="group" aria-label="Filter by domain"></div>
+    <div class="seg" id="fstr" role="group" aria-label="Filter by structure"></div>
+    <p id="sdesc" aria-live="polite"></p>
+    <div><button class="btn small" id="fall">Show all</button> <span class="count" id="count" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="block" style="padding-top:0"><div class="grid" id="grid"></div></section>
+<section class="block"><div class="card" id="honest"></div></section>
+</main>
+<script type="module">
+import { boot, data } from './assets/site.js';
+import { card, pick, esc } from './assets/ideas.js';
+boot('Build Ideas');
+const D = (await data()).ideas, $ = id => document.getElementById(id);
+let dom = null, str = null;
+$('lead').textContent = `${D.ideas.length} things that can be built by combining Device Library parts, most of them using NV (nitrogen-vacancy) centers in diamond, across ${D.domains.length} domains and ${Object.keys(D.structures).length} physical structures. Each idea is an ADAMAS combination, labeled proposed; what it rests on, its parts' status, its process route and its machines are read from the library.`;
+const used = Object.keys(D.structures).filter(k => D.ideas.some(i => i.structure === k));
+$('fdom').innerHTML = D.domains.map((d, k) => `<button id="fdom${k}" data-d="${esc(d)}" aria-pressed="false">${esc(d)}</button>`).join('');
+$('fstr').innerHTML = used.map((k, j) => `<button id="fstr${j}" data-s="${k}" aria-pressed="false">${esc(D.structures[k].split(':')[0])}</button>`).join('');
+function render() {
+  const sel = pick(D, dom, str);
+  $('grid').innerHTML = sel.map(i => card(i, D)).join('') || '<p>No idea matches both filters.</p>';
+  $('count').textContent = `${sel.length} of ${D.ideas.length} ideas`;
+  $('sdesc').textContent = str ? D.structures[str] : '';
+  document.querySelectorAll('#fdom button').forEach(b => { const on = b.dataset.d === dom; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#fstr button').forEach(b => { const on = b.dataset.s === str; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+$('fdom').onclick = e => { const b = e.target.closest('button'); if (b) { dom = dom === b.dataset.d ? null : b.dataset.d; render(); } };
+$('fstr').onclick = e => { const b = e.target.closest('button'); if (b) { str = str === b.dataset.s ? null : b.dataset.s; render(); } };
+$('fall').onclick = () => { dom = str = null; render(); };
+render();
+$('honest').innerHTML = `<h2>Reading these ideas honestly</h2><ul class="plain"><li>Every idea is a combination nobody has built as written, so it is labeled proposed.</li>
+  <li>"Rests on" is a use of one part with its own label and sources: a demonstrated use means that use was shown with that part, not that this combination works.</li>
+  <li>Where a build adds NV steps to a transistor flow, the page runs the traveler's process rules on the result and shows what breaks.</li>
+  <li>No idea implies parity with superconducting or other cryogenic quantum computers.</li></ul>`;
+</script>
+</body></html>

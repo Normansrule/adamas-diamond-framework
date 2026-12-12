@@ -72,6 +72,8 @@ def site_data() -> dict:
     data["bloch"] = bloch.to_json()
     from . import blueprint
     data["blueprint"] = blueprint.to_json()
+    from . import ideas
+    data["ideas"] = ideas.to_json()
     net = ROOT / "circuits" / "digital" / "dia4_netlist.v"
     if net.exists():
         sys.path.insert(0, str(ROOT / "circuits" / "digital"))
@@ -201,6 +203,7 @@ PAGES = [  # (title, href, kind, description) for the search index; labs and too
     ("Experiments", "experiments.html", "page", "ten experiments US$100 and up, parts, prices, 3-D apparatus, ODMR kit"),
     ("Data Lab", "datalab.html", "page", "fit CSV data: ODMR, Rabi, Ramsey, echo, Arrhenius, transistor, g2"),
     ("Device Library", "devices.html", "page", "Quantum Device Library: 28 room-temperature diamond devices, gates, entanglement, use cases, figures of merit, build route, pass/fail checks"),
+    ("Build Ideas", "ideas.html", "page", "applications, structures and builds made from Device Library parts: medicine, chips, energy, navigation, chemistry, computing, teaching; route, machines, first test"),
     ("Blueprint", "blueprint.html", "page", "blueprint schematic of the qubit tile: control chiplet, register cells, links, cross-section, parts list, not to scale"),
     ("Fab Journey", "journey.html", "page", "build step by step at four scopes: kitchen table, teaching lab, cleanroom qubit pair, wafer scale; parts, cross-sections, checkpoints, safety, print to PDF"),
     ("Build program", "build.html", "page", "phases P0 to P8, decision gates, P1 magnetometer and thermometer, simulated kits"),

@@ -2,7 +2,19 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.59.0 (2026-12-09).
+Last updated: v0.60.0 (2026-12-12).
+
+## Open in v0.60.0: build ideas
+
+`adamas.ideas` lists 23 builds made from Device Library parts ([IDEAS.md](IDEAS.md), the Build Ideas page). What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Every idea is a proposal | The combinations have not been built; only the use each rests on is shown, with its own label | A build of the idea, logged with its first test |
+| NV windows in a transistor flow | The power-switch thermometer (B02) adds S06, S07 and S18 to the power flow, which runs the hot hydrogen step S08 afterwards and would passivate the NVs. Making the NVs after the transistor module is no way out: the S07 anneal after the gold of S09 breaks the 500 °C rule | Try the qubit variant's low-temperature hydrogen option (proposed, not yet qualified, and untested on a power transistor's channel) with a witness ensemble |
+| A thermal source for B02 | The use B02 rests on is proposed, and its source images currents, not temperature | A cited measurement of chip temperature with NVs |
+| Ideas without a sourced use | Builds no part's use case covers (for example sensors read by diamond logic at high temperature) are left out | Add a use case with its source to the part first, then the idea |
+| Numbers per idea | The ideas carry no numbers of their own; the parts' numbers stay in the Device Library | A figure of merit per idea, computed from its parts by tested code |
 
 ## Open in v0.59.0: the sensor variant follows its routes
 

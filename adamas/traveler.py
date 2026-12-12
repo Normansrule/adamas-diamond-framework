@@ -296,14 +296,15 @@ HYDROGEN_STEPS = ("S08",)            # hydrogen plasma or atomic hydrogen
 NV_PASSIVATION_C = 500                # hydrogen above about 700 °C passivates NV [stacey2012]; ADAMAS margin: keep below 500 °C
 
 
-def thermal_violations(variant: str | None = None) -> list[str]:
+def thermal_violations(variant: str | None = None, run: set | None = None) -> list[str]:
     """Process rules, returned as human-readable violations (empty list = consistent flow):
     1. steps after gold deposition stay below 500 °C (gold diffusion, hole-gas stability), so growth and the NV anneal
        precede the first metal;
     2. once NV centers exist (S06 and S07 run in this variant), no hydrogen step may exceed NV_PASSIVATION_C (audit E22).
-    variant None checks the full flow at the default parameters (and therefore reports rule 2 for a flow with NVs)."""
+    variant None checks the full flow at the default parameters (and therefore reports rule 2 for a flow with NVs).
+    run: steps to run in the variant although it skips them (a build that adds NV steps to a flow, adamas.ideas)."""
     out, first_metal = [], step_index("S09")
-    skip = set(VARIANTS[variant]["skip"]) if variant else set()
+    skip = (set(VARIANTS[variant]["skip"]) if variant else set()) - (run or set())
     for k, s in enumerate(STEPS):
         if s["id"] in skip:
             continue
