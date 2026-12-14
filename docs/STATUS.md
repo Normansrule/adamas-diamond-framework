@@ -2,7 +2,19 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.60.0 (2026-12-12).
+Last updated: v0.61.0 (2026-12-14).
+
+## Open in v0.61.0: an animated talk and a motion layer
+
+The Talk page shows the 12-slide talk as an animated deck converted from `paper/talk.tex` (`adamas.talk`), and `web/assets/motion.js` animates the home hero, Build Ideas and the blueprint with anime.js 4.5.0. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| The PDF talk lags the package | `paper/numbers.tex` and the committed PDFs were last built before many releases (for example 583 references against 698 now). The web deck takes its numbers live, so the two can differ until the PDFs are rebuilt | Run `make paper talk poster` on a machine with LaTeX and commit the PDFs and `numbers.tex` |
+| Speaker notes hold typed numbers | `docs/TALK_NOTES.md` is prose with rounded numbers; a test checks the slides, not the notes | Fill the notes from `paper.numbers()` too, or check them against it |
+| anime.js 5 | Version 5.0 came out on 2026-12-01, under two weeks before this release, so 4.5.0 is pinned | Move to 5.x after checking its changes, in `motion.js`, `package.json` and the vendor list together (a test keeps the three equal) |
+| Motion on the labs | Only the talk, the home hero, Build Ideas and the blueprint use the new layer; other pages keep their GSAP (GreenSock Animation Platform) scroll reveals | Move them one page at a time, keeping the reduced-motion and no-change rules |
+
 
 ## Open in v0.60.0: build ideas
 

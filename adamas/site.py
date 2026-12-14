@@ -208,7 +208,7 @@ PAGES = [  # (title, href, kind, description) for the search index; labs and too
     ("Fab Journey", "journey.html", "page", "build step by step at four scopes: kitchen table, teaching lab, cleanroom qubit pair, wafer scale; parts, cross-sections, checkpoints, safety, print to PDF"),
     ("Build program", "build.html", "page", "phases P0 to P8, decision gates, P1 magnetometer and thermometer, simulated kits"),
     ("Confidence", "confidence.html", "page", "validation matrix, uncertainty, Monte Carlo, tornado, Sobol, value of information, what to measure next"),
-    ("Preprint (PDF)", "paper/adamas.pdf", "page", "paper, results, references"), ("Talk (PDF)", "paper/talk.pdf", "page", "12 slides"), ("Poster (PDF)", "paper/poster.pdf", "page", "A0 poster"),
+    ("Preprint (PDF)", "paper/adamas.pdf", "page", "paper, results, references"), ("Talk (PDF)", "paper/talk.pdf", "page", "12 slides"), ("Talk", "talk.html", "page", "12 animated slides, speaker notes, all-slides overview, full screen, converted from the PDF talk's source"), ("Poster (PDF)", "paper/poster.pdf", "page", "A0 poster"),
     ("Lattice Lab", "labs/lattice.html", "lab", "crystal, NV center, magnet, ODMR lines"), ("Heat Race", "labs/heat.html", "lab", "thermal conductivity, hot spot, silicon vs diamond"),
     ("Wafer Lab", "labs/wafer.html", "lab", "yield, defects, dies per wafer, Poisson, Murphy"), ("Fab Walkthrough", "labs/fab.html", "lab", "process, layers, cleanroom"),
     ("Transistor Lab", "labs/transistor.html", "lab", "I-V curves, inverter, ring oscillator, SPICE"), ("Power Lab", "labs/power.html", "lab", "EV inverter, switch loss, SiC, GaN"),
@@ -233,10 +233,10 @@ def search_index() -> list[dict]:
     return items
 
 
-def findings() -> dict:
+def findings(N: dict | None = None) -> dict:
     """Headline numbers for the landing page, from the same generator as the preprint."""
     from . import paper
-    N = paper.numbers()
+    N = N if N is not None else paper.numbers()
     return {k: N[k] for k in ("BFOMratio", "KappaRatio", "UncPowerPfifty", "UncPowerPten", "UncPowerPninety", "FcohPublished", "qForSixtySeven", "FcohLow", "FcohHigh",
                               "PowerRatioRoom", "PowerRatioHot", "UncPowerHotPfifty", "FionDriftPct", "ThrXZZXUpper", "EtaCnot", "RSAStepsCal", "RSAYearsToffoli",
                               "ThrXZZXBias", "ThrCSSBias", "RSADieMm", "RSAYears", "UncQPten", "UncQPninety", "RSAQubitsMCSSBiased", "RSAQubitsMXZZX", "RSAYearsXZZX", "SobolMobility", "SobolField", "SobolReadout", "ValChecks", "ValPass", "NumRefs", "NumFigures")}
@@ -263,6 +263,7 @@ VENDOR = [  # (CDN prefix, path under web/node_modules, destination under vendor
     ("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "three/examples/jsm", "three/jsm/", True),
     ("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js", "gsap/dist/gsap.min.js", "gsap/gsap.min.js", False),
     ("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js", "gsap/dist/ScrollTrigger.min.js", "gsap/ScrollTrigger.min.js", False),
+    ("https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.esm.min.js", "animejs/dist/bundles/anime.esm.min.js", "anime/anime.esm.min.js", False),
     ("https://cdn.plot.ly/plotly-2.35.2.min.js", "plotly.js-dist-min/plotly.min.js", "plotly/plotly.min.js", False),
 ]
 JSM_DIRS = ("controls", "postprocessing", "shaders")
@@ -362,7 +363,10 @@ def build(out: str | Path = "site", offline: bool = False) -> Path:
     build_gallery(out)
     build_glossary_page(out)
     (out / "data" / "search.json").write_text(json.dumps(search_index()), encoding="utf-8")
-    (out / "data" / "findings.json").write_text(json.dumps(findings()), encoding="utf-8")
+    from . import paper, talk
+    N = paper.numbers()                                   # one computation for the landing page and the talk
+    (out / "data" / "findings.json").write_text(json.dumps(findings(N)), encoding="utf-8")
+    (out / "data" / "talk.json").write_text(json.dumps(talk.deck(N), ensure_ascii=False), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     (out / MARKER).write_text("built by adamas.site; safe to delete\n")
     add_app_meta(out)

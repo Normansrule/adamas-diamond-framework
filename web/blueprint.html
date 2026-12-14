@@ -56,12 +56,15 @@ a.bp-b:hover rect,a.bp-b:focus rect{fill:#1b4f8f;stroke:#8fe3ff;stroke-width:.9}
 <script type="module">
 import { boot, data } from './assets/site.js';
 import { sheetSVG } from './assets/blueprint.js';
+import { drawIn } from './assets/motion.js';
 boot('Blueprint');
 const DATA = await data(), BP = DATA.blueprint, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const [s1, s2] = BP.sheets;
 $('sheet1').innerHTML = sheetSVG(s1, BP.w, BP.h, 'devices.html', BP.wire_kinds, BP.legend_notes);
 $('sheet2').innerHTML = sheetSVG(s2, BP.w, BP.h, 'devices.html');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); drawIn(e.target.querySelector('svg')); } }), { threshold: 0.25 });
+['sheet1', 'sheet2'].forEach(id => io.observe($(id)));
 $('dims').innerHTML = '<h3>Dimensions on sheet 2 (computed)</h3><ul class="plain">' + s2.dims.map(d => `<li><b>${esc(d.text)}</b>: ${esc(d.note)}.</li>`).join('') + '</ul>';
 const C = s2.nv_cap;
 $('capnote').textContent = `Each thickness is read from the traveler step that makes the layer; the sheet stays not to scale, and the last column says how many times larger each layer is drawn. Nearly all NVs sit in the ¹²C-enriched (nuclear-spin-depleted) cap: the mean implant depth plus three straggles at ${C.text.energy_kev} keV is ${C.text.bound_nm} nm, ${C.text.margin_nm} nm less than the thinnest cap (${C.text.cap_min_nm} nm; computed, channeling tails not modeled). The qubit variant skips the NO₂ step (S12), which option A of S13 is made for, but does not choose between the two Al₂O₃ options.`;

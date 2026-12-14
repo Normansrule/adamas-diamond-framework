@@ -8,6 +8,7 @@
 <meta property="og:image" content="https://normansrule.github.io/adamas-diamond-framework/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Interactive labs: 3-D crystal, room-temperature qubit, heat race against silicon, a diamond CPU you can program, and quantum error correction you can break.">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.esm.min.js">
 <link rel="stylesheet" href="assets/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -323,5 +324,10 @@ renderer.setAnimationLoop(() => {
   pg.attributes.position.needsUpdate = true; vac.rotation.y += 0.01;
   comp.render();
 });
+</script>
+<script type="module">
+// Hero entrance (anime.js through motion.js; off with reduced motion, and the hero is fully visible without it)
+import { riseIn } from './assets/motion.js';
+riseIn(document.querySelectorAll('.hero > div > *'), { y: 26, gap: 90, duration: 900 });
 </script>
 </body></html>

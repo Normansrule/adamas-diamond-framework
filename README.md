@@ -626,6 +626,7 @@ Full step-by-step terminal guide, including GitHub publishing: [docs/DEVELOPMENT
 | `adamas.trailer` | A 20-second trailer rendered from the package's own models (`make trailer`) | [wort2008], [doherty2013] |
 | `adamas.circuit_qec` | Circuit-level surface code (Stim + PyMatching) with NV idle-during-readout noise; the readout-time design rule | [gidney2021stim], [higgott2022], [maurer2012] |
 | `adamas.qec` | Surface-code overhead mapped to NV cells | [fowler2012], [waldherr2014] |
+| `adamas.talk` | The talk as an animated web deck: converts `paper/talk.tex` to slide data with every number from `paper.numbers()` and the notes from `docs/TALK_NOTES.md` (Talk page); motion uses anime.js through `web/assets/motion.js`, off for reduced motion |
 | `adamas.ideas` | Build Ideas: 23 applications, structures and builds across 9 domains and 10 structures, made by combining Device Library parts, each labeled proposed and tied to a sourced use of one part, with its process route, machines and first test (`docs/IDEAS.md`, Build Ideas page) |
 | `adamas.blueprint` | Blueprint of the qubit tile: a system schematic and a cell cross-section drawn from the Device Library, not to scale (Figures 67 and 68, `docs/BLUEPRINT.md`, Blueprint page) | the Device Library's sources |
 | `adamas.figures`, `adamas.figures_expert` | Every figure in this repository | all of the above |

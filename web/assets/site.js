@@ -12,7 +12,7 @@ export const NAV = [
     ['Globe', 'labs/globe.html', 'Landscape · who is building it']]],
   ['Build', [['Build Ideas', 'ideas.html', 'Applications and builds from the library parts'], ['Blueprint', 'blueprint.html', 'The qubit tile as a schematic, not to scale'], ['Device Library', 'devices.html', '28 room-temperature quantum devices, evidence and build route'], ['Fab Journey', 'journey.html', 'Build it step by step, kitchen table to wafer'], ['Build program', 'build.html', 'P0 to P8, gates evaluated by code'], ['Process', 'process.html', '20-step cleanroom traveler'], ['Experiments', 'experiments.html', 'Ten experiments, US$100 and up'], ['Data Lab', 'datalab.html', 'Fit your own measurements']]],
   ['Trust', [['Confidence', 'confidence.html', 'Validation matrix and uncertainty'], ['Preprint', 'paper/adamas.pdf', 'PDF, every number generated'],
-    ['Talk', 'paper/talk.pdf', '12 slides'], ['Poster', 'paper/poster.pdf', 'A0 with QR code']]],
+    ['Talk', 'talk.html', '12 animated slides with notes'], ['Poster', 'paper/poster.pdf', 'A0 with QR code']]],
 ];
 export const LINKS = [['Home', 'index.html'], ...NAV.flatMap(([, items]) => items.map(([t, h]) => [t, h]))];
 const LOGO = '<svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff3ff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient></defs><path d="M8 4h16l6 8-14 17L2 12z" fill="url(#lg)"/><path d="M8 4l4 8 4-8 4 8 4-8M2 12h28M12 12l4 17 4-17" stroke="#05070d" stroke-width="1.2" fill="none" opacity=".5"/></svg>';

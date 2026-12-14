@@ -32,6 +32,7 @@
 <script type="module">
 import { boot, data } from './assets/site.js';
 import { card, pick, esc } from './assets/ideas.js';
+import { gridIn, gridCols } from './assets/motion.js';
 boot('Build Ideas');
 const D = (await data()).ideas, $ = id => document.getElementById(id);
 let dom = null, str = null;
@@ -42,6 +43,7 @@ $('fstr').innerHTML = used.map((k, j) => `<button id="fstr${j}" data-s="${k}" ar
 function render() {
   const sel = pick(D, dom, str);
   $('grid').innerHTML = sel.map(i => card(i, D)).join('') || '<p>No idea matches both filters.</p>';
+  gridIn([...$('grid').querySelectorAll('.idea')], gridCols($('grid')), { from: 'first' });
   $('count').textContent = `${sel.length} of ${D.ideas.length} ideas`;
   $('sdesc').textContent = str ? D.structures[str] : '';
   document.querySelectorAll('#fdom button').forEach(b => { const on = b.dataset.d === dom; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });

@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.61.0 (an animated talk and a motion layer)
+
+No new numbers or references. The web deck is converted from the talk's LaTeX source, with every macro filled by `paper.numbers()`, and a test checks that each macro the talk uses appears with the package's value and that no LaTeX survives. Motion is presentation only: it never changes text or numbers, and a one-time manual browser check (not an automated test) found the final frames match the reduced-motion render. The review found LaTeX leaking onto three slides (an escaped space, a superscript, a space after the micro sign); the converter now rejects any backslash, brace, superscript or subscript mark it leaves, and the test checks each slide's numbers on that slide. The library is MIT-licensed and pinned to one version, and a test keeps that version the same in the page code, `package.json` and the offline vendor list. One stale hand-typed count in the talk source ("22 web pages") was replaced with words.
+
 ### Status after v0.60.0 (build ideas)
 
 Every idea is labeled proposed. Its anchor is an existing use case of one of its parts, copied with that use's label and sources, and a test checks it against the library; part statuses, routes and machines are read, and a test checks that the ideas' own text holds no digits. The one new result, that the power-switch thermometer breaks the hydrogen rule, comes from the traveler's existing rule. The review narrowed claims that went past their sources (the MRI (magnetic resonance imaging) agent, the hyperpolarized chip, the maser receiver, the hot-spot thermometer) and fixed one wrong flow. No new numbers or references.

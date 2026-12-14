@@ -1,0 +1,97 @@
+<!doctype html><html lang="en" data-base="."><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.esm.min.js">
+<link rel="stylesheet" href="assets/style.css"><title>Talk · ADAMAS</title>
+<style>
+.eyebrow{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+#deck{position:relative;background:radial-gradient(1200px 600px at 85% -10%,rgba(157,123,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(45,226,230,.12),transparent 60%),var(--bg2);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+#deck:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center}
+#deck::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.tk-track{height:3px;background:rgba(148,190,220,.12)}#bar{height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#stage{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 120px);margin:0 auto}
+#deck:fullscreen #stage{max-height:calc(100vh - 60px);width:min(100vw,calc((100vh - 60px)*16/9))}
+.tk-slide{position:absolute;inset:0;padding:clamp(18px,3.2vw,46px) clamp(20px,4vw,60px);display:flex;flex-direction:column;overflow:auto}
+.tk-slide[hidden]{display:none}
+.tk-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:16px;margin-bottom:clamp(10px,1.6vw,22px)}
+.tk-num{font:600 clamp(12px,1.1vw,15px) var(--mono);color:var(--teal);letter-spacing:.1em}
+.tk-h{margin:0;font-size:clamp(22px,3vw,44px);line-height:1.08;letter-spacing:-.02em}
+.tk-rule{grid-column:1/-1;width:100%;height:4px;color:var(--teal);margin-top:10px;opacity:.7}
+.tk-body{font-size:clamp(14px,1.45vw,21px);line-height:1.45;color:var(--ink)}
+.tk-cols{display:flex;gap:clamp(14px,2.4vw,34px);align-items:flex-start;margin-top:8px}.tk-col{min-width:0}
+.tk-pts{margin:.3em 0;padding-left:1.2em}.tk-pts li{margin:.35em 0}.tk-pts li::marker{color:var(--teal)}
+em.hl{font-style:normal;font-weight:700;color:#fff;padding:0 .15em;border-radius:3px;
+  background:linear-gradient(120deg,rgba(45,226,230,.32),rgba(157,123,255,.32)) no-repeat 0 0/100% 100%}
+.tk-fig{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px -18px rgba(0,0,0,.7)}
+.tk-fig img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}
+.tk-table{border-collapse:collapse;font:500 .78em var(--mono);margin:.4em 0}.tk-table th,.tk-table td{padding:.25em .7em;border-bottom:1px solid var(--line);text-align:right}
+.tk-table th:first-child,.tk-table td:first-child{text-align:left}.tk-table th{color:var(--mute);font-weight:600}
+.tk-center{text-align:center;margin:.6em 0}
+.tk-chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 4px;margin:.9em 0 1em}
+.tk-chip{font:600 .8em var(--mono);padding:.4em .8em;border-radius:999px;border:1px solid rgba(45,226,230,.45);background:rgba(45,226,230,.08);color:var(--cyan);white-space:nowrap}
+.tk-step{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.tk-link{width:26px;color:var(--violet);display:inline-flex}.tk-link svg{width:100%;height:8px}
+.is-title{justify-content:center}
+.tk-titlepage{position:relative;max-width:900px}
+.tk-gem{position:absolute;right:-4%;top:-14%;width:clamp(120px,22vw,300px);color:var(--violet);opacity:.55}
+.is-title .tk-h{font-size:clamp(30px,5.4vw,78px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.tk-sub{font-size:clamp(15px,1.7vw,24px);color:var(--ink);max-width:760px;margin:.6em 0 1.2em}
+.tk-by{font-weight:700;margin:0}.tk-inst,.tk-date{color:var(--mute);margin:.2em 0;font-size:clamp(12px,1.1vw,15px)}
+.tk-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);position:relative;flex-wrap:wrap}
+#count{font:600 13px var(--mono);color:var(--mute);margin-right:auto;min-width:72px}
+.tk-bar button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+#notes{position:absolute;right:12px;top:16px;bottom:62px;width:min(380px,calc(100% - 24px));overflow:auto;padding:16px 18px;z-index:3;
+  background:var(--glass2);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5}
+#notes h2{font-size:14px;margin:0 0 8px;color:var(--teal);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#overview{position:absolute;inset:3px 0 54px;z-index:4;background:rgba(5,7,13,.92);backdrop-filter:blur(8px);overflow:auto;padding:18px}
+#ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tk-mini{all:unset;cursor:pointer;display:block;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);font-size:14px;line-height:1.3;min-height:64px}
+.tk-mini span{display:block;font:600 12px var(--mono);color:var(--teal);margin-bottom:6px}
+.tk-mini.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}.tk-mini:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.keys{font-size:13px;color:var(--mute)}.keys kbd{font:600 11.5px var(--mono)}
+@media (max-width:760px){#stage{aspect-ratio:auto;max-height:none;min-height:70vh}.tk-slide{position:relative;inset:auto}.tk-cols{flex-direction:column}.tk-col{flex:none!important;width:100%}.tk-gem{opacity:.25}}
+@media print{.tk-bar,#notes,#overview,.tk-track,nav,.no-print{display:none!important}#deck{border:0;box-shadow:none;background:#fff;color:#000}#deck::before{display:none}
+  #stage{aspect-ratio:auto;max-height:none}.tk-slide,.tk-slide[hidden]{display:flex!important;position:relative;break-after:page;min-height:90vh}
+  .tk-body,.tk-h{color:#000}.is-title .tk-h{color:#000;background:none}em.hl{color:#000;background:#e6f7f8}}
+</style></head><body>
+<main class="wrap">
+<section class="block" style="padding:34px 0 14px">
+  <p class="eyebrow">Talk · 12 slides · speaker notes</p>
+  <h1 style="font-size:clamp(28px,4.2vw,50px);margin:6px 0 8px">Diamond chips, <span class="grad">from wafer to qubit</span></h1>
+  <p class="lead" style="max-width:880px">The seminar talk as an animated deck. It is converted from the same LaTeX source as the <a href="paper/talk.pdf">PDF</a>, and every number on it is computed by the package when the site is built.</p>
+</section>
+<div id="deck">
+  <div class="tk-track"><div id="bar"></div></div>
+  <div id="stage" aria-live="off"></div>
+  <aside id="notes" hidden aria-label="Speaker notes"><h2>Speaker notes</h2><div id="notesBody"></div></aside>
+  <div id="overview" hidden aria-label="All slides"><div id="ovgrid"></div></div>
+  <div class="tk-bar">
+    <span id="count" aria-hidden="true">01 / 12</span>
+    <button class="btn small" id="prev" data-icon="prev" aria-label="Previous slide">Back</button>
+    <button class="btn small" id="next" data-icon-end="next" aria-label="Next slide">Next</button>
+    <button class="btn small" id="ovwBtn" aria-pressed="false">All slides</button>
+    <button class="btn small" id="notesBtn" aria-pressed="false">Notes</button>
+    <button class="btn small" id="fullBtn">Full screen</button>
+    <button class="btn small" id="motionBtn" aria-pressed="true">Motion on</button>
+  </div>
+  <p id="live" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</div>
+<section class="block no-print" style="padding-top:18px">
+  <p class="keys">Keys: <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to move, <kbd>N</kbd> notes, <kbd>O</kbd> all slides, <kbd>F</kbd> full screen. Swipe on a phone. Print the page for one slide per sheet.</p>
+  <div class="card" id="honest"></div>
+</section>
+</main>
+<script type="module">
+import { boot, data } from './assets/site.js';
+import { mountDeck } from './assets/talk.js';
+boot('Talk');
+const D = await data('talk.json');
+mountDeck(D);
+document.getElementById('honest').innerHTML = `<h2>How this deck stays honest</h2><ul class="plain">
+<li>The slides are converted from <code>${D.source}</code>; the converter fails the build on any LaTeX it does not understand, so the web deck cannot drift from the source.</li>
+<li>Numbers are filled from the package when the site is built. The PDF uses the same generator but only changes when <code>make talk</code> is run again, so the PDF can lag behind this page.</li>
+<li>Speaker notes come from <code>${D.notes_source}</code>. They are prose, and the numbers in them are rounded.</li>
+<li>Motion only moves, fades and draws; it never changes a number. It is off when your system asks for reduced motion, and the Motion button turns it off here.</li></ul>`;
+</script>
+</body></html>

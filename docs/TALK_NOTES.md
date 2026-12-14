@@ -1,6 +1,6 @@
 # Speaker notes: "Diamond chips, from wafer to qubit"
 
-A 12-slide, 12 to 15 minute talk ([paper/talk.pdf](../paper/talk.pdf)) for seminars, PhD interviews, and lab visits, with an A0 poster ([paper/poster.pdf](../paper/poster.pdf)) and the preprint ([paper/adamas.pdf](../paper/adamas.pdf)). All three are built by `make talk poster paper`, and every number on them comes from the package, so they always match the code. Roughly one minute per slide.
+A 12-slide, 12 to 15 minute talk ([paper/talk.pdf](../paper/talk.pdf), and as an animated deck on the website's Talk page, converted from the same source with these notes beside each slide) for seminars, PhD interviews, and lab visits, with an A0 poster ([paper/poster.pdf](../paper/poster.pdf)) and the preprint ([paper/adamas.pdf](../paper/adamas.pdf)). All three are built by `make talk poster paper`, and every number on them comes from the package, so they always match the code. Roughly one minute per slide.
 
 | # | Slide | What to say | Likely question and a good answer |
 |---|---|---|---|
