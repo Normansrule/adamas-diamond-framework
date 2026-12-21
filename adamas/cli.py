@@ -131,6 +131,8 @@ def cmd_build(a) -> int:
         print("wrote", blueprint.write())
         from . import ideas
         print("wrote", ideas.write())
+        from . import tapeout
+        print("wrote", tapeout.write())
         for m in (traveler, retrofit, experiments, glossary, validation, action, readme):
             print("wrote", m.write())
         return 0

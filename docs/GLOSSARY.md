@@ -31,6 +31,7 @@ _Generated from `adamas/glossary.py`. On the website, hover the dotted underline
 | LEF | Library Exchange Format | A file describing the outline, pins, and blockages of each standard cell for placement and routing. |
 | MOSFET | metal-oxide-semiconductor field-effect transistor | A transistor whose channel is controlled by a gate across a thin insulator. |
 | MPCVD | microwave plasma chemical vapor deposition | CVD in which a microwave-driven plasma cracks methane and hydrogen to grow diamond. |
+| MPW | multi-project wafer | A shuttle run where many designs share one set of masks and wafers, so each pays for its own area only. |
 | MWPM | minimum-weight perfect matching | The decoding algorithm that pairs syndrome defects with the shortest error chains. |
 | NA | numerical aperture | How wide a cone of light a lens collects; high NA means brighter images of single emitters. |
 | NV | nitrogen-vacancy center | A nitrogen atom next to a missing carbon atom in diamond; its electron spin is a qubit that works at room temperature. |
@@ -39,10 +40,12 @@ _Generated from `adamas/glossary.py`. On the website, hover the dotted underline
 | PCM | process control monitor | Test structures on every wafer that measure the process itself. |
 | PDK | process design kit | The rules, device models, and cell libraries that let designers use a manufacturing process. |
 | PLL | phase-locked loop | A circuit that synthesizes a stable, tunable frequency from a reference clock. |
+| ppb | parts per billion | A concentration: one impurity atom per billion host atoms. |
 | QEC | quantum error correction | Spreading one logical qubit over many physical qubits so errors can be detected and undone. |
 | RF | radio frequency | Electromagnetic signals from kilohertz to hundreds of gigahertz. |
 | RTL | register-transfer level | Describing a digital circuit as registers and the logic between them, in Verilog or VHDL. |
 | SiC | silicon carbide | A wide-bandgap semiconductor used in today's electric-vehicle power switches. |
+| SnV | tin-vacancy center | A color center in diamond made of a tin atom between two vacancies; its spin needs cryogenic cooling. |
 | SPAD | single-photon avalanche diode | A detector that registers individual photons. |
 | SPICE | Simulation Program with Integrated Circuit Emphasis | The classic circuit simulator; ngspice is its open-source descendant. |
 | SRIM | Stopping and Range of Ions in Matter | Software that predicts how deep implanted ions come to rest. |
@@ -52,5 +55,6 @@ _Generated from `adamas/glossary.py`. On the website, hover the dotted underline
 | TIA | transimpedance amplifier | An amplifier that turns a small photocurrent into a voltage. |
 | TLM | transfer length method | Measuring contact resistance from resistors of increasing length. |
 | TMA | trimethylaluminium | The pyrophoric aluminium precursor for ALD Al₂O₃. |
+| VCO | voltage-controlled oscillator | An oscillator whose frequency is set by a voltage; the core of a phase-locked loop. |
 | XZZX | XZZX surface code | A surface-code variant whose checks mix X and Z, which exploits noise dominated by one error type. |
 | ZPL | zero-phonon line | The sharp optical line of a color center without lattice vibrations: 637 nm for NV⁻, 575 nm for NV⁰. |

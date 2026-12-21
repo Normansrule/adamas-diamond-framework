@@ -74,6 +74,8 @@ def site_data() -> dict:
     data["blueprint"] = blueprint.to_json()
     from . import ideas
     data["ideas"] = ideas.to_json()
+    from . import tapeout
+    data["tapeout"] = tapeout.to_json()
     net = ROOT / "circuits" / "digital" / "dia4_netlist.v"
     if net.exists():
         sys.path.insert(0, str(ROOT / "circuits" / "digital"))
@@ -204,6 +206,7 @@ PAGES = [  # (title, href, kind, description) for the search index; labs and too
     ("Data Lab", "datalab.html", "page", "fit CSV data: ODMR, Rabi, Ramsey, echo, Arrhenius, transistor, g2"),
     ("Device Library", "devices.html", "page", "Quantum Device Library: 28 room-temperature diamond devices, gates, entanglement, use cases, figures of merit, build route, pass/fail checks"),
     ("Build Ideas", "ideas.html", "page", "applications, structures and builds made from Device Library parts: medicine, chips, energy, navigation, chemistry, computing, teaching; route, machines, first test"),
+    ("Tapeout", "tapeout.html", "page", "what a diamond NV quantum-circuit tapeout takes: diamond plates, process design kit, foundry access, shuttle, CMOS readout and control chip, Tiny Tapeout, EUROPRACTICE, costs"),
     ("Blueprint", "blueprint.html", "page", "blueprint schematic of the qubit tile: control chiplet, register cells, links, cross-section, parts list, not to scale"),
     ("Fab Journey", "journey.html", "page", "build step by step at four scopes: kitchen table, teaching lab, cleanroom qubit pair, wafer scale; parts, cross-sections, checkpoints, safety, print to PDF"),
     ("Build program", "build.html", "page", "phases P0 to P8, decision gates, P1 magnetometer and thermometer, simulated kits"),

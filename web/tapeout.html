@@ -1,0 +1,94 @@
+<!doctype html><html lang="en" data-base="."><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><title>Tapeout · ADAMAS</title>
+<style>
+.eyebrow{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+@media (max-width:520px){.needs{grid-template-columns:1fr}}
+.need h3{margin:4px 0 8px;font-size:17px}.need p{margin:4px 0;font-size:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.k{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
+.meta{font:500 12px var(--mono);color:var(--mute)}.ref{font:500 11.5px var(--mono);color:var(--mute)}
+.st{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:3px;border:1px solid;white-space:nowrap}
+.st.demonstrated{color:var(--green);border-color:rgba(72,229,163,.5)}.st.reported{color:var(--gold);border-color:rgba(255,196,107,.5)}
+.st.simulated{color:var(--cyan);border-color:rgba(111,243,255,.5)}.st.proposed{color:var(--violet);border-color:rgba(157,123,255,.6);border-style:dashed}
+.st.cryogenic{color:#9cc3ff;border-color:rgba(156,195,255,.6);border-style:dotted}
+.chip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.chip{grid-template-columns:1fr}}
+.stack{width:100%;height:auto;display:block}
+.stack text{font:500 9.5px var(--mono);fill:var(--ink)}.stack text.in{fill:var(--mute)}.stack text.small{font-size:8px}
+.stack .beam{stroke:#48e5a3;stroke-width:3}.stack .red{stroke:#ff5d6c;stroke-width:1.4}.stack .nv{fill:#ff5d6c}
+.stack .dia{fill:rgba(111,243,255,.12);stroke:#6ff3ff;stroke-width:1.2}.stack .sheet{fill:rgba(255,196,107,.15);stroke:#ffc46b}
+.stack .die{fill:rgba(157,123,255,.08);stroke:#9d7bff;stroke-width:1.2}.stack .metal{stroke:#ffc46b;stroke-width:2.2}
+.stack .pd{fill:rgba(255,93,108,.15);stroke:#ff5d6c}.stack .box{fill:rgba(255,255,255,.04);stroke:var(--mute)}
+.stack .board{fill:rgba(72,229,163,.06);stroke:#48e5a3}.stack .loop{fill:none;stroke:#ffc46b;stroke-width:1.6}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.lists{grid-template-columns:1fr}}
+.lists ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.blk{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.blk b{font-size:14px}.on-list .blk{border-color:rgba(157,123,255,.45)}
+.fee{font:700 clamp(26px,3.4vw,38px) var(--mono);margin:4px 0;color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--mute);font-weight:500;font-size:12px}.tbl .num{white-space:nowrap;font-family:var(--mono)}.tscroll{overflow-x:auto}
+</style></head><body>
+<main class="wrap">
+<section class="block" style="padding-bottom:4px">
+  <p class="eyebrow">Tapeout track · diamond and silicon</p>
+  <h1 id="h1" style="font-size:clamp(30px,4.6vw,54px);margin:6px 0 10px">What a diamond quantum-circuit tapeout takes, <span class="grad">and the chip you can make now</span></h1>
+  <p class="lead" style="max-width:900px" id="lead"></p>
+</section>
+<section class="block" style="padding-top:0" aria-labelledby="nH">
+  <h2 id="nH">Seven needs, silicon next to diamond</h2>
+  <p class="note">The label says how far the diamond side has got: demonstrated (shown at room temperature), reported (a service or page states it), simulated (models only), cryogenic (shown only when cold).</p>
+  <div class="needs" id="needs"></div>
+</section>
+<section class="block" aria-labelledby="cH">
+  <h2 id="cH">The achievable piece: a CMOS readout and control chip</h2>
+  <p class="note" id="cnote"></p>
+  <div class="seg" id="opt" role="group" aria-label="Choose the option"><button id="optA" data-o="A" aria-pressed="true">Option A · Tiny Tapeout</button><button id="optB" data-o="B" aria-pressed="false">Option B · EUROPRACTICE</button></div>
+  <div class="chip" style="margin-top:14px">
+    <div><div id="stack"></div><p class="ref">Schematic cross-section, not to scale. Red lines: NV fluorescence reaching the photodiode. Amp+seq: transimpedance amplifier and pulse sequencer; PLL: phase-locked loop.</p>
+      <div class="card" id="cost" aria-live="polite" style="margin-top:10px"></div></div>
+    <div class="lists"><div class="on-list"><p class="k">On the chip</p><ul id="on"></ul></div><div><p class="k">Off the chip</p><ul id="off"></ul></div></div>
+  </div>
+</section>
+<section class="block" aria-labelledby="bH">
+  <h2 id="bH">First build of option A, priced</h2>
+  <div class="tscroll"><table class="tbl"><thead><tr><th>Item</th><th>Price</th><th>Source</th><th>Note</th></tr></thead><tbody id="bom"></tbody></table></div>
+  <p class="note">Currencies are kept apart; nothing is converted or added across currencies. Design, board, bonding and laser are not priced here.</p>
+</section>
+<section class="block"><div class="card" id="honest"></div></section>
+</main>
+<script type="module">
+import { boot, data } from './assets/site.js';
+import { needCard, split, blockChip, costHTML, stackSVG, bomRows } from './assets/tapeout.js';
+import { gridIn, gridCols, drawIn, riseIn } from './assets/motion.js';
+boot('Tapeout');
+const D = (await data()).tapeout, $ = id => document.getElementById(id);
+$('lead').textContent = D.verdict;
+$('needs').innerHTML = D.needs.map(n => needCard(n, D)).join('');
+gridIn([...$('needs').querySelectorAll('.need')], gridCols($('needs')), { from: 'first' });
+$('cnote').textContent = `Chips that drive and read NV centers on ${D.chips.kim.node_nm} nm CMOS at room temperature are demonstrated [${D.chips.kim.ref}] [${D.chips.ibrahim.ref}]. Both ran continuous-wave magnetometry with the laser off chip. The two options below are ADAMAS proposals for a first chip of its own; switch between them to see which blocks move onto the die.`;
+let opt = 'A', first = true;
+function render() {
+  const s = split(D, opt), before = new Set([...$('on').querySelectorAll('.blk')].map(e => e.dataset.b));
+  $('on').innerHTML = s.on.map(b => blockChip(b, opt)).join('');
+  $('off').innerHTML = s.off.map(b => blockChip(b, opt)).join('');
+  $('stack').innerHTML = stackSVG(D, opt);
+  $('cost').innerHTML = costHTML(D, opt);
+  document.querySelectorAll('#opt button').forEach(b => { const on = b.dataset.o === opt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  drawIn($('stack').querySelector('svg'), { duration: first ? 1100 : 700 });
+  const moved = first ? [] : [...document.querySelectorAll('#on .blk,#off .blk')].filter(e => before.has(e.dataset.b) !== !!e.closest('#on'));
+  riseIn(moved, { y: 12, gap: 70 });
+  first = false;
+}
+$('opt').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.o !== opt) { opt = b.dataset.o; render(); } };
+render();
+$('bom').innerHTML = bomRows(D);
+$('honest').innerHTML = `<h2>Reading this track honestly</h2><ul class="plain">
+  <li>No diamond process design kit or diamond shuttle is operating in the references; one is announced as planned [tno2026].</li>
+  <li>Pulsed qubit control from a CMOS chip is not yet shown; both demonstrated chips ran continuous-wave magnetometry [kim2019cmos] [ibrahim2021].</li>
+  <li>The largest diamond-on-CMOS integration is cryogenic: it ran at ${D.chips.li.temp_k} K with tin-vacancy centers [li2024]; a room-temperature NV array on CMOS is not shown.</li>
+  <li>Options A and B are ADAMAS proposals. Prices are shuttle fees from the providers' pages, not a full project cost; option B's is a lower bound.</li>
+  <li>Nothing here implies parity with superconducting or other cryogenic quantum computers. The silicon probabilistic-bit chip is a separate project.</li></ul>`;
+</script>
+</body></html>

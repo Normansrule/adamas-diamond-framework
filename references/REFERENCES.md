@@ -1,6 +1,6 @@
 # References
 
-**698 references.** 569 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
+**702 references.** 573 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
 
 Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if a key is missing here.
 
@@ -50,7 +50,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[kageura2024]`** Kageura, T.; Sasama, Y.; Yamada, K.; Kimura, K.; Onoda, S.; Yamaguchi, T. (2024). Surface transfer doping of hydrogen-terminated diamond probed by shallow nitrogen-vacancy centers. *Carbon*, 229, 119404.
 - 📚 **`[oshnik2025]`** Oshnik, N.; Westrich, S.; Burmeister, N.; et al. (2025). Nitrogen-vacancy centers in epitaxial laterally overgrown diamond: towards up-scaling of color center-based quantum technologies. *Materials for Quantum Technology*, 5(2), 025201.
 
-## Diamond growth and wafers (41)
+## Diamond growth and wafers (42)
 
 - ✅ **`[bundy1955]`** Bundy, F. P.; Hall, H. T.; Strong, H. M.; Wentorf, R. H. (1955). Man-made diamonds. *Nature*, 176, 51. [doi:10.1038/176051a0](https://doi.org/10.1038/176051a0)
 - ✅ **`[angus1968]`** Angus, J. C.; Will, H. A.; Stanko, W. S. (1968). Growth of diamond seed crystals by vapor deposition. *Journal of Applied Physics*, 39, 2915. [doi:10.1063/1.1656693](https://doi.org/10.1063/1.1656693)
@@ -93,6 +93,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[fendt2025]`** Fendt, J.; Schreck, M. (2025). Maskless epitaxial overgrowth of diamond on 3D patterns formed by self-organization in an oxidation process. *Journal of Applied Physics*, 137(23), 235107.
 - 📚 **`[schreck2025]`** Schreck, M.; Peter, T. (2025). Wafer bow in diamond heteroepitaxy: causes, their analytical description, and viable solutions. *Journal of Applied Physics*, 137(1), 015108.
 - ✅ **`[e6cvd2026]`** Element Six (2026). Element Six CVD online store: electronic-grade single-crystal plates. *e6cvd.com*, accessed 10 November 2026.
+- ✅ **`[e6elsc2026]`** Element Six (2026). Electronic grade single crystal CVD diamond (ELSC series) datasheet. *e6.com*, accessed 21 December 2026.
 
 ## Silicon baseline (15)
 
@@ -311,7 +312,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[stuerner2021]`** Stürner, F. M.; Brenneis, A.; Buck, T.; et al. (2021). Integrated and portable magnetometer based on nitrogen-vacancy ensembles in diamond. *Advanced Quantum Technologies*, 4, 2000111. [doi:10.1002/qute.202000111](https://doi.org/10.1002/qute.202000111)
 - 📚 **`[oh2023]`** Oh, S.; Lee, S.-J.; Shim, J. H.; et al. (2023). Quantum diamond microscopy with optimized magnetic field sensitivity and sub-ms temporal resolution. *arXiv*, 2301.05853.
 
-## NV center fabrication and placement (51)
+## NV center fabrication and placement (53)
 
 - ✅ **`[jamieson2005]`** Jamieson, D. N.; Yang, C.; Hopf, T.; et al. (2005). Controlled shallow single-ion implantation in silicon using an active substrate for sub-20-keV ions. *Applied Physics Letters*, 86, 202101. [doi:10.1063/1.1925320](https://doi.org/10.1063/1.1925320)
 - ✅ **`[meijer2005]`** Meijer, J.; Burchard, B.; Domhan, M.; et al. (2005). Generation of single color centers by focused nitrogen implantation. *Applied Physics Letters*, 87, 261909. [doi:10.1063/1.2103389](https://doi.org/10.1063/1.2103389)
@@ -363,7 +364,9 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[dai2023]`** Dai, C.; Wang, Y.; Lin, P.; Hao, Z.; Wang, C.; Feng, X.; Liu, X. (2023). Pressureless silver sintering die attach for a Schottky barrier diode. *Frontiers in Materials*, 10, 1297827.
 - 📚 **`[mccloskey2024]`** McCloskey, D. J.; Roberts, D.; Rodgers, L. V. H.; et al. (2024). Methods for color center preserving hydrogen-termination of diamond. *Advanced Materials Interfaces*, 11(24) (arXiv:2406.12249).
 - ✅ **`[mibl2024]`** Michigan Ion Beam Laboratory, University of Michigan (2024). Approved rates for use of the Michigan Ion Beam Laboratory (starting 1 September 2024). *mibl.engin.umich.edu*, accessed 10 November 2026.
+- ✅ **`[fraunhoferiaf2026]`** Fraunhofer Institute for Applied Solid State Physics (IAF) (2026). Diamond synthesis: customized synthetic diamond and processing for quantum technology. *iaf.fraunhofer.de*, accessed 21 December 2026.
 - ✅ **`[lattispec2026]`** Adámas Nanotechnologies (sold through LattiSpec) (2026). High NV content plates, 3.2 × 2.4 × 1.2 mm, HPHT type Ib (store listing). *lattispec.com*, accessed 10 November 2026.
+- ✅ **`[tno2026]`** TNO (2026). Specialised diamond chip fab (technology transfer portfolio). *techtransfer.tno.nl*, accessed 21 December 2026.
 
 ## Quantum computing with diamond spins (80)
 
@@ -641,7 +644,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[webb2019]`** Webb, J. L.; Clement, J. D.; Troise, L.; et al. (2019). Nanotesla sensitivity magnetic field sensing using a compact diamond nitrogen-vacancy magnetometer. *Applied Physics Letters*, 114, 231103. [doi:10.1063/1.5095241](https://doi.org/10.1063/1.5095241)
 - ✅ **`[masanet2020]`** Masanet, E.; Shehabi, A.; Lei, N.; Smith, S.; Koomey, J. (2020). Recalibrating global data center energy-use estimates. *Science*, 367, 984. [doi:10.1126/science.aba3758](https://doi.org/10.1126/science.aba3758)
 
-## Digital design, processors, and design automation (23)
+## Digital design, processors, and design automation (24)
 
 - ✅ **`[elmore1948]`** Elmore, W. C. (1948). The transient response of damped linear networks with particular regard to wideband amplifiers. *Journal of Applied Physics*, 19, 55. [doi:10.1063/1.1697872](https://doi.org/10.1063/1.1697872)
 - ✅ **`[landauer1961]`** Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5, 183. [doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -666,6 +669,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[ozer2024]`** Ozer, E.; Kufel, J.; Prakash, S.; et al. (2024). Bendable non-silicon RISC-V microprocessor. *Nature*, 634, 341. [doi:10.1038/s41586-024-07976-y](https://doi.org/10.1038/s41586-024-07976-y)
 - ✅ **`[europractice2026]`** EUROPRACTICE (2026). Schedules and prices 2026 (multi-project wafer runs). *europractice-ic.com*, accessed 10 November 2026.
 - ✅ **`[tinytapeout2026]`** Tiny Tapeout (2026). Analog specs: pricing for the sky130A shuttle. *tinytapeout.com*, accessed 10 November 2026.
+- ✅ **`[tinytapeoutspecs2026]`** Tiny Tapeout (2026). Specifications: analog pins, GPIO and clock (sky130A, ihp-sg13g2 and gfmcu180D). *tinytapeout.com/specs*, accessed 21 December 2026.
 
 ## Analog design and compact models (13)
 

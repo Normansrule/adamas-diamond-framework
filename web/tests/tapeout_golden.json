@@ -1,0 +1,346 @@
+{
+ "needs": [
+  {
+   "id": "T1",
+   "need": "Starting material",
+   "silicon": "Wafers are standard; on a shuttle the foundry supplies them.",
+   "diamond": "Electronic-grade CVD (chemical vapor deposition) single-crystal plates with nitrogen below 5 ppb (parts per billion), sold in sizes of 2 × 2, 4 × 4 and 4.5 × 4.5 mm (first generation) up to 6.5 mm [e6elsc2026]; priced in the Atlas (M52). Isotopically enriched ¹²C layers, which lengthen coherence, are grown in research laboratories [balasubramanian2009] [teraji2015] and are not priced on the store page.",
+   "access": "buy",
+   "label": "demonstrated",
+   "refs": [
+    "e6elsc2026",
+    "e6cvd2026",
+    "balasubramanian2009",
+    "teraji2015"
+   ],
+   "adamas": [
+    "S01",
+    "S03",
+    "M52"
+   ]
+  },
+  {
+   "id": "T2",
+   "need": "Process design kit",
+   "silicon": "Open PDKs (sky130A, ihp-sg13g2, gfmcu180D) on public shuttles [tinytapeoutspecs2026], with open layout flows [shalan2020] [ajayi2019].",
+   "diamond": "No foundry PDK for diamond quantum devices is in the references. A planned diamond chip fab describes multi-project wafers with a PDK [tno2026]. ADAMAS PDK-0 is a design kit for diamond logic built from models, not from a running line.",
+   "access": "planned",
+   "label": "simulated",
+   "refs": [
+    "tno2026",
+    "tinytapeoutspecs2026",
+    "shalan2020",
+    "ajayi2019"
+   ],
+   "adamas": [
+    "PDK-0"
+   ]
+  },
+  {
+   "id": "T3",
+   "need": "Foundry access",
+   "silicon": "Shuttles with published prices: a Tiny Tapeout tile [tinytapeout2026] or a EUROPRACTICE run [europractice2026] (costs below).",
+   "diamond": "No operating multi-project wafer service for diamond color-center devices was found. Customized synthetic diamond and processing for quantum technology is offered as a service per project [fraunhoferiaf2026], or done in a shared cleanroom at hourly rates following the ADAMAS traveler.",
+   "access": "service",
+   "label": "reported",
+   "refs": [
+    "fraunhoferiaf2026",
+    "tno2026",
+    "tinytapeout2026",
+    "europractice2026",
+    "wnf2026"
+   ],
+   "adamas": [
+    "S01–S19"
+   ]
+  },
+  {
+   "id": "T4",
+   "need": "Placing the qubits",
+   "silicon": "Not applicable: silicon logic has no qubit step.",
+   "diamond": "NV centers are made by nitrogen implantation and an anneal [pezzagna2010], through nanoscale apertures for placement [pezzagna2010small], or by nitrogen delta-doping during growth [ohno2012]. Placing single NVs close enough to couple stays a yield problem (see the Device Library).",
+   "access": "facility",
+   "label": "demonstrated",
+   "refs": [
+    "pezzagna2010",
+    "pezzagna2010small",
+    "ohno2012"
+   ],
+   "adamas": [
+    "S06",
+    "S07"
+   ]
+  },
+  {
+   "id": "T5",
+   "need": "Readout and control electronics",
+   "silicon": "Silicon makes them; this is the achievable piece below.",
+   "diamond": "Shown at room temperature on 65 nm CMOS: on-chip microwave generation at 2.6 to 3.1 GHz, a green-light filter and a photodiode stacked in 200 µm × 200 µm, sensitivity 32.1 µT/√Hz [kim2019cmos]; a PLL at 2.87 GHz with a wire array for uniform drive, 245 nT/√Hz at 40 mW [ibrahim2021]. Both are magnetometers run in continuous wave; pulsed qubit control from the chip is not yet shown. The laser stays off chip.",
+   "access": "shuttle",
+   "label": "demonstrated",
+   "refs": [
+    "kim2019cmos",
+    "ibrahim2021"
+   ],
+   "adamas": [
+    "QDL-27",
+    "M29"
+   ]
+  },
+  {
+   "id": "T6",
+   "need": "Joining diamond and silicon",
+   "silicon": "Not applicable.",
+   "diamond": "Room-temperature NV chips place the diamond on top of the CMOS die [kim2019cmos]. Cryogenic only: the largest integration, 1024 channels of diamond micro-chiplets on 180 nm CMOS, ran at 4 K with tin-vacancy centers, and its detectors were off chip [li2024].",
+   "access": "facility",
+   "label": "demonstrated",
+   "refs": [
+    "kim2019cmos",
+    "li2024"
+   ],
+   "adamas": [
+    "S19",
+    "M26",
+    "M28"
+   ]
+  },
+  {
+   "id": "T7",
+   "need": "Test",
+   "silicon": "Probe stations and test boards.",
+   "diamond": "Optically detected magnetic resonance (ODMR) [gruber1997] on the bench, read by a lock-in amplifier [srs2026]: the A1 kit and the build program's P1 and P6 phases.",
+   "access": "buy",
+   "label": "demonstrated",
+   "refs": [
+    "gruber1997",
+    "srs2026"
+   ],
+   "adamas": [
+    "A1",
+    "P1",
+    "P6",
+    "M55"
+   ]
+  }
+ ],
+ "access": {
+  "buy": "can be bought",
+  "shuttle": "multi-project wafer shuttle",
+  "service": "custom service, per project",
+  "facility": "shared cleanroom, hourly rates",
+  "planned": "announced, not operating",
+  "none": "no service in the references"
+ },
+ "options": {
+  "A": {
+   "name": "Tiny Tapeout analog (sky130A)",
+   "ref": "tinytapeoutspecs2026",
+   "price_ref": "tinytapeout2026",
+   "label": "proposed",
+   "why": "Cheapest route. The digital pads drive at most 33 MHz and the clock stays at or below about 66 MHz [tinytapeoutspecs2026], so the 2.87 GHz drive cannot be made on this chip; ADAMAS keeps it on the existing synthesizer board (adamas.hw.adf4351) and a loop antenna, not through the chip's pins."
+  },
+  "B": {
+   "name": "EUROPRACTICE X-FAB XH018 (0.18 µm)",
+   "ref": "europractice2026",
+   "price_ref": "europractice2026",
+   "label": "proposed",
+   "why": "A full readout and control chip with its own microwave source, as in the demonstrated chips. Those were made in 65 nm; a 0.18 µm version is an ADAMAS proposal, not yet shown.",
+   "caveat": "Lower bound: the price is the basic 4-metal offering (optional modules cost extra), the low end is the discount for eligible EUROPRACTICE members, and the 65 nm die area is an assumption for a 0.18 µm design (the 10 mm² minimum covers it either way)."
+  }
+ },
+ "blocks": [
+  {
+   "id": "photodiode",
+   "name": "Photodiode",
+   "what": "Turns the NV's red fluorescence into current.",
+   "refs": [
+    "kim2019cmos",
+    "ibrahim2021"
+   ],
+   "on_chip": {
+    "A": true,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": ""
+  },
+  {
+   "id": "frontend",
+   "name": "Transimpedance front end",
+   "what": "Turns the photocurrent into a voltage the sequencer and an off-chip lock-in or converter can use.",
+   "refs": [],
+   "on_chip": {
+    "A": true,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": ""
+  },
+  {
+   "id": "sequencer",
+   "name": "Pulse sequencer",
+   "what": "Times the laser gate, the microwave gate and the counting windows of a pulse sequence.",
+   "refs": [],
+   "on_chip": {
+    "A": true,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": ""
+  },
+  {
+   "id": "filter",
+   "name": "Green-light filter",
+   "what": "Blocks the green pump light above the photodiode with a grating in the top metal.",
+   "refs": [
+    "kim2019cmos",
+    "ibrahim2021"
+   ],
+   "on_chip": {
+    "A": false,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": "an off-chip long-pass filter"
+  },
+  {
+   "id": "mwsource",
+   "name": "Microwave source",
+   "what": "Makes the 2.6 to 3.1 GHz drive (oscillator or phase-locked loop).",
+   "refs": [
+    "kim2019cmos",
+    "ibrahim2021"
+   ],
+   "on_chip": {
+    "A": false,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": "the ADF4351 synthesizer board"
+  },
+  {
+   "id": "mwdrive",
+   "name": "Microwave delivery",
+   "what": "Carries the drive current next to the diamond (loop or wire array).",
+   "refs": [
+    "kim2019cmos",
+    "ibrahim2021"
+   ],
+   "on_chip": {
+    "A": false,
+    "B": true
+   },
+   "label": "proposed",
+   "off_chip": "a loop antenna on the board"
+  },
+  {
+   "id": "laser",
+   "name": "Green laser",
+   "what": "Pumps and resets the NVs.",
+   "refs": [],
+   "on_chip": {
+    "A": false,
+    "B": false
+   },
+   "label": "demonstrated",
+   "off_chip": "a 532 nm laser module (off chip in both demonstrated chips [kim2019cmos] [ibrahim2021])"
+  }
+ ],
+ "plan": {
+  "A": {
+   "size": "2x2",
+   "tiles": 4,
+   "analog_pins": 2,
+   "fee_eur": 360,
+   "smallest_fit_for_kim_stack": "2x2",
+   "fits_1x2": false,
+   "step_ns": 15.2
+  },
+  "B": {
+   "area_mm2": 1.5,
+   "billed_mm2": 10,
+   "fee_eur": [
+    10800,
+    11260
+   ]
+  }
+ },
+ "bom": [
+  {
+   "item": "Tiny Tapeout analog project, 2x2 (4 tiles), 2 analog pins",
+   "currency": "EUR",
+   "price": 360,
+   "source": "tinytapeout2026",
+   "note": "shuttle inclusion only, not the board or shipping"
+  },
+  {
+   "item": "EL SC plate 2.0 × 2.0 × 0.5 mm (145-500-0385)",
+   "currency": "USD",
+   "price": 865,
+   "source": "e6cvd2026",
+   "note": "list price; electronic grade"
+  },
+  {
+   "item": "SR860 500 kHz lock-in amplifier",
+   "currency": "USD",
+   "price": 6495,
+   "source": "srs2026",
+   "note": "price from; bench demodulation until the chip has its own"
+  }
+ ],
+ "chips": {
+  "kim": {
+   "ref": "kim2019cmos",
+   "node_nm": 65,
+   "mw_ghz": [
+    2.6,
+    3.1
+   ],
+   "stack_um": [
+    200,
+    200
+   ],
+   "sens": "32.1 µT/√Hz",
+   "blocks": "ring voltage-controlled oscillator, loop inductor with shunt capacitors, metal-dielectric grating filter in metal 8, P+/n-well/p-substrate photodiode"
+  },
+  "ibrahim": {
+   "ref": "ibrahim2021",
+   "node_nm": 65,
+   "mw_ghz": 2.87,
+   "sens": "245 nT/√Hz",
+   "power_mw": 40,
+   "area_mm2": 1.5,
+   "blocks": "phase-locked loop (PLL) with a ring-oscillator array, array of current-driven wires, plasmonic and diffractive gratings, n-well/p-substrate photodiode",
+   "note": "continuous-wave with frequency modulation; pulsed operation is named as future work; the lock-in amplifier is off chip"
+  },
+  "li": {
+   "ref": "li2024",
+   "node_nm": 180,
+   "channels": 1024,
+   "temp_k": 4,
+   "note": "tin-vacancy (SnV) centers in diamond micro-chiplets on a CMOS chip that supplies tuning voltages; detectors off chip"
+  }
+ },
+ "tt": {
+  "ref": "tinytapeoutspecs2026",
+  "analog_pins_max": 6,
+  "out_mhz_max": 33,
+  "clock_mhz_max": 66,
+  "tile_um": {
+   "1x2": [
+    160,
+    225
+   ],
+   "2x2": [
+    334,
+    225
+   ]
+  },
+  "pdks": [
+   "sky130A",
+   "ihp-sg13g2",
+   "gfmcu180D"
+  ]
+ },
+ "verdict": "A diamond NV quantum circuit cannot be taped out the way a silicon chip is: the references hold no diamond PDK and no diamond shuttle, so the diamond half is a custom process run (the ADAMAS traveler) in a shared cleanroom or through a custom service. The silicon half can be taped out now. CMOS chips that drive and read NV centers at room temperature are demonstrated; a cheaper first version that keeps the microwave source off chip, an ADAMAS proposal, would fit a public shuttle."
+}

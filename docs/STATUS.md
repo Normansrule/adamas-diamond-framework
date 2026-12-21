@@ -2,7 +2,20 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.61.0 (2026-12-14).
+Last updated: v0.62.0 (2026-12-21).
+
+## Open in v0.62.0: the tapeout track
+
+`adamas.tapeout` and the Tapeout page say what a diamond quantum-circuit tapeout takes and price a CMOS readout and control chip in two proposed options. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Pulsed qubit control from a CMOS chip | Both demonstrated NV chips ran continuous-wave magnetometry; both chips ran continuous wave [kim2019cmos] [ibrahim2021], and pulsed operation is named as future work [ibrahim2021] | A chip (option A's sequencer, or another group's) that runs a Rabi or echo sequence on NV centers |
+| A diamond PDK and shuttle | Announced as planned [tno2026]; no operating service was found | Recheck the TNO and Fraunhofer IAF pages, and add a service when one publishes terms |
+| A room-temperature NV array on CMOS | The 1024-channel integration [li2024] is cryogenic and uses tin-vacancy centers | A room-temperature NV array result with a source |
+| Option B at 0.18 µm | The demonstrated chips were 65 nm; a 0.18 µm microwave source and grating filter for NV readout are unproven | A design study or simulation of the PLL (phase-locked loop) and grating in XH018 |
+| Option A front end and sequencer | Proposed blocks with no design yet; the shuttle fee covers inclusion only, not the board, bonding or laser | A schematic and simulation in the open sky130A flow, then a shuttle slot |
+| The p-bit chip | Lives in the separate Pbit Silicon project | Nothing to do here |
 
 ## Open in v0.61.0: an animated talk and a motion layer
 
