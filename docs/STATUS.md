@@ -2,7 +2,19 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.62.0 (2026-12-21).
+Last updated: v0.63.0 (2026-12-22).
+
+## Open in v0.63.0: option A's pulse sequencer
+
+`circuits/digital/nvseq.v` and `adamas.nvseq` design and simulate the sequencer block of tapeout option A. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| sky130A synthesis, placement and timing | The sky130A cell library is not in this repository; the cell count here is Yosys's generic mapping, and the tile the design needs is not computed | Run the Tiny Tapeout flow (its template repository and GitHub action) on `nvseq.v` |
+| Shortest gates at the pad limit | One-step gates make a 33 MHz square wave but switch at the full 66 MHz clock rate; the specification says it is unclear whether the 33 MHz rating means the toggle rate or a square wave [tinytapeoutspecs2026] | ADAMAS keeps gates at two steps or more (π at least four); measure the shortest gate on the first chip |
+| Transimpedance front end | Not designed; the counting windows have nothing to gate yet | A sky130A amplifier design with a simulation |
+| Composite pulses on option A | The sequencer has one on/off microwave gate and no phase output | Add phase outputs and an IQ (in-phase and quadrature) modulator after the synthesizer |
+| Parameter width | Each length is a 16-bit step count, so segments stop at 993 µs; longer echo times need wider counters or a prescaler | Widen the counters if a program needs it |
 
 ## Open in v0.62.0: the tapeout track
 

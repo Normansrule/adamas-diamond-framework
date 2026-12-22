@@ -162,7 +162,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": ""
+   "off_chip": "",
+   "design": ""
   },
   {
    "id": "frontend",
@@ -174,7 +175,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": ""
+   "off_chip": "",
+   "design": ""
   },
   {
    "id": "sequencer",
@@ -186,7 +188,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": ""
+   "off_chip": "",
+   "design": "Verilog design simulated against a Python model (adamas.nvseq, docs/build/NVSEQ.md)"
   },
   {
    "id": "filter",
@@ -201,7 +204,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": "an off-chip long-pass filter"
+   "off_chip": "an off-chip long-pass filter",
+   "design": ""
   },
   {
    "id": "mwsource",
@@ -216,7 +220,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": "the ADF4351 synthesizer board"
+   "off_chip": "the ADF4351 synthesizer board",
+   "design": ""
   },
   {
    "id": "mwdrive",
@@ -231,7 +236,8 @@
     "B": true
    },
    "label": "proposed",
-   "off_chip": "a loop antenna on the board"
+   "off_chip": "a loop antenna on the board",
+   "design": ""
   },
   {
    "id": "laser",
@@ -243,7 +249,8 @@
     "B": false
    },
    "label": "demonstrated",
-   "off_chip": "a 532 nm laser module (off chip in both demonstrated chips [kim2019cmos] [ibrahim2021])"
+   "off_chip": "a 532 nm laser module (off chip in both demonstrated chips [kim2019cmos] [ibrahim2021])",
+   "design": ""
   }
  ],
  "plan": {

@@ -9,6 +9,7 @@ Instruction set (opcode, operand): `1` LDI · `2` ADD · `3` SUB · `4` AND · `
 | `dia4_call_tb.v` | Testbench: nested `CALL`/`RET` through the four-entry return stack, prints PASS |
 | `adamas_ed.lib` | Liberty logic view of enhancement/depletion cells; `area` = transistor count |
 | `cells_sim.v` | Behavioral cell models for gate-level simulation |
+| `nvseq.v`, `nvseq_tb.v` | Tapeout option A pulse sequencer (Tiny Tapeout ports) and its testbench; `adamas.nvseq` compares the simulation with its Python model (see `docs/build/NVSEQ.md`) |
 | `synth.ys` | Yosys script [wolf2013] mapping the design onto the cell library |
 
 ```bash

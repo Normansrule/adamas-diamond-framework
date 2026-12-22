@@ -133,6 +133,8 @@ def cmd_build(a) -> int:
         print("wrote", ideas.write())
         from . import tapeout
         print("wrote", tapeout.write())
+        from . import nvseq
+        print("wrote", nvseq.write())
         for m in (traveler, retrofit, experiments, glossary, validation, action, readme):
             print("wrote", m.write())
         return 0

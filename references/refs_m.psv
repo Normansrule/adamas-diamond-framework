@@ -117,3 +117,4 @@ tinytapeoutspecs2026 | Tiny Tapeout | 2026 | Specifications: analog pins, GPIO a
 e6elsc2026 | Element Six | 2026 | Electronic grade single crystal CVD diamond (ELSC series) datasheet | e6.com | accessed 21 December 2026 | waf,ind | V
 tno2026 | TNO | 2026 | Specialised diamond chip fab (technology transfer portfolio) | techtransfer.tno.nl | accessed 21 December 2026 | fab,ind | V
 fraunhoferiaf2026 | Fraunhofer Institute for Applied Solid State Physics (IAF) | 2026 | Diamond synthesis: customized synthetic diamond and processing for quantum technology | iaf.fraunhofer.de | accessed 21 December 2026 | fab,ind | V
+tinytapeouthdl2026 | Tiny Tapeout | 2026 | HDL: important things to know (required top-module definition: ui_in, uo_out, uio_in, uio_out, uio_oe, ena, clk, rst_n) | tinytapeout.com/hdl/important | accessed 22 December 2026 | eda,ind | V

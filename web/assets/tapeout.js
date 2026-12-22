@@ -26,7 +26,7 @@ export function split(D, opt) {
 }
 export function blockChip(b, opt) {
   const where = b.on_chip[opt] ? `on chip ${st(b.label)}` : `off chip: ${esc(b.off_chip)}`;
-  return `<li class="blk" data-b="${esc(b.id)}"><b>${esc(b.name)}</b><span>${esc(b.what)}</span><span class="ref">${where}${b.refs.length ? ' · shown on chip by ' + refs(b.refs) : ' · not shown on an NV chip'}</span></li>`;
+  return `<li class="blk" data-b="${esc(b.id)}"><b>${esc(b.name)}</b><span>${esc(b.what)}</span>${b.design ? `<span class="ref">Design: ${esc(b.design)} <a href="#seqH">below</a></span>` : ''}<span class="ref">${where}${b.refs.length ? ' · shown on chip by ' + refs(b.refs) : ' · not shown on an NV chip'}</span></li>`;
 }
 
 export function costHTML(D, opt) {
@@ -71,4 +71,31 @@ export function stackSVG(D, opt) {
 
 export function bomRows(D) {
   return D.bom.map(r => `<tr><td>${esc(r.item)}</td><td class="num">${r.price.toLocaleString('en-US')} ${esc(r.currency)}</td><td class="ref">[${esc(r.source)}]</td><td>${esc(r.note)}</td></tr>`).join('');
+}
+
+// Timing diagram of one sequencer shot (v0.63.0), drawn from the Python model's output changes, which a test checks
+// against the Verilog simulation. Lengths are short illustrative values, not the real program.
+const ROWS = [['Laser gate', 0], ['Microwave gate', 1], ['Signal window', 2], ['Reference window', 3]];
+export function levels(changes, bit, n) {
+  const out = []; let v = 0, j = 0;
+  for (let t = 0; t < n; t++) { while (j < changes.length && changes[j][0] === t) { v = +changes[j][1][5 - bit]; j++; } out.push(v); }
+  return out;
+}
+export function segLabels(demo) {
+  const p = demo.params;
+  return demo.segments.map(([l, m, n], i) => i === 0 ? 'laser' : i === 1 ? 'wait' : p.mode === 0 ? 'τ' : m ? (n === p.pi ? 'π' : n === p.pi / 2 && p.mode !== 0 ? 'π/2' : 'τ') : 'τ');
+}
+export function timingSVG(name, demo) {
+  const n = demo.steps, X0 = 120, W = 470, dx = W / n, H = 30, top = 26, L = [];
+  const x = t => (X0 + t * dx).toFixed(1);
+  let t = 1;                                   // registered outputs: the shot starts one step after run
+  segLabels(demo).forEach((s, i) => { const len = demo.segments[i][2];
+    L.push(`<text x="${x(t + len / 2)}" y="14" class="seglab">${esc(s)}</text><line x1="${x(t)}" y1="18" x2="${x(t)}" y2="${top + ROWS.length * H}" class="tick"/>`); t += len; });
+  ROWS.forEach(([name, bit], r) => {
+    const y0 = top + r * H + H - 6, y1 = top + r * H + 8, lv = levels(demo.changes, bit, n);
+    let d = `M${x(0)} ${lv[0] ? y1 : y0}`;
+    lv.forEach((v, k) => { const y = v ? y1 : y0; d += ` L${x(k)} ${y} L${x(k + 1)} ${y}`; });
+    L.push(`<text x="4" y="${y0 - 4}" class="rowlab">${esc(name)}</text><path d="${d}" class="wave w${bit}"/>`);
+  });
+  return `<svg class="timing" viewBox="0 0 600 ${top + ROWS.length * H + 6}" role="img" aria-label="${esc(name)}: one shot of the sequencer, illustrative lengths">${L.join('')}</svg>`;
 }

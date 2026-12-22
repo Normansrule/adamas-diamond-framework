@@ -1,6 +1,6 @@
 # References
 
-**702 references.** 573 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
+**703 references.** 574 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
 
 Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if a key is missing here.
 
@@ -644,7 +644,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[webb2019]`** Webb, J. L.; Clement, J. D.; Troise, L.; et al. (2019). Nanotesla sensitivity magnetic field sensing using a compact diamond nitrogen-vacancy magnetometer. *Applied Physics Letters*, 114, 231103. [doi:10.1063/1.5095241](https://doi.org/10.1063/1.5095241)
 - ✅ **`[masanet2020]`** Masanet, E.; Shehabi, A.; Lei, N.; Smith, S.; Koomey, J. (2020). Recalibrating global data center energy-use estimates. *Science*, 367, 984. [doi:10.1126/science.aba3758](https://doi.org/10.1126/science.aba3758)
 
-## Digital design, processors, and design automation (24)
+## Digital design, processors, and design automation (25)
 
 - ✅ **`[elmore1948]`** Elmore, W. C. (1948). The transient response of damped linear networks with particular regard to wideband amplifiers. *Journal of Applied Physics*, 19, 55. [doi:10.1063/1.1697872](https://doi.org/10.1063/1.1697872)
 - ✅ **`[landauer1961]`** Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5, 183. [doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -669,6 +669,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[ozer2024]`** Ozer, E.; Kufel, J.; Prakash, S.; et al. (2024). Bendable non-silicon RISC-V microprocessor. *Nature*, 634, 341. [doi:10.1038/s41586-024-07976-y](https://doi.org/10.1038/s41586-024-07976-y)
 - ✅ **`[europractice2026]`** EUROPRACTICE (2026). Schedules and prices 2026 (multi-project wafer runs). *europractice-ic.com*, accessed 10 November 2026.
 - ✅ **`[tinytapeout2026]`** Tiny Tapeout (2026). Analog specs: pricing for the sky130A shuttle. *tinytapeout.com*, accessed 10 November 2026.
+- ✅ **`[tinytapeouthdl2026]`** Tiny Tapeout (2026). HDL: important things to know (required top-module definition: ui_in, uo_out, uio_in, uio_out, uio_oe, ena, clk, rst_n). *tinytapeout.com/hdl/important*, accessed 22 December 2026.
 - ✅ **`[tinytapeoutspecs2026]`** Tiny Tapeout (2026). Specifications: analog pins, GPIO and clock (sky130A, ihp-sg13g2 and gfmcu180D). *tinytapeout.com/specs*, accessed 21 December 2026.
 
 ## Analog design and compact models (13)

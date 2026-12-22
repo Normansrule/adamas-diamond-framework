@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { needCard, split, blockChip, costHTML, stackSVG, bomRows, link } from '../assets/tapeout.js';
+import { needCard, split, blockChip, costHTML, stackSVG, bomRows, link, levels, segLabels, timingSVG } from '../assets/tapeout.js';
 const D = JSON.parse(readFileSync(new URL('./tapeout_golden.json', import.meta.url)));
 
 test('each need shows both sides, its label, access and every source', () => {
@@ -41,4 +41,23 @@ test('bill of materials shows each price in its own currency and links resolve',
   assert.ok(link('QDL-27').includes('devices.html#QDL-27') && link('M52').includes('build.html#atlas') && link('S06').includes('process.html'));
   assert.equal(link('S01–S19').includes('<a'), true);
   assert.equal(link('PDK-0'), 'PDK-0');
+});
+
+
+const Q = JSON.parse(readFileSync(new URL('./nvseq_golden.json', import.meta.url)));
+test('the sequencer timing diagram follows the simulated output changes', () => {
+  for (const [name, d] of Object.entries(Q.demos)) {
+    const p = d.params, laser = levels(d.changes, 0, d.steps), mw = levels(d.changes, 1, d.steps), sig = levels(d.changes, 2, d.steps);
+    assert.equal(laser[0], 0, name);                                   // registered outputs: the shot starts at step 1
+    assert.equal(laser.slice(1, 1 + p.init).every(v => v === 1), true, name);
+    assert.equal(sig.slice(1, 1 + p.win).every(v => v === 1) && sig[1 + p.win] === 0, true, name);
+    const mwSteps = mw.reduce((a, b) => a + b, 0);
+    assert.equal(mwSteps, d.segments.filter(s => s[1]).reduce((a, s) => a + s[2], 0), name);
+    const h = timingSVG(name, d);
+    assert.ok(h.includes('illustrative') && !/NaN|undefined/.test(h), name);
+  }
+  assert.deepEqual(segLabels(Q.demos['Hahn echo']), ['laser', 'wait', 'π/2', 'τ', 'π', 'τ', 'π/2']);
+  assert.deepEqual(segLabels(Q.demos['Ramsey']), ['laser', 'wait', 'π/2', 'τ', 'π/2']);
+  assert.deepEqual(segLabels(Q.demos['Rabi']), ['laser', 'wait', 'τ']);
+  assert.equal(Q.results.flip_flops, 192);
 });

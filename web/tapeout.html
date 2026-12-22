@@ -28,6 +28,8 @@
 .blk b{font-size:14px}.on-list .blk{border-color:rgba(157,123,255,.45)}
 .fee{font:700 clamp(26px,3.4vw,38px) var(--mono);margin:4px 0;color:var(--ink)}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.timing{width:100%;min-width:540px;height:auto;display:block}.timing text{font:500 10px var(--mono);fill:var(--mute)}.timing .seglab{fill:var(--ink);text-anchor:middle}
+.timing .tick{stroke:var(--line);stroke-dasharray:2 3}.timing .wave{fill:none;stroke-width:1.6}.timing .w0{stroke:#48e5a3}.timing .w1{stroke:#ffc46b}.timing .w2{stroke:#ff5d6c}.timing .w3{stroke:#9d7bff}
 .tbl th{color:var(--mute);font-weight:500;font-size:12px}.tbl .num{white-space:nowrap;font-family:var(--mono)}.tscroll{overflow-x:auto}
 </style></head><body>
 <main class="wrap">
@@ -51,6 +53,14 @@
     <div class="lists"><div class="on-list"><p class="k">On the chip</p><ul id="on"></ul></div><div><p class="k">Off the chip</p><ul id="off"></ul></div></div>
   </div>
 </section>
+<section class="block" aria-labelledby="seqH">
+  <h2 id="seqH">Option A's pulse sequencer, simulated</h2>
+  <p class="note" id="seqnote"></p>
+  <div class="seg" id="seqmode" role="group" aria-label="Choose the pulse sequence"></div>
+  <div class="card" style="margin-top:12px"><div id="timing" class="tscroll" tabindex="0" role="region" aria-label="Timing diagram, scrolls sideways on small screens"></div><p class="ref">One shot with short illustrative lengths, drawn to scale in steps; the readout of a shot happens in the signal window of the next laser pulse.</p></div>
+  <div class="tscroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>Rabi frequency</th><th>π pulse</th><th>Steps (exact → used)</th><th>Angle error</th><th>π-pulse infidelity</th></tr></thead><tbody id="pirows"></tbody></table></div>
+  <p class="note" id="seqrule"></p>
+</section>
 <section class="block" aria-labelledby="bH">
   <h2 id="bH">First build of option A, priced</h2>
   <div class="tscroll"><table class="tbl"><thead><tr><th>Item</th><th>Price</th><th>Source</th><th>Note</th></tr></thead><tbody id="bom"></tbody></table></div>
@@ -60,7 +70,7 @@
 </main>
 <script type="module">
 import { boot, data } from './assets/site.js';
-import { needCard, split, blockChip, costHTML, stackSVG, bomRows } from './assets/tapeout.js';
+import { needCard, split, blockChip, costHTML, stackSVG, bomRows, timingSVG } from './assets/tapeout.js';
 import { gridIn, gridCols, drawIn, riseIn } from './assets/motion.js';
 boot('Tapeout');
 const D = (await data()).tapeout, $ = id => document.getElementById(id);
@@ -84,6 +94,21 @@ function render() {
 $('opt').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.o !== opt) { opt = b.dataset.o; render(); } };
 render();
 $('bom').innerHTML = bomRows(D);
+const Q = (await data()).nvseq, R = Q.results, names = Object.keys(Q.demos);
+$('seqnote').textContent = `A Verilog design with the Tiny Tapeout ports times the laser, the microwave switch and the two counting windows. One clock period is one step, ${R.step_ns.toFixed(2)} ns at the clock limit. The B1 program becomes ${R.program.init} steps of laser and a ${R.program.win}-step window. A test checks the Verilog simulation against the Python model step for step; synthesis keeps ${R.flip_flops} flip-flops. ADAMAS design, proposed: simulated, not built.`;
+$('seqmode').innerHTML = names.map((m, k) => `<button id="seq${k}" data-m="${m}" aria-pressed="${k === 2}">${m}</button>`).join('');
+let seqm = names[2];
+function drawSeq() {
+  $('timing').innerHTML = timingSVG(seqm, Q.demos[seqm]);
+  document.querySelectorAll('#seqmode button').forEach(b => { const on = b.dataset.m === seqm; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  drawIn($('timing').querySelector('svg'), { duration: 900 });
+}
+$('seqmode').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== seqm) { seqm = b.dataset.m; drawSeq(); } };
+drawSeq();
+const pct = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(100 * x).toFixed(1) + ' %';
+$('pirows').innerHTML = [[R.p6, 'P6 driver design, ADAMAS'], [R.b1, 'B1 simulated kit, illustrative']].map(([r, w]) =>
+  `<tr><td>${r.rabi_mhz} MHz <span class="ref">(${w})</span></td><td class="num">${r.t_pi_ns.toFixed(0)} ns</td><td class="num">${r.exact_steps.toFixed(1)} → ${r.steps}</td><td class="num">${pct(r.error)}</td><td class="num">${r.infidelity.toFixed(3)}</td></tr>`).join('');
+$('seqrule').textContent = `Design rule (computed): set the microwave power so a π pulse lasts an even number of steps, four or more (${R.matched.map(([n, f]) => `${n} steps at ${f.toFixed(3)} MHz`).join(', ')}); then rounding adds nothing and only the drive calibration is left (${(100 * R.tol).toFixed(0)} % gives an infidelity of ${R.tol_infidelity.toFixed(4)}). The sequencer has one on/off microwave gate and no phase output, so composite pulses that need set phases are out of reach for this design.`;
 $('honest').innerHTML = `<h2>Reading this track honestly</h2><ul class="plain">
   <li>No diamond process design kit or diamond shuttle is operating in the references; one is announced as planned [tno2026].</li>
   <li>Pulsed qubit control from a CMOS chip is not yet shown; both demonstrated chips ran continuous-wave magnetometry [kim2019cmos] [ibrahim2021].</li>

@@ -112,6 +112,8 @@ BLOCKS = [  # (id, block, what it does, demonstrated on chip by, on chip in opti
 OFF_CHIP = {"filter": "an off-chip long-pass filter", "mwsource": "the ADF4351 synthesizer board", "mwdrive": "a loop antenna on the board",
             "laser": "a 532 nm laser module (off chip in both demonstrated chips [kim2019cmos] [ibrahim2021])"}
 
+DESIGNED = {"sequencer": "Verilog design simulated against a Python model (adamas.nvseq, docs/build/NVSEQ.md)"}
+
 # ADAMAS design choices for option A (labeled; not from a source)
 A_SIZE = "2x2"          # the smallest listed analog size that fits the 200 µm × 200 µm stack of [kim2019cmos]
 A_ANALOG_PINS = 2       # photodiode or front-end output, and a bias input
@@ -185,7 +187,7 @@ def blocks() -> list[dict]:
     out = []
     for bid, name, what, refs, on_a, on_b, label in BLOCKS:
         out.append({"id": bid, "name": name, "what": what, "refs": refs, "on_chip": {"A": on_a, "B": on_b}, "label": label,
-                    "off_chip": OFF_CHIP.get(bid, "")})
+                    "off_chip": OFF_CHIP.get(bid, ""), "design": DESIGNED.get(bid, "")})
     return out
 
 
@@ -217,7 +219,8 @@ def document() -> str:
     for b in blocks():
         refs = " ".join(f"[{r}]" for r in b["refs"]) or "not shown on an NV chip"
         on = lambda k: "on chip (proposed)" if b["on_chip"][k] else f"off chip: {b['off_chip']}"
-        L.append(f"| {b['name']} | {b['what']} | {refs} | {on('A')} | {on('B')} |")
+        what = b["what"] + (f" Design: {b['design']}." if b["design"] else "")
+        L.append(f"| {b['name']} | {what} | {refs} | {on('A')} | {on('B')} |")
     a, b = p["A"], p["B"]
     L += ["", f"**Option A, {OPTIONS['A']['name']}.** {OPTIONS['A']['why']} "
               f"The {KIM['stack_um'][0]} µm × {KIM['stack_um'][1]} µm stack of [kim2019cmos] does not fit the 1x2 analog size "

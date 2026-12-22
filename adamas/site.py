@@ -76,6 +76,8 @@ def site_data() -> dict:
     data["ideas"] = ideas.to_json()
     from . import tapeout
     data["tapeout"] = tapeout.to_json()
+    from . import nvseq
+    data["nvseq"] = nvseq.to_json()
     net = ROOT / "circuits" / "digital" / "dia4_netlist.v"
     if net.exists():
         sys.path.insert(0, str(ROOT / "circuits" / "digital"))

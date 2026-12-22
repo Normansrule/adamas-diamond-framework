@@ -24,7 +24,7 @@ Labels say how far the diamond column has got: demonstrated (shown at room tempe
 |---|---|---|---|---|
 | Photodiode | Turns the NV's red fluorescence into current. | [kim2019cmos] [ibrahim2021] | on chip (proposed) | on chip (proposed) |
 | Transimpedance front end | Turns the photocurrent into a voltage the sequencer and an off-chip lock-in or converter can use. | not shown on an NV chip | on chip (proposed) | on chip (proposed) |
-| Pulse sequencer | Times the laser gate, the microwave gate and the counting windows of a pulse sequence. | not shown on an NV chip | on chip (proposed) | on chip (proposed) |
+| Pulse sequencer | Times the laser gate, the microwave gate and the counting windows of a pulse sequence. Design: Verilog design simulated against a Python model (adamas.nvseq, docs/build/NVSEQ.md). | not shown on an NV chip | on chip (proposed) | on chip (proposed) |
 | Green-light filter | Blocks the green pump light above the photodiode with a grating in the top metal. | [kim2019cmos] [ibrahim2021] | off chip: an off-chip long-pass filter | on chip (proposed) |
 | Microwave source | Makes the 2.6 to 3.1 GHz drive (oscillator or phase-locked loop). | [kim2019cmos] [ibrahim2021] | off chip: the ADF4351 synthesizer board | on chip (proposed) |
 | Microwave delivery | Carries the drive current next to the diamond (loop or wire array). | [kim2019cmos] [ibrahim2021] | off chip: a loop antenna on the board | on chip (proposed) |
