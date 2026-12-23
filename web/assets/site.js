@@ -1,5 +1,6 @@
-// Shared behavior: navigation, spotlight cards, number tickers, scroll reveals (GSAP ScrollTrigger when present,
-// IntersectionObserver otherwise), reading-level toggles, copy buttons.
+// Shared behavior: navigation, spotlight cards, number tickers, scroll reveals (through the motion layer, motion.js),
+// reading-level toggles, copy buttons.
+import { anime, motionOK, riseIn } from './motion.js';
 const BASE = document.documentElement.dataset.base || '.';
 // Grouped navigation: [group, [[label, href, short description], ...]]. Labels double as boot(active) names.
 export const NAV = [
@@ -82,15 +83,18 @@ export function ticker(el, to, { dur = 1600, fmt = x => Math.round(x).toLocaleSt
   requestAnimationFrame(f);
 }
 
+// Sections marked .reveal rise in as they come into view. They are visible without this (no CSS hides them), and
+// only sections that start below the screen move, triggered just before they enter it, so nothing blinks out.
 export function reveal() {
   const els = [...document.querySelectorAll('.reveal')];
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    els.forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
-    return;
-  }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.transition = 'all .9s cubic-bezier(.2,.8,.2,1)'; e.target.style.opacity = 1; e.target.style.transform = 'none'; io.unobserve(e.target); } }), { threshold: .15 });
-  els.forEach(el => io.observe(el));
+  if (!els.length || !motionOK() || !('IntersectionObserver' in window)) return;
+  anime();                                               // start loading the library now, so it is ready on first scroll
+  const below = els.filter(el => el.getBoundingClientRect().top > window.innerHeight);
+  // A section already on screen when the observer fires (a restored scroll or a jump) is left as it is.
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    if (e.boundingClientRect.top >= window.innerHeight) riseIn([e.target], { y: 24, duration: 900 }); }),
+    { rootMargin: '0px 0px 15% 0px' });
+  below.forEach(el => io.observe(el));
 }
 
 export function onVisible(el, fn) {

@@ -1,7 +1,6 @@
 <!doctype html><html lang="en" data-base="."><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="assets/style.css">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <title>Process Traveler · ADAMAS</title>
 <style>
 .rmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 18px}
@@ -48,6 +47,7 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:
 </main>
 <script type="module">
 import { boot, data } from './assets/site.js';
+import { riseIn } from './assets/motion.js';
 boot('Process');
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const DATA = await data(), RF = DATA.retrofit || null, T = DATA.traveler, MOD = Object.fromEntries(T.modules.map(m => [m[0], m])), KEY = 'adamas-traveler-v1';
@@ -86,7 +86,7 @@ function xs(k) {
     else { const r = document.createElementNS(NS, 'rect'); Object.entries({ x: x0, y, width: x1 - x0, height: h, rx: 2, fill: col === 'gold' ? 'url(#au)' : col, opacity: id === 'laser' ? .35 : 1 }).forEach(([a, b]) => r.setAttribute(a, b)); g.appendChild(r); }
     if (label && h >= 14 && !['probe1', 'probe2', 'cut1', 'cut2', 'laser'].includes(id)) { const t = document.createElementNS(NS, 'text'); Object.entries({ x: (x0 + x1) / 2, y: y + h / 2 + 5, 'text-anchor': 'middle', fill: '#e8f1f8', 'font-size': 13, 'font-family': 'Inter' }).forEach(([a, b]) => t.setAttribute(a, b)); t.textContent = label; g.appendChild(t); }
     svg.appendChild(g);
-    if (!drawnIds.has(id) && window.gsap) gsap.from(g, { opacity: 0, y: -30, duration: .7, ease: 'power3.out' });
+    if (!drawnIds.has(id)) riseIn([g], { y: -30, duration: 700 });
   }
   const defs = document.createElementNS(NS, 'defs'); defs.innerHTML = '<linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c7922b"/></linearGradient>'; svg.prepend(defs);
   drawnIds = now;

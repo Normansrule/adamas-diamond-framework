@@ -34,17 +34,17 @@ flowchart LR
 2. **Every number cites.** Labs list their sources as bibliography keys; `tools/check_citations.py` scans the website too, so a key that does not resolve fails the build.
 3. **Three reading levels everywhere.** "I am 10", "Student", "Researcher", same as the Explorer.
 4. **Honest labels.** Simplifications are stated where they happen (greedy decoder in Break the Code, 2-D cross-section in Heat Race, second-order field shift in the Lattice Lab).
-5. **Motion with restraint.** Animations use GSAP ScrollTrigger when available and fall back to IntersectionObserver; everything respects `prefers-reduced-motion`. Visual language borrows from open-source motion kits (Magic UI's shimmering borders and number tickers, React Bits and Motion Primitives style spotlight cards and reveals), rebuilt here in plain CSS and JavaScript so the site has no build step.
+5. **Motion with restraint.** Animations go through one layer, `assets/motion.js` (anime.js); it only moves, fades and draws, restores the page when done, and is off under `prefers-reduced-motion` or the site's motion toggle. Content never waits for it: a section is visible without it. Visual language borrows from open-source motion kits (Magic UI's shimmering borders and number tickers, React Bits and Motion Primitives style spotlight cards and reveals), rebuilt here in plain CSS and JavaScript so the site has no build step.
 
 ## Libraries (from CDN)
 
-three.js 0.160 (3-D crystal, Bloch sphere, bloom post-processing), GSAP 3.12 with ScrollTrigger (scroll animations), Plotly 2.35 (Explorer charts), Inter and JetBrains Mono (Google Fonts). No framework and no bundler: `web/` is served as is after `adamas.site` injects data.
+three.js 0.160 (3-D crystal, Bloch sphere, bloom post-processing), anime.js 4.5 (motion layer), Plotly 2.35 (Explorer charts), Inter and JetBrains Mono (Google Fonts). No framework and no bundler: `web/` is served as is after `adamas.site` injects data.
 
 ## Pages
 
 | Page | Rendering | Physics or data module |
 |---|---|---|
-| Landing (`index.html`) | three.js crystal with bloom, GSAP scroll, heat painting | `sim/physics.js`, `sim/paint.js`, `data/site.json` |
+| Landing (`index.html`) | three.js crystal with bloom, scroll reveals, heat painting | `sim/physics.js`, `sim/paint.js`, `data/site.json` |
 | Qubit Lab | three.js Bloch sphere, 2-D sweep plot | `sim/bloch.js` |
 | Heat Race | four live canvases | `sim/heat.js` |
 | Lattice Lab | three.js crystal, magnet, live spectrum | `sim/physics.js` |

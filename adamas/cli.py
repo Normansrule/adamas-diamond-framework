@@ -199,7 +199,7 @@ def main(argv=None) -> int:
     u = sub.add_parser("uncertainty"); u.add_argument("study", nargs="?", default="power", choices=["power", "quantum"]); u.add_argument("--samples", type=int, default=2000); u.set_defaults(fn=cmd_uncertainty)
     sub.add_parser("findings").set_defaults(fn=cmd_findings)
     b = sub.add_parser("build"); b.add_argument("what", nargs="?", default="docs", choices=["docs", "site", "figures"]); b.add_argument("--out", default="site")
-    b.add_argument("--offline", action="store_true", help="site: bundle three.js, GSAP, Plotly, and fonts (needs npm ci in web/)"); b.set_defaults(fn=cmd_build)
+    b.add_argument("--offline", action="store_true", help="site: bundle three.js, anime.js, Plotly, and fonts (needs npm ci in web/)"); b.set_defaults(fn=cmd_build)
     ap = sub.add_parser("app", help="open the website as a local app"); ap.add_argument("--browser", action="store_true", help="use the browser even if pywebview is installed")
     ap.add_argument("--port", type=int, default=0, help="port (default: any free port)"); ap.add_argument("--page", default="index.html", help="first page, for example action.html")
     ap.add_argument("--out", default="", help="where to build the site (default: site/ in the checkout)"); ap.add_argument("--rebuild", action="store_true")

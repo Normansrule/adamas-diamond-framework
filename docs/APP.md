@@ -25,12 +25,12 @@ From WSL2, download the Windows installer and run it from Windows; it is a norma
 ## How the desktop app is built
 
 ```
-python -m adamas.site desktop/site --offline     # the website, with three.js, GSAP, Plotly, and fonts copied in
+python -m adamas.site desktop/site --offline     # the website, with three.js, anime.js, Plotly, and fonts copied in
 python -m adamas.icons desktop/build/icon.png    # the icon, drawn from the logo
 cd desktop && npm ci && npx electron-builder      # Electron package for the current system
 ```
 
-- **Offline libraries.** `--offline` copies three.js, GSAP, Plotly, and the Inter and JetBrains Mono fonts from
+- **Offline libraries.** `--offline` copies three.js, anime.js, Plotly, and the Inter and JetBrains Mono fonts from
   `web/node_modules` (run `cd web && npm ci` once) into `vendor/` and rewrites every CDN reference, so nothing is
   fetched at run time. The one network call left is the optional release check on the download page.
 - **Private scheme.** `desktop/main.js` serves the site over `app://adamas/`, a privileged standard scheme, so ES

@@ -2,7 +2,16 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.63.0 (2026-12-22).
+Last updated: v0.64.0 (2026-12-23).
+
+## Open in v0.64.0: one motion layer
+
+Every page now animates through `assets/motion.js` (anime.js); GSAP (GreenSock Animation Platform) is removed. This closes "Motion on the labs" from v0.61.0. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Scroll reveals are one-shot | A section rises in once when it first comes into view; the old GSAP version did the same, but the home page's path line used to follow the scroll position and now draws once | Nothing needed unless a scroll-linked line is wanted back; anime.js has a scroll observer that could do it |
+| Browser check covers a sample | The reveal, the path line and the Process and Fab steps were checked in Chromium with and without reduced motion; Firefox and Safari were not run here | Open the pages in both on a desktop |
 
 ## Open in v0.63.0: option A's pulse sequencer
 
@@ -12,7 +21,7 @@ Last updated: v0.63.0 (2026-12-22).
 |---|---|---|
 | sky130A synthesis, placement and timing | The sky130A cell library is not in this repository; the cell count here is Yosys's generic mapping, and the tile the design needs is not computed | Run the Tiny Tapeout flow (its template repository and GitHub action) on `nvseq.v` |
 | Shortest gates at the pad limit | One-step gates make a 33 MHz square wave but switch at the full 66 MHz clock rate; the specification says it is unclear whether the 33 MHz rating means the toggle rate or a square wave [tinytapeoutspecs2026] | ADAMAS keeps gates at two steps or more (π at least four); measure the shortest gate on the first chip |
-| Transimpedance front end | Not designed; the counting windows have nothing to gate yet | A sky130A amplifier design with a simulation |
+| Transimpedance front end | Not designed; the counting windows have nothing to gate yet. Checked in v0.64.0: the CMOS NV chip of [kim2019cmos] reports that its sensitivity is mainly limited by the green pump laser, read with an off-chip lock-in amplifier at 1.5 kHz; it describes no TIA (transimpedance amplifier) and gives no photodiode capacitance or dark current, so it cannot size one | The photodiode's capacitance and dark current (from the sky130A device models or a measured chip), then a sky130A amplifier design with a simulation |
 | Composite pulses on option A | The sequencer has one on/off microwave gate and no phase output | Add phase outputs and an IQ (in-phase and quadrature) modulator after the synthesizer |
 | Parameter width | Each length is a 16-bit step count, so segments stop at 993 µs; longer echo times need wider counters or a prescaler | Widen the counters if a program needs it |
 
@@ -38,7 +47,7 @@ The Talk page shows the 12-slide talk as an animated deck converted from `paper/
 | The PDF talk lags the package | `paper/numbers.tex` and the committed PDFs were last built before many releases (for example 583 references against 698 now). The web deck takes its numbers live, so the two can differ until the PDFs are rebuilt | Run `make paper talk poster` on a machine with LaTeX and commit the PDFs and `numbers.tex` |
 | Speaker notes hold typed numbers | `docs/TALK_NOTES.md` is prose with rounded numbers; a test checks the slides, not the notes | Fill the notes from `paper.numbers()` too, or check them against it |
 | anime.js 5 | Version 5.0 came out on 2026-12-01, under two weeks before this release, so 4.5.0 is pinned | Move to 5.x after checking its changes, in `motion.js`, `package.json` and the vendor list together (a test keeps the three equal) |
-| Motion on the labs | Only the talk, the home hero, Build Ideas and the blueprint use the new layer; other pages keep their GSAP (GreenSock Animation Platform) scroll reveals | Move them one page at a time, keeping the reduced-motion and no-change rules |
+| Motion on the labs | Closed in v0.64.0: every page uses `motion.js`, GSAP is removed | — |
 
 
 ## Open in v0.60.0: build ideas

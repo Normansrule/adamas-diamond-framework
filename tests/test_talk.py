@@ -67,3 +67,15 @@ def test_the_offline_app_vendors_the_pinned_anime_js():
     from adamas import site
     urls = [u for u, *_ in site.VENDOR if "animejs@" in u]
     assert len(urls) == 1 and "animejs@4.5.0/" in urls[0]
+
+
+def test_one_motion_layer_no_gsap_left():
+    """Every page animates through motion.js (anime.js); the GreenSock library is gone from pages, package and vendor list."""
+    import json
+    from pathlib import Path
+    from adamas import site
+    web = Path(site.__file__).resolve().parents[1] / "web"
+    files = [p for p in web.rglob("*") if p.suffix in (".html", ".js", ".mjs") and "node_modules" not in p.parts and "tests" not in p.parts]
+    assert files and not [p.name for p in files if re.search(r"gsap|scrolltrigger|greensock", p.read_text(encoding="utf-8"), re.I)]
+    assert "gsap" not in json.loads((web / "package.json").read_text())["devDependencies"]
+    assert not [u for u, *_ in site.VENDOR if "gsap" in u]

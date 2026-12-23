@@ -266,8 +266,6 @@ const q = document.getElementById('q'); q.oninput = () => document.querySelector
 VENDOR = [  # (CDN prefix, path under web/node_modules, destination under vendor/, is a directory)
     ("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/build/three.module.js", "three/three.module.js", False),
     ("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "three/examples/jsm", "three/jsm/", True),
-    ("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js", "gsap/dist/gsap.min.js", "gsap/gsap.min.js", False),
-    ("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js", "gsap/dist/ScrollTrigger.min.js", "gsap/ScrollTrigger.min.js", False),
     ("https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.esm.min.js", "animejs/dist/bundles/anime.esm.min.js", "anime/anime.esm.min.js", False),
     ("https://cdn.plot.ly/plotly-2.35.2.min.js", "plotly.js-dist-min/plotly.min.js", "plotly/plotly.min.js", False),
 ]

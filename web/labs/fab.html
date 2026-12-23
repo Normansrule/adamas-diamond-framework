@@ -1,6 +1,5 @@
 <!doctype html><html lang="en" data-base=".."><head>
 <!--HEAD-->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <title>Fab Walkthrough · ADAMAS</title></head><body>
 <main class="wrap"><div class="lab">
 <aside class="panel">
@@ -24,6 +23,7 @@
 </div></div></main>
 <script type="module">
 import { boot } from '../assets/site.js';
+import { riseIn } from '../assets/motion.js';
 boot('Fab');
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const STEPS = [
@@ -64,7 +64,7 @@ function show(k) {
     <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c7922b"/></linearGradient>
     <linearGradient id="gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4d0"/><stop offset="1" stop-color="#6b7a8c"/></linearGradient></defs>`;
   LAYERS.forEach(([s, f]) => { if (s > k) return; const out = [].concat(f()); out.forEach(node => { svg.appendChild(node);
-    if (s === k && s > cur && window.gsap) gsap.from(node, { opacity: 0, y: -40, duration: .8, ease: 'power3.out' }); }); });
+    if (s === k && s > cur) riseIn([node], { y: -40, duration: 800 }); }); });
   cur = k; const S = STEPS[k];
   $('dTitle').textContent = S.t; $('dText').textContent = S.d; $('sTitle').textContent = S.st; $('sText').textContent = S.s; $('stepHud').textContent = `Step ${k + 1} of ${STEPS.length} · cross-section, not to scale`;
   $('stepList').innerHTML = STEPS.map((s, i) => `<button class="btn small" data-k="${i}" style="justify-content:flex-start;${i === k ? 'border-color:var(--teal);background:rgba(45,226,230,.12)' : ''}${i > k ? ';opacity:.55' : ''}">${i + 1}. ${s.t}</button>`).join('');

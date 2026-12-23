@@ -1,9 +1,9 @@
 // Service worker for the installable ADAMAS web app: works offline after the first visit.
 // Everything from this site (pages, scripts, styles, data, images): network first, cached copy when offline, so a
-// deploy never mixes new pages with old scripts. Version-pinned CDN libraries (three.js, GSAP, Plotly, fonts): cache first.
+// deploy never mixes new pages with old scripts. Version-pinned CDN libraries (three.js, anime.js, Plotly, fonts): cache first.
 const VERSION = '__ADAMAS_VERSION__';
 const CACHE = `adamas-${VERSION}`;
-const CORE = ['./', 'index.html', 'action.html', 'experiments.html', 'download.html', 'assets/style.css', 'assets/site.js', 'assets/action_scenes.js',
+const CORE = ['./', 'index.html', 'action.html', 'experiments.html', 'download.html', 'assets/style.css', 'assets/site.js', 'assets/motion.js', 'assets/action_scenes.js',
   'assets/sim/action.js', 'assets/search.js', 'assets/glossary.js', 'assets/minis.js', 'data/site.json', 'data/search.json', 'data/glossary.json', 'data/findings.json',
   'manifest.webmanifest', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
 
