@@ -2,7 +2,17 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.64.0 (2026-12-23).
+Last updated: v0.65.0 (2026-12-24).
+
+## Open in v0.65.0: composite pulses with decay
+
+`adamas.bloch.decayed_infidelity` and `bb1_break_even` compare a plain π pulse and BB1 with T₁ and T₂ acting during the pulses ([BLOCH.md](BLOCH.md)). What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Short T₂ values | Only the 1.8 ms T₂ [balasubramanian2009] is cited; the 100, 10 and 1 µs rows are illustrative | A cited T₂ for a shallow single NV or a dense ensemble, added as a row |
+| Decay model during driving | The Bloch equations give the component along the drive the decay rate 1/T₂, with the Hahn-echo T₂; the decay time in the rotating frame (T₁ρ) of an NV center depends on the noise at the Rabi frequency and is not modeled, and slow noise during a pulse acts as a detuning error rather than as decay | A cited T₁ρ for NV centers at the drive's Rabi frequency |
+| Detuning with decay | The break-even uses amplitude error only, as BB1 corrects only that | Add detuning once a detuning-robust pulse is modeled |
 
 ## Open in v0.64.0: one motion layer
 
@@ -112,7 +122,7 @@ Sheet 2 of the blueprint prints each layer's thickness from the traveler step th
 | Item | Why it waits | What would close it |
 |---|---|---|
 | Error sizes | The 10 %, 15 % and 20 % amplitude errors and the drive spread are illustrative | The measured drive inhomogeneity of an NV ensemble or a drive line (QDL-08) |
-| Decoherence during the composite pulse | BB1 is five times as long for θ = π; the comparison uses exact rotations with no decay | Run the comparison with the lab's T₂ and report where the longer pulse stops paying off |
+| Decoherence during the composite pulse | Closed in v0.65.0: `bb1_break_even` gives the error above which BB1 pays off, with decay during the pulses | — |
 | Detuning-robust composite pulses | BB1 corrects amplitude errors only; no detuning-robust pulse is modeled | Find a cited detuning-robust composite pulse and add it |
 | Verification of wimperis1994 and nielsen2002 | Entered by hand | `make verify` |
 

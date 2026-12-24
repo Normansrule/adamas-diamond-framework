@@ -95,3 +95,38 @@ def test_composite_pulses():
     assert B.bb1_phase(math.pi) == pytest.approx(math.acos(-0.25))
     u = B.pulse_unitary(math.pi, 0.3, 0.0, 0.0)              # an exact pulse is the rotation about its phase axis
     assert B.average_fidelity(u, B.rotation([math.cos(0.3), math.sin(0.3), 0], math.pi)) == pytest.approx(1)
+
+
+def test_composite_pulses_with_decay():
+    """v0.65.0: with no decay the six-state average equals the gate fidelity; decay only adds error and costs BB1 more;
+    the break-even error separates the two regimes and falls as T2 grows."""
+    import math
+    from adamas import bloch as B
+    for kind in ("plain", "bb1"):
+        for e in (0.0, 0.05, 0.2):
+            assert B.decayed_infidelity(kind, math.pi, e) == pytest.approx(B.infidelity(kind, math.pi, e), abs=1e-12)
+            assert B.decayed_infidelity(kind, math.pi, e, 10, 50, B.T1_ROOM_US) > B.infidelity(kind, math.pi, e)
+    assert B.decayed_infidelity("bb1", math.pi, 0, 10, 50) > 4 * B.decayed_infidelity("plain", math.pi, 0, 10, 50)
+    assert B.pulse_length_us("bb1", math.pi, 10) == pytest.approx(5 * B.pulse_length_us("plain", math.pi, 10))
+    for rabi, t2 in ((10, B.T2_ROOM_US), (5, 10.0)):
+        e = B.bb1_break_even(rabi, t2, B.T1_ROOM_US)
+        lo = B.decayed_infidelity("plain", math.pi, e / 2, rabi, t2, B.T1_ROOM_US) < B.decayed_infidelity("bb1", math.pi, e / 2, rabi, t2, B.T1_ROOM_US)
+        hi = B.decayed_infidelity("plain", math.pi, e * 2, rabi, t2, B.T1_ROOM_US) > B.decayed_infidelity("bb1", math.pi, e * 2, rabi, t2, B.T1_ROOM_US)
+        assert lo and hi
+    rows = B.decay_table()
+    for case in ("P6", "B1"):
+        be = [r["break_even"] for r in rows if r["case"] == case]
+        assert be == sorted(be) and 0.003 < be[0] < 0.01      # longest (cited) T2 first: smallest break-even, under 1 %
+    with pytest.raises(ValueError):
+        B.decayed_infidelity("bb2")
+    with pytest.raises(ValueError):
+        B.decayed_infidelity("plain", rabi_mhz=0)
+
+
+def test_break_even_edges_and_drive_speed():
+    import math
+    from adamas import bloch as B
+    assert B.bb1_break_even(10, 0.05) == math.inf                      # T2 shorter than the pulses: BB1 never wins
+    assert B.bb1_break_even(40, B.T2_ROOM_US, B.T1_ROOM_US) < B.bb1_break_even(10, B.T2_ROOM_US, B.T1_ROOM_US)
+    with pytest.raises(ValueError):
+        B.pulse_length_us("bb2", math.pi, 10)

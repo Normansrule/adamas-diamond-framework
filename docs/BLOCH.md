@@ -58,6 +58,32 @@ five times as long, so it trades decoherence for calibration error. Figure 66; t
 BB1 π button, and the Device Library's drive line (QDL-08) shows the comparison on an ensemble. All values are simulated
 with exact rotations and no decay; the error sizes are illustrative.
 
+## When the longer pulse stops paying off (v0.65.0)
+
+The comparison above has no decay. With decay, each turn of a π pulse runs for its nominal length under the Bloch
+equations with the cited room-temperature T₁ = 6 ms [jarmola2012] and a T₂ (`adamas.bloch.decayed_infidelity`; the
+fidelity is averaged over the six states on the axes, which equals the gate fidelity above when there is no decay, as a test
+checks). A plain π pulse then pays for its calibration error, BB1 for its five-times-longer drive. BB1 is better only above a
+break-even amplitude error ε*:
+
+| Rabi frequency | T₂ | Plain π, decay only | BB1 π, decay only | BB1 better above ε* |
+|---|---|---|---|---|
+| 10 MHz (P6) | 1800 µs [balasubramanian2009] | 1.1 × 10⁻⁵ | 5.3 × 10⁻⁵ | 0.5 % |
+| 10 MHz (P6) | 100 µs (illustrative) | 1.7 × 10⁻⁴ | 8.4 × 10⁻⁴ | 2.0 % |
+| 10 MHz (P6) | 10 µs (illustrative) | 1.7 × 10⁻³ | 8.3 × 10⁻³ | 6.4 % |
+| 10 MHz (P6) | 1 µs (illustrative) | 1.6 × 10⁻² | 7.6 × 10⁻² | 19.7 % |
+| 5 MHz (B1) | 1800 µs [balasubramanian2009] | 2.1 × 10⁻⁵ | 1.1 × 10⁻⁴ | 0.7 % |
+| 5 MHz (B1) | 100 µs (illustrative) | 3.4 × 10⁻⁴ | 1.7 × 10⁻³ | 2.9 % |
+| 5 MHz (B1) | 10 µs (illustrative) | 3.3 × 10⁻³ | 1.6 × 10⁻² | 9.0 % |
+| 5 MHz (B1) | 1 µs (illustrative) | 3.2 × 10⁻² | 1.4 × 10⁻¹ | 27.4 % |
+
+The 10 MHz case is the P6 driver design and the 5 MHz case the B1 simulated truth, as in the pulse
+sequencer (NVSEQ.md); a π pulse lasts 50 or 100 ns, BB1 five times that. With the cited
+T₂ of a single NV in carbon-12-enriched diamond, BB1 pays off once the drive is off by more than about
+0.7 %, far below the illustrative 10 % error used above; with T₂ = 1 µs (illustrative)
+the plain pulse wins until the error is 20 % or more. A faster drive moves ε* down: BB1's extra decay falls in proportion to
+1/Ω while the calibration error it removes does not. Simulated; T₂ values other than the first are illustrative.
+
 ## Gates are turns
 
 Every single-qubit gate is, up to a global phase, a rotation R_n(θ) = exp(−iθ n·σ/2) of the arrow [nielsen2010]

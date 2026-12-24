@@ -4,7 +4,7 @@ title: "ADAMAS: A Referenced Framework for Diamond-Wafer Electronics and Room-Te
 authors:
   - family-names: Norman
     given-names: Aleksander
-version: 0.64.0
-date-released: 2026-12-23
+version: 0.65.0
+date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/Normansrule/adamas-diamond-framework"
