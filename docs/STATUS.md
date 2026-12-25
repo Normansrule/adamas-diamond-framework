@@ -2,7 +2,16 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.65.0 (2026-12-24).
+Last updated: v0.66.0 (2026-12-25).
+
+## Open in v0.66.0: speaker notes tied to the package
+
+`adamas.talk.check_notes` ties every number in the speaker notes to `paper.numbers()` or a listed source. What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Words for numbers | The check reads digits only; a phrase such as "about two orders of magnitude" (slide 4, the package's 89×) is not checked | Write it as a package number, or add a word list to the check |
+| The PDF talk | Still lags the package (v0.61.0 item); the notes now match the web deck, not necessarily the committed PDF | Rebuild the PDFs with LaTeX |
 
 ## Open in v0.65.0: composite pulses with decay
 
@@ -55,7 +64,7 @@ The Talk page shows the 12-slide talk as an animated deck converted from `paper/
 | Item | Why it waits | What would close it |
 |---|---|---|
 | The PDF talk lags the package | `paper/numbers.tex` and the committed PDFs were last built before many releases (for example 583 references against 698 now). The web deck takes its numbers live, so the two can differ until the PDFs are rebuilt | Run `make paper talk poster` on a machine with LaTeX and commit the PDFs and `numbers.tex` |
-| Speaker notes hold typed numbers | `docs/TALK_NOTES.md` is prose with rounded numbers; a test checks the slides, not the notes | Fill the notes from `paper.numbers()` too, or check them against it |
+| Speaker notes hold typed numbers | Closed in v0.66.0: `check_notes` checks them against `paper.numbers()` and listed sources | — |
 | anime.js 5 | Version 5.0 came out on 2026-12-01, under two weeks before this release, so 4.5.0 is pinned | Move to 5.x after checking its changes, in `motion.js`, `package.json` and the vendor list together (a test keeps the three equal) |
 | Motion on the labs | Closed in v0.64.0: every page uses `motion.js`, GSAP is removed | — |
 

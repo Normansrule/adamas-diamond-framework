@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.66.0 (speaker notes tied to the package)
+
+No new numbers and no new references. The speaker notes' numbers are now checked: package numbers against `paper.numbers()`, the rest against a source list in `adamas.talk.NOTE_FIXED` (citation keys, `adamas.qdl`, `adamas.materials`, `adamas.experiments` and paper inputs). One stale value was corrected (0.784 to the package's 0.78 on slide 8).
+
 ### Status after v0.65.0 (composite pulses with decay)
 
 No new references. Every new number is computed by `adamas.bloch` from cited inputs (T₂ [balasubramanian2009], T₁ [jarmola2012], the BB1 phases [wimperis1994]) and from the two Rabi frequencies already used by the sequencer (the P6 design and the B1 simulated truth); the shorter T₂ values are labeled illustrative. A test checks that with no decay the new six-state average equals the existing gate fidelity to 10⁻¹², that decay only adds error, and that the break-even error separates the two regimes.

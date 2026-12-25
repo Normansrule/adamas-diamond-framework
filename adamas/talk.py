@@ -113,7 +113,7 @@ def _math(m: str) -> str:
 
 
 def notes(path: Path = NOTES) -> list[dict]:
-    """Speaker notes per slide, from the table in docs/TALK_NOTES.md (prose; numbers there are rounded)."""
+    """Speaker notes per slide, from the table in docs/TALK_NOTES.md (prose; check_notes keeps its numbers tied to the package)."""
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -122,6 +122,50 @@ def notes(path: Path = NOTES) -> list[dict]:
             rows.append({"n": int(cells[0]), "slide": cells[1], "say": say, "ask": ask})
     return rows
 
+
+
+# v0.66.0: every number in the speaker notes is accounted for. NOTE_KEYS are package numbers (paper.numbers()) that must
+# appear in that slide's note exactly as the package prints them; NOTE_FIXED are the other numbers, each with its source.
+NOTE_KEYS = {5: ["FionDriftPct", "PowerRatioRoom", "PowerRatioHot"], 8: ["FcohLow", "FcohHigh"],
+             9: ["BreakevenStdMs", "EtaCnot", "ThrXZZXBias", "ThrCSSBias", "ThrXZZXUpper"], 10: ["RSAYears", "RSAYearsToffoli"]}
+NOTE_FIXED = {
+    5: {"300": "room junction temperature, paper.numbers() input", "523": "hot junction temperature, paper.numbers() input",
+        "2000": "baseline hole mobility, adamas.materials", "3800": "record mobility, adamas.materials [isberg2002]"},
+    7: {"4": "the 4-bit DIA-4 processor, circuits/digital/dia4.v", "1": "placed area of about 1 mm² with pads, paper/adamas.tex", "4004": "historical example"},
+    8: {"0.67": "measured fidelity [dolde2013]", "2025": "year of [joas2025]",
+        "96.0": "adamas.qdl, 0.960 [joas2025]", "2.5": "adamas.qdl, error 0.025 [joas2025]", "9.5": "[joas2025]", "25": "NV separation [dolde2013]", "30": "line splitting, adamas.experiments (find pairs)"},
+    9: {"1": "a 1 s memory, adamas.resource T2_MEM_MS", "100": "noise bias 100, a paper input"},
+    10: {"10": "chapter E10 of the docs", "2048": "RSA-2048", "1": "1 ms readout, a paper input", "8": "published 8 hours [gidney2021]"},
+    11: {"150": "experiment A1 cost (150, 400), adamas.experiments"},
+    12: {},
+}
+# Numbers derived from package numbers, checked the same way as NOTE_KEYS.
+NOTE_DERIVED = {8: {"qForSixtySeven as a percent": lambda N: f"{100 * float(N['qForSixtySeven']):.0f}"},
+                9: {"BreakevenXZZXMs / BreakevenStdMs": lambda N: f"{float(N['BreakevenXZZXMs']) / float(N['BreakevenStdMs']):g}"}}
+_NUM = re.compile(r"(?<![0-9.])[0-9]+(?:[.,][0-9]+)*")
+
+
+def note_numbers(row: dict) -> list[str]:
+    """Numbers in one slide's note, outside citation keys, as written."""
+    text = re.sub(r"\[[a-z][a-z0-9]*\]", "", row["say"] + " " + row["ask"])
+    return [m.group(0) for m in _NUM.finditer(text)]
+
+
+def check_notes(N: dict, rows: list[dict] | None = None) -> list[str]:
+    """Problems with the speaker notes: a package number missing from its slide, or a number with no listed source."""
+    bad = []
+    for r in rows or notes():
+        found = note_numbers(r)
+        for k in NOTE_KEYS.get(r["n"], []):
+            if N[k] not in found:
+                bad.append(f"slide {r['n']}: {k} = {N[k]} not in the note")
+        derived = {name: f(N) for name, f in NOTE_DERIVED.get(r["n"], {}).items()}
+        bad += [f"slide {r['n']}: {name} = {v} not in the note" for name, v in derived.items() if v not in found]
+        # A number counts if it appears anywhere on the slide, so a stale value that equals another listed number there
+        # (slide 9's 1 or 100, for example) would pass; keep such coincidences in mind when adding keys.
+        allowed = {N[k] for k in NOTE_KEYS.get(r["n"], [])} | set(derived.values()) | set(NOTE_FIXED.get(r["n"], {}))
+        bad += [f"slide {r['n']}: {x} has no source" for x in found if x not in allowed]
+    return bad
 
 def _md(s: str) -> str:
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)

@@ -79,3 +79,15 @@ def test_one_motion_layer_no_gsap_left():
     assert files and not [p.name for p in files if re.search(r"gsap|scrolltrigger|greensock", p.read_text(encoding="utf-8"), re.I)]
     assert "gsap" not in json.loads((web / "package.json").read_text())["devDependencies"]
     assert not [u for u, *_ in site.VENDOR if "gsap" in u]
+
+
+def test_speaker_notes_numbers_come_from_the_package(N):
+    """v0.66.0: each package number a note uses is printed exactly as paper.numbers() gives it, and every other
+    number in the notes has a listed source; a typed number that drifts from the code fails here."""
+    assert talk.check_notes(N) == []
+    rows = talk.notes()
+    assert {r["n"] for r in rows} == set(range(1, 13)) and all(k in N for ks in talk.NOTE_KEYS.values() for k in ks)
+    bad = [dict(r, say=r["say"].replace(N["RSAYears"], "9.9")) if r["n"] == 10 else r for r in rows]
+    assert any("RSAYears" in b for b in talk.check_notes(N, bad)) and any("9.9" in b for b in talk.check_notes(N, bad))
+    new = [dict(r, ask=r["ask"] + " about 42 more") if r["n"] == 3 else r for r in rows]
+    assert talk.check_notes(N, new) == ["slide 3: 42 has no source"]
