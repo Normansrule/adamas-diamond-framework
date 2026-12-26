@@ -84,6 +84,39 @@ T₂ of a single NV in carbon-12-enriched diamond, BB1 pays off once the drive i
 the plain pulse wins until the error is 20 % or more. A faster drive moves ε* down: BB1's extra decay falls in proportion to
 1/Ω while the calibration error it removes does not. Simulated; T₂ values other than the first are illustrative.
 
+## A pulse for detuning: CORPSE (v0.67.0)
+
+BB1 does not correct detuning. CORPSE (compensation for off-resonance with a pulse sequence) [cummins2003] does: for a
+turn θ it applies 2π + θ/2 − a about +x, 2π − 2a about −x and θ/2 − a about +x, with a = arcsin(sin(θ/2)/2)
+(420°, 300°, 60° for θ = π, 4.33 times as long as a plain π pulse), and removes the detuning error to first and second order in δ/Ω [cummins2003]. At δ/Ω = 0.1 a
+plain π pulse loses 6.6 × 10⁻³, BB1 6.5 × 10⁻³ and CORPSE
+6.9 × 10⁻⁶; against an amplitude error CORPSE is no better than a plain pulse
+(both 1.6 × 10⁻² at ε = 0.1). With decay during the pulses, CORPSE is better only above a
+break-even detuning:
+
+| Rabi frequency | T₂ | CORPSE π, decay only | CORPSE better above δ*/Ω | δ* |
+|---|---|---|---|---|
+| 10 MHz (P6) | 1800 µs [balasubramanian2009] | 4.6 × 10⁻⁵ | 0.007 | 73 kHz |
+| 10 MHz (P6) | 100 µs (illustrative) | 7.3 × 10⁻⁴ | 0.029 | 290 kHz |
+| 10 MHz (P6) | 10 µs (illustrative) | 7.2 × 10⁻³ | 0.091 | 912 kHz |
+| 10 MHz (P6) | 1 µs (illustrative) | 6.7 × 10⁻² | 0.294 | 2.94 MHz |
+| 5 MHz (B1) | 1800 µs [balasubramanian2009] | 9.2 × 10⁻⁵ | 0.010 | 52 kHz |
+| 5 MHz (B1) | 100 µs (illustrative) | 1.5 × 10⁻³ | 0.041 | 205 kHz |
+| 5 MHz (B1) | 10 µs (illustrative) | 1.4 × 10⁻² | 0.129 | 645 kHz |
+| 5 MHz (B1) | 1 µs (illustrative) | 1.2 × 10⁻¹ | never below 0.5 | — |
+
+Where this matters on an NV center: with the nitrogen-14 nuclear spin unpolarized, a π pulse aimed at the middle hyperfine
+line is off by ±2.147 MHz (the hyperfine constant |A∥| [felton2009]) on the other two. Averaged over the three equally likely
+lines, with the cited T₁ and T₂:
+
+| Rabi frequency | δ/Ω on the outer lines | Plain π | BB1 π | CORPSE π |
+|---|---|---|---|---|
+| 10 MHz | 0.215 | 2.0 × 10⁻² | 2.0 × 10⁻² | 4.5 × 10⁻⁴ |
+| 5 MHz | 0.429 | 7.6 × 10⁻² | 8.0 × 10⁻² | 2.1 × 10⁻² |
+
+Simulated with the Bloch equations; T₂ values other than the first in the break-even table are illustrative. Neither
+pulse corrects both errors at once; a sequence that does is not modeled.
+
 ## Gates are turns
 
 Every single-qubit gate is, up to a global phase, a rotation R_n(θ) = exp(−iθ n·σ/2) of the arrow [nielsen2010]

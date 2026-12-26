@@ -220,6 +220,23 @@ def bb1_sequence(theta: float, phase: float = 0.0) -> list[tuple[float, float]]:
     return [(theta, phase), (math.pi, phase + p1), (2 * math.pi, phase + 3 * p1), (math.pi, phase + p1)]
 
 
+def corpse_sequence(theta: float, phase: float = 0.0) -> list[tuple[float, float]]:
+    """CORPSE (compensation for off-resonance with a pulse sequence) [cummins2003]: turns 2 pi + theta/2 - a about +x,
+    2 pi - 2a about -x and theta/2 - a about +x, with a = arcsin(sin(theta/2) / 2); it removes the detuning error to
+    first and second order in delta / Omega (the n1 = n2 = 1, n3 = 0 member of the family in [cummins2003])."""
+    a = math.asin(math.sin(theta / 2) / 2)
+    return [(2 * math.pi + theta / 2 - a, phase), (2 * math.pi - 2 * a, phase + math.pi), (theta / 2 - a, phase)]
+
+
+KINDS = ("plain", "bb1", "corpse")
+
+
+def pulse_sequence(kind: str, theta: float, phase: float = 0.0) -> list[tuple[float, float]]:
+    if kind not in KINDS:
+        raise ValueError(f"unknown pulse kind {kind!r}")
+    return {"plain": lambda: [(theta, phase)], "bb1": lambda: bb1_sequence(theta, phase), "corpse": lambda: corpse_sequence(theta, phase)}[kind]()
+
+
 def sequence_unitary(seq, amp_error: float = 0.0, detuning_ratio: float = 0.0) -> np.ndarray:
     u = I2.copy()
     for th, ph in seq:
@@ -233,11 +250,9 @@ def average_fidelity(u: np.ndarray, v: np.ndarray) -> float:
 
 
 def infidelity(kind: str, theta: float = math.pi, amp_error: float = 0.0, detuning_ratio: float = 0.0) -> float:
-    """1 - F of a plain pulse ('plain') or a BB1 composite pulse ('bb1') against the ideal turn by theta about x."""
+    """1 - F of a plain pulse ('plain'), a BB1 ('bb1') or a CORPSE ('corpse') composite pulse against the ideal turn by theta about x."""
     target = rotation([1, 0, 0], theta)
-    if kind not in ("plain", "bb1"):
-        raise ValueError(f"unknown pulse kind {kind!r}")
-    seq = [(theta, 0.0)] if kind == "plain" else bb1_sequence(theta)
+    seq = pulse_sequence(kind, theta)
     return 1 - average_fidelity(sequence_unitary(seq, amp_error, detuning_ratio), target)
 
 
@@ -252,40 +267,45 @@ CARDINAL = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 
 
 def decayed_infidelity(kind: str, theta: float = math.pi, amp_error: float = 0.0, rabi_mhz: float = 10.0,
-                       t2_us: float = math.inf, t1_us: float = math.inf) -> float:
-    """1 - F of a plain or BB1 pulse when the spin also relaxes during the pulses: each turn runs for its nominal length
+                       t2_us: float = math.inf, t1_us: float = math.inf, detuning_ratio: float = 0.0) -> float:
+    """1 - F of a plain, BB1 or CORPSE pulse (detuning delta = detuning_ratio x Omega, v0.67.0) when the spin also relaxes during the pulses: each turn runs for its nominal length
     angle / (2 pi Omega) under the Bloch equations with drive (1 + e) Omega, T1 and T2 (relaxing toward the center, z_eq = 0).
     F is the state fidelity (1 + r . r_target) / 2 averaged over the six states on the axes; for a unitary that average equals the
     average gate fidelity of average_fidelity (the six states form a 2-design), which a test checks."""
-    if kind not in ("plain", "bb1"):
-        raise ValueError(f"unknown pulse kind {kind!r}")
     if rabi_mhz <= 0:
         raise ValueError("the Rabi frequency must be positive")
-    seq = [(theta, 0.0)] if kind == "plain" else bb1_sequence(theta)
+    seq = pulse_sequence(kind, theta)
     m = np.eye(4)
     for th, ph in seq:
-        m = expm(generator(rabi_mhz * (1 + amp_error), 0.0, ph, t1_us, t2_us) * (th / (2 * math.pi * rabi_mhz))) @ m
+        m = expm(generator(rabi_mhz * (1 + amp_error), detuning_ratio * rabi_mhz, ph, t1_us, t2_us) * (th / (2 * math.pi * rabi_mhz))) @ m
     target = rotation([1, 0, 0], theta)
     f = [(1 + float(np.dot((m @ np.array([*r, 1.0]))[:3], apply_gate(r, target)))) / 2 for r in CARDINAL]
     return 1 - sum(f) / len(f)
 
 
 def pulse_length_us(kind: str, theta: float, rabi_mhz: float) -> float:
-    """Nominal drive time in microseconds of a plain or BB1 pulse turning by theta at Rabi frequency rabi_mhz."""
-    if kind not in ("plain", "bb1"):
-        raise ValueError(f"unknown pulse kind {kind!r}")
+    """Nominal drive time in microseconds of a plain, BB1 or CORPSE pulse turning by theta at Rabi frequency rabi_mhz."""
     if rabi_mhz <= 0:
         raise ValueError("the Rabi frequency must be positive")
-    seq = [(theta, 0.0)] if kind == "plain" else bb1_sequence(theta)
-    return sum(th for th, _ in seq) / (2 * math.pi * rabi_mhz)
+    return sum(th for th, _ in pulse_sequence(kind, theta)) / (2 * math.pi * rabi_mhz)
 
 
 def bb1_break_even(rabi_mhz: float, t2_us: float, t1_us: float = math.inf, theta: float = math.pi) -> float:
     """Amplitude error above which BB1 beats a plain pulse once decay during the pulses is counted (bisection on a
-    log scale). Below it the plain pulse is better: its calibration error costs less than BB1's extra time. Assumes one
-    crossing between 1e-6 and 0.5 (checked for the table's cases); returns 0.0 if BB1 already wins at 1e-6 and inf if it
-    never wins below 0.5 (T2 so short that both pulses decay away)."""
-    gap = lambda e: decayed_infidelity("plain", theta, e, rabi_mhz, t2_us, t1_us) - decayed_infidelity("bb1", theta, e, rabi_mhz, t2_us, t1_us)
+    log scale). Below it the plain pulse is better: its calibration error costs less than BB1's extra time. See break_even."""
+    return break_even("bb1", rabi_mhz, t2_us, t1_us, theta)
+
+
+def break_even(kind: str, rabi_mhz: float, t2_us: float, t1_us: float = math.inf, theta: float = math.pi) -> float:
+    """The error a composite pulse corrects (amplitude error for BB1, detuning ratio delta / Omega for CORPSE) above which
+    it beats a plain pulse with decay during the pulses (bisection on a log scale). Assumes one crossing between 1e-6 and
+    0.5 (checked for the table's cases); returns 0.0 if the composite pulse already wins at 1e-6 and inf if it never wins
+    below 0.5."""
+    if kind not in ("bb1", "corpse"):
+        raise ValueError(f"no break-even for {kind!r}")
+    err = (lambda e: {"amp_error": e}) if kind == "bb1" else (lambda e: {"detuning_ratio": e})
+    gap = lambda e: (decayed_infidelity("plain", theta, rabi_mhz=rabi_mhz, t2_us=t2_us, t1_us=t1_us, **err(e))
+                     - decayed_infidelity(kind, theta, rabi_mhz=rabi_mhz, t2_us=t2_us, t1_us=t1_us, **err(e)))
     lo, hi = 1e-6, 0.5
     if gap(lo) > 0:
         return 0.0
@@ -297,11 +317,24 @@ def bb1_break_even(rabi_mhz: float, t2_us: float, t1_us: float = math.inf, theta
     return math.sqrt(lo * hi)
 
 
+def hyperfine_case(rabi_mhz: float) -> dict:
+    """A pi pulse centered on the middle 14N hyperfine line sees the two outer lines detuned by +|A_par| and -|A_par|
+    (adamas.nv, [felton2009]). With the nitrogen spin unpolarized the three lines are equally likely, so the infidelity is
+    the average over detunings 0, +|A_par| and -|A_par| (BB1 depends on the sign of the detuning; plain and CORPSE do not),
+    without decay and with the cited room T1 and T2."""
+    from . import nv
+    f = abs(nv.A_PAR_14N_MHZ) / rabi_mhz
+    avg = lambda g: sum(g(d) for d in (0.0, f, -f)) / 3
+    return {"rabi_mhz": rabi_mhz, "a_mhz": abs(nv.A_PAR_14N_MHZ), "ratio": f,
+            **{k: avg(lambda d, k=k: infidelity(k, math.pi, 0.0, d)) for k in KINDS},
+            **{k + "_decay": avg(lambda d, k=k: decayed_infidelity(k, math.pi, 0.0, rabi_mhz, T2_ROOM_US, T1_ROOM_US, d)) for k in KINDS}}
+
+
 DECAY_T2_US = (T2_ROOM_US, 100.0, 10.0, 1.0)     # the first is cited [balasubramanian2009]; the shorter ones are illustrative
 
 
 def decay_table() -> list[dict]:
-    """Break-even amplitude error and the decay-only cost of each pulse, at the two Rabi frequencies of the sequencer
+    """Break-even errors (amplitude for BB1, detuning for CORPSE) and the decay-only cost of each pulse, at the two Rabi frequencies of the sequencer
     (the P6 driver design and the B1 simulated truth, as in adamas.nvseq) and the T2 values above, with the cited room T1."""
     from . import build_program, experiments
     rows = []
@@ -311,8 +344,15 @@ def decay_table() -> list[dict]:
                          "plain_ns": 1e3 * pulse_length_us("plain", math.pi, rabi), "bb1_ns": 1e3 * pulse_length_us("bb1", math.pi, rabi),
                          "plain_decay": decayed_infidelity("plain", math.pi, 0.0, rabi, t2, T1_ROOM_US),
                          "bb1_decay": decayed_infidelity("bb1", math.pi, 0.0, rabi, t2, T1_ROOM_US),
-                         "break_even": bb1_break_even(rabi, t2, T1_ROOM_US)})
+                         "break_even": bb1_break_even(rabi, t2, T1_ROOM_US),
+                         "corpse_decay": decayed_infidelity("corpse", math.pi, 0.0, rabi, t2, T1_ROOM_US),
+                         "corpse_break_even": break_even("corpse", rabi, t2, T1_ROOM_US)})
     return rows
+
+
+def _khz(x: float) -> str:
+    return f"{x:.0f} kHz" if x < 1000 else f"{x / 1000:.2f} MHz"
+
 
 _SUP = {2: "²", 4: "⁴", 6: "⁶"}
 
@@ -476,6 +516,13 @@ def document() -> str:
         el.append(f"| {t / math.pi:.4f} π | {np.linalg.norm(r):.3f} | {c:.3f} | {purity(r):.3f} |")
     end = evolve([1, 0, 0], 3 * T2_ROOM_US, detuning_mhz=0.001, t1_us=T1_ROOM_US, t2_us=T2_ROOM_US, z_eq=zq)
     dr = decay_table()
+    cp_deg = ", ".join(f"{math.degrees(t):.0f}°" for t, _ in corpse_sequence(math.pi))
+    cp_len = pulse_length_us("corpse", math.pi, 1.0) / pulse_length_us("plain", math.pi, 1.0)
+    cl = [f"| {r['rabi_mhz']:g} MHz ({r['case']}) | {r['t2_us']:g} µs{' [balasubramanian2009]' if r['cited_t2'] else ' (illustrative)'} | "
+          f"{_sci(r['corpse_decay'])} | " + ("never below 0.5 | — |" if math.isinf(r['corpse_break_even']) else
+          f"{r['corpse_break_even']:.3f} | {_khz(1e3 * r['corpse_break_even'] * r['rabi_mhz'])} |") for r in dr]
+    hf = [hyperfine_case(r) for r in sorted({r["rabi_mhz"] for r in dr}, reverse=True)]
+    hl = [f"| {h['rabi_mhz']:g} MHz | {h['ratio']:.3f} | {_sci(h['plain_decay'])} | {_sci(h['bb1_decay'])} | {_sci(h['corpse_decay'])} |" for h in hf]
     dl = [f"| {r['rabi_mhz']:g} MHz ({r['case']}) | {r['t2_us']:g} µs{' [balasubramanian2009]' if r['cited_t2'] else ' (illustrative)'} | "
           f"{_sci(r['plain_decay'])} | {_sci(r['bb1_decay'])} | {100 * r['break_even']:.1f} % |" for r in dr]
     return f"""# The qubit on the Bloch sphere
@@ -556,6 +603,31 @@ T₂ of a single NV in carbon-12-enriched diamond, BB1 pays off once the drive i
 {100 * max(r['break_even'] for r in dr if r['cited_t2']):.1g} %, far below the illustrative 10 % error used above; with T₂ = 1 µs (illustrative)
 the plain pulse wins until the error is 20 % or more. A faster drive moves ε* down: BB1's extra decay falls in proportion to
 1/Ω while the calibration error it removes does not. Simulated; T₂ values other than the first are illustrative.
+
+## A pulse for detuning: CORPSE (v0.67.0)
+
+BB1 does not correct detuning. CORPSE (compensation for off-resonance with a pulse sequence) [cummins2003] does: for a
+turn θ it applies 2π + θ/2 − a about +x, 2π − 2a about −x and θ/2 − a about +x, with a = arcsin(sin(θ/2)/2)
+({cp_deg} for θ = π, {cp_len:.2f} times as long as a plain π pulse), and removes the detuning error to first and second order in δ/Ω [cummins2003]. At δ/Ω = 0.1 a
+plain π pulse loses {_sci(infidelity("plain", math.pi, 0, 0.1))}, BB1 {_sci(infidelity("bb1", math.pi, 0, 0.1))} and CORPSE
+{_sci(infidelity("corpse", math.pi, 0, 0.1))}; against an amplitude error CORPSE is no better than a plain pulse
+(both {_sci(infidelity("corpse", math.pi, 0.1))} at ε = 0.1). With decay during the pulses, CORPSE is better only above a
+break-even detuning:
+
+| Rabi frequency | T₂ | CORPSE π, decay only | CORPSE better above δ*/Ω | δ* |
+|---|---|---|---|---|
+{chr(10).join(cl)}
+
+Where this matters on an NV center: with the nitrogen-14 nuclear spin unpolarized, a π pulse aimed at the middle hyperfine
+line is off by ±{hf[0]['a_mhz']:.3f} MHz (the hyperfine constant |A∥| [felton2009]) on the other two. Averaged over the three equally likely
+lines, with the cited T₁ and T₂:
+
+| Rabi frequency | δ/Ω on the outer lines | Plain π | BB1 π | CORPSE π |
+|---|---|---|---|---|
+{chr(10).join(hl)}
+
+Simulated with the Bloch equations; T₂ values other than the first in the break-even table are illustrative. Neither
+pulse corrects both errors at once; a sequence that does is not modeled.
 
 ## Gates are turns
 

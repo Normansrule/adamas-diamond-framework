@@ -1,6 +1,6 @@
 # References
 
-**703 references.** 574 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
+**704 references.** 574 are verified (marked ✅): matched against Crossref on title, year, first author, and volume by `tools/verify_refs.py`, or checked against an online source while the repository was built. 484 carry a Digital Object Identifier (DOI) fetched from Crossref; none is typed by hand, so a mistyped DOI can never point at the wrong paper. Entries marked 📚 are books, reports, conference papers, or items still awaiting review; human decisions about those are recorded in `references/verification_overrides.psv`.
 
 Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if a key is missing here.
 
@@ -688,7 +688,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - 📚 **`[tsividis2011]`** Tsividis, Y.; McAndrew, C. (2011). Operation and Modeling of the MOS Transistor (3rd ed.). *Oxford University Press*.
 - 📚 **`[razavi2017]`** Razavi, B. (2017). Design of Analog CMOS Integrated Circuits (2nd ed.). *McGraw-Hill*.
 
-## Quantum control, open systems, and error correction (36)
+## Quantum control, open systems, and error correction (37)
 
 - ✅ **`[rabi1937]`** Rabi, I. I. (1937). Space quantization in a gyrating magnetic field. *Physical Review*, 51, 652. [doi:10.1103/physrev.51.652](https://doi.org/10.1103/physrev.51.652)
 - ✅ **`[hahn1950]`** Hahn, E. L. (1950). Spin echoes. *Physical Review*, 80, 580. [doi:10.1103/physrev.80.580](https://doi.org/10.1103/physrev.80.580)
@@ -707,6 +707,7 @@ Cite in the docs and code as `[key]`. `python tools/check_citations.py` fails if
 - ✅ **`[shor1997]`** Shor, P. W. (1997). Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer. *SIAM Journal on Computing*, 26, 1484. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172)
 - ✅ **`[viola1999]`** Viola, L.; Knill, E.; Lloyd, S. (1999). Dynamical decoupling of open quantum systems. *Physical Review Letters*, 82, 2417. [doi:10.1103/physrevlett.82.2417](https://doi.org/10.1103/physrevlett.82.2417)
 - ✅ **`[dennis2002]`** Dennis, E.; Kitaev, A.; Landahl, A.; Preskill, J. (2002). Topological quantum memory. *Journal of Mathematical Physics*, 43, 4452. [doi:10.1063/1.1499754](https://doi.org/10.1063/1.1499754)
+- 📚 **`[cummins2003]`** Cummins, H. K.; Llewellyn, G.; Jones, J. A. (2003). Tackling systematic errors in quantum logic gates with composite rotations. *Physical Review A*, 67, 042308.
 - ✅ **`[kitaev2003]`** Kitaev, A. Yu. (2003). Fault-tolerant quantum computation by anyons. *Annals of Physics*, 303, 2. [doi:10.1016/s0003-4916(02)00018-0](https://doi.org/10.1016/s0003-4916(02)00018-0)
 - ✅ **`[wang2003]`** Wang, C.; Harrington, J.; Preskill, J. (2003). Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory. *Annals of Physics*, 303, 31. [doi:10.1016/s0003-4916(02)00019-2](https://doi.org/10.1016/s0003-4916(02)00019-2)
 - ✅ **`[khaneja2005]`** Khaneja, N.; Reiss, T.; Kehlet, C.; Schulte-Herbruggen, T.; Glaser, S. J. (2005). Optimal control of coupled spin dynamics: design of NMR pulse sequences by gradient ascent algorithms. *Journal of Magnetic Resonance*, 172, 296. [doi:10.1016/j.jmr.2004.11.004](https://doi.org/10.1016/j.jmr.2004.11.004)

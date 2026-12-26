@@ -130,3 +130,27 @@ def test_break_even_edges_and_drive_speed():
     assert B.bb1_break_even(40, B.T2_ROOM_US, B.T1_ROOM_US) < B.bb1_break_even(10, B.T2_ROOM_US, B.T1_ROOM_US)
     with pytest.raises(ValueError):
         B.pulse_length_us("bb2", math.pi, 10)
+
+
+def test_corpse_corrects_detuning_not_amplitude():
+    """v0.67.0: CORPSE [cummins2003] has the published angles, removes most of a detuning error, does nothing for an
+    amplitude error, and its break-even detuning separates the two regimes."""
+    assert [round(math.degrees(t), 1) for t, _ in B.corpse_sequence(math.pi)] == [420.0, 300.0, 60.0]
+    assert [round(math.degrees(t), 1) for t, _ in B.corpse_sequence(math.pi / 6)] == [367.6, 345.1, 7.6]   # Table I, 30°
+    assert [ph for _, ph in B.corpse_sequence(math.pi)] == [0.0, math.pi, 0.0]
+    for f in (0.02, 0.05, 0.1):
+        assert B.infidelity("corpse", math.pi, 0, f) < 0.01 * B.infidelity("plain", math.pi, 0, f)
+    assert B.infidelity("corpse", math.pi, 0.1) == pytest.approx(B.infidelity("plain", math.pi, 0.1), rel=1e-9)
+    assert B.decayed_infidelity("corpse", math.pi, 0, detuning_ratio=0.1) == pytest.approx(B.infidelity("corpse", math.pi, 0, 0.1), abs=1e-12)
+    assert B.pulse_length_us("corpse", math.pi, 1.0) == pytest.approx(13 / 6)
+    for rabi, t2 in ((10, B.T2_ROOM_US), (5, 10.0)):
+        d = B.break_even("corpse", rabi, t2, B.T1_ROOM_US)
+        lo = B.decayed_infidelity("plain", math.pi, 0, rabi, t2, B.T1_ROOM_US, d / 2) < B.decayed_infidelity("corpse", math.pi, 0, rabi, t2, B.T1_ROOM_US, d / 2)
+        hi = B.decayed_infidelity("plain", math.pi, 0, rabi, t2, B.T1_ROOM_US, d * 2) > B.decayed_infidelity("corpse", math.pi, 0, rabi, t2, B.T1_ROOM_US, d * 2)
+        assert lo and hi
+    h = B.hyperfine_case(10.0)
+    assert h["ratio"] == pytest.approx(0.2147) and h["corpse_decay"] < 0.1 * h["plain_decay"]
+    with pytest.raises(ValueError):
+        B.break_even("plain", 10, 100)
+    with pytest.raises(ValueError):
+        B.pulse_sequence("knill", math.pi)

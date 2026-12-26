@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.67.0 (CORPSE, a pulse for detuning)
+
+One new reference, cummins2003, entered by hand from its arXiv page (quant-ph/0208092, read through a fetch agent on 26 December 2026) with status K until `make verify`; no DOI was typed. The CORPSE angles are computed from its formulas, and a test checks them against the paper's Table I (420°, 300°, 60° at 180°; 367.6°, 345.1°, 7.6° at 30°). Every other new number is computed by `adamas.bloch` from cited inputs (T₁, T₂, and the 14N hyperfine |A∥| = 2.147 MHz [felton2009] already in `adamas.nv`); the shorter T₂ values stay illustrative.
+
 ### Status after v0.66.0 (speaker notes tied to the package)
 
 No new numbers and no new references. The speaker notes' numbers are now checked: package numbers against `paper.numbers()`, the rest against a source list in `adamas.talk.NOTE_FIXED` (citation keys, `adamas.qdl`, `adamas.materials`, `adamas.experiments` and paper inputs). One stale value was corrected (0.784 to the package's 0.78 on slide 8).

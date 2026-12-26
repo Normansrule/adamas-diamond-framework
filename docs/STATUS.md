@@ -2,7 +2,17 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.66.0 (2026-12-25).
+Last updated: v0.67.0 (2026-12-26).
+
+## Open in v0.67.0: CORPSE, a pulse for detuning
+
+`adamas.bloch` models CORPSE [cummins2003] beside BB1, with decay during the pulses ([BLOCH.md](BLOCH.md)). What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| Both errors at once | BB1 corrects amplitude, CORPSE detuning; a sequence that corrects both is not modeled | Add a cited combined sequence and compare it with the same decay model |
+| Verification of cummins2003 | Entered by hand from the arXiv page (quant-ph/0208092); the Crossref host is blocked here | `make verify` |
+| Short T₂ values | As in v0.65.0, only the 1.8 ms T₂ is cited | A cited T₂ for a shallow single NV or a dense ensemble |
 
 ## Open in v0.66.0: speaker notes tied to the package
 
@@ -132,7 +142,7 @@ Sheet 2 of the blueprint prints each layer's thickness from the traveler step th
 |---|---|---|
 | Error sizes | The 10 %, 15 % and 20 % amplitude errors and the drive spread are illustrative | The measured drive inhomogeneity of an NV ensemble or a drive line (QDL-08) |
 | Decoherence during the composite pulse | Closed in v0.65.0: `bb1_break_even` gives the error above which BB1 pays off, with decay during the pulses | — |
-| Detuning-robust composite pulses | BB1 corrects amplitude errors only; no detuning-robust pulse is modeled | Find a cited detuning-robust composite pulse and add it |
+| Detuning-robust composite pulses | Closed in v0.67.0: CORPSE [cummins2003] | — |
 | Verification of wimperis1994 and nielsen2002 | Entered by hand | `make verify` |
 
 ## Open in v0.54.0: a fuller Qubit Lab
