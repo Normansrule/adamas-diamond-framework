@@ -91,9 +91,20 @@ def test_pi_rounding_numbers():
     assert r["tol_infidelity"] < p6["infidelity"]
 
 
+def _close(a, b):
+    """Golden equality with a tolerance on floats: the Bloch infidelities differ in the last digits across NumPy builds."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(_close(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(_close(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+    return a == b
+
+
 def test_document_and_golden_are_current_and_labeled():
     assert N.DOC.read_text(encoding="utf-8") == N.document()
-    assert json.loads(N.GOLDEN.read_text(encoding="utf-8")) == json.loads(json.dumps(N.to_json()))
+    assert _close(json.loads(N.GOLDEN.read_text(encoding="utf-8")), json.loads(json.dumps(N.to_json())))
     d = N.document()
     assert "labeled proposed" in d and "simulation" in d and "illustrative" in d
     assert "tt_um_adamas_nvseq" in N.RTL.read_text() and all(port in N.RTL.read_text() for port in
