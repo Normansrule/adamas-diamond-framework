@@ -75,17 +75,20 @@ export function bomRows(D) {
 
 // Timing diagram of one sequencer shot (v0.63.0), drawn from the Python model's output changes, which a test checks
 // against the Verilog simulation. Lengths are short illustrative values, not the real program.
-const ROWS = [['Laser gate', 0], ['Microwave gate', 1], ['Signal window', 2], ['Reference window', 3]];
+const ROWS4 = [['Laser gate', 0], ['Microwave gate', 1], ['Signal window', 2], ['Reference window', 3]];
 export function levels(changes, bit, n) {
   const out = []; let v = 0, j = 0;
-  for (let t = 0; t < n; t++) { while (j < changes.length && changes[j][0] === t) { v = +changes[j][1][5 - bit]; j++; } out.push(v); }
+  for (let t = 0; t < n; t++) { while (j < changes.length && changes[j][0] === t) { const b = changes[j][1]; v = +b[b.length - 1 - bit]; j++; } out.push(v); }
   return out;
 }
 export function segLabels(demo) {
   const p = demo.params;
-  return demo.segments.map(([l, m, n], i) => i === 0 ? 'laser' : i === 1 ? 'wait' : p.mode === 0 ? 'τ' : m ? (n === p.pi ? 'π' : n === p.pi / 2 && p.mode !== 0 ? 'π/2' : 'τ') : 'τ');
+  const T = p.pi / 3, cp = n => n === 7 * T ? '7T' : n === 5 * T ? '5T' : n === T ? 'T' : null;   // CORPSE π (v0.68.0)
+  return demo.segments.map(([l, m, n], i) => i === 0 ? 'laser' : i === 1 ? 'wait' : p.mode === 0 ? 'τ' : !m ? 'τ'
+    : n === p.pi / 2 ? 'π/2' : p.corpse && cp(n) ? cp(n) : n === p.pi ? 'π' : 'τ');
 }
 export function timingSVG(name, demo) {
+  const ROWS = demo.segments.some(s => s[3]) ? [...ROWS4, ['Phase −x', 6]] : ROWS4;
   const n = demo.steps, X0 = 120, W = 470, dx = W / n, H = 30, top = 26, L = [];
   const x = t => (X0 + t * dx).toFixed(1);
   let t = 1;                                   // registered outputs: the shot starts one step after run

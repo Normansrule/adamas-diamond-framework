@@ -265,6 +265,10 @@ Deferred or open: the experiment-ID rename of E29 (the two ID lists are explaine
 
 Copper's thermal conductivity [ho1972] and the high-pressure plate size [stoupin2016] are now sourced; the addressing issue (section 2c) has a tested model and lab (`adamas.addressing`), and the gate-bias argument has a Stim-checked propagation model (`adamas.gatebias`). What remains deferred or assumed, and why, is kept in one place: [STATUS.md](STATUS.md).
 
+### Status after v0.68.0 (CORPSE on the option A sequencer)
+
+No new references. The sequencer change is checked by simulation: the Verilog's output changes, now with a phase bit, equal the Python model's for every demo, the refusal cases (not echo, π not a multiple of 6, 7T over 16 bits) and the largest CORPSE π that fits (π = 28,086 steps). The flip-flop count, 195, is from Yosys's generic mapping, as before. The infidelities come from `adamas.bloch.hyperfine_case` at the Rabi frequencies where π is exactly 6 and 12 steps.
+
 ### Status after v0.67.0 (CORPSE, a pulse for detuning)
 
 One new reference, cummins2003, entered by hand from its arXiv page (quant-ph/0208092, read through a fetch agent on 26 December 2026) with status K until `make verify`; no DOI was typed. The CORPSE angles are computed from its formulas, and a test checks them against the paper's Table I (420°, 300°, 60° at 180°; 367.6°, 345.1°, 7.6° at 30°). Every other new number is computed by `adamas.bloch` from cited inputs (T₁, T₂, and the 14N hyperfine |A∥| = 2.147 MHz [felton2009] already in `adamas.nv`); the shorter T₂ values stay illustrative.

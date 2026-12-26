@@ -59,5 +59,9 @@ test('the sequencer timing diagram follows the simulated output changes', () => 
   assert.deepEqual(segLabels(Q.demos['Hahn echo']), ['laser', 'wait', 'π/2', 'τ', 'π', 'τ', 'π/2']);
   assert.deepEqual(segLabels(Q.demos['Ramsey']), ['laser', 'wait', 'π/2', 'τ', 'π/2']);
   assert.deepEqual(segLabels(Q.demos['Rabi']), ['laser', 'wait', 'τ']);
-  assert.equal(Q.results.flip_flops, 192);
+  assert.deepEqual(segLabels(Q.demos['Hahn echo with a CORPSE π']), ['laser', 'wait', 'π/2', 'τ', '7T', '5T', 'T', 'τ', 'π/2']);
+  const c = Q.demos['Hahn echo with a CORPSE π'], ph = levels(c.changes, 6, c.steps);
+  assert.equal(ph.reduce((a, b) => a + b, 0), 5 * c.params.pi / 3);            // the phase output is high for the 5T turn only
+  assert.ok(timingSVG('c', c).includes('Phase −x') && !timingSVG('e', Q.demos['Hahn echo']).includes('Phase −x'));
+  assert.equal(Q.results.flip_flops, 195);
 });

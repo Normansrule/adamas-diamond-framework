@@ -26,12 +26,14 @@ def test_step_and_program_come_from_the_tiny_tapeout_clock_and_the_b1_program():
 def test_python_model_shot_structure():
     for m, p in N.DEMO.items():
         seg = N.segments(p)
-        assert seg[0] == (1, 0, p["init"]) and seg[1] == (0, 0, p["wait"])
+        assert seg[0] == (1, 0, p["init"], 0) and seg[1] == (0, 0, p["wait"], 0)
         mw = sum(s[2] for s in seg if s[1])
-        assert mw == {0: p["tau"], 1: p["pi"], 2: 2 * p["pi"], 3: 0}[m]   # Ramsey: two π/2; echo: two π/2 and one π
+        corpse_extra = 13 * (p["pi"] // 3) - p["pi"] if p.get("corpse") else 0      # CORPSE π: 7T + 5T + T instead of 3T
+        assert mw == {0: p["tau"], 1: p["pi"], 2: 2 * p["pi"], 3: 0}[p["mode"]] + corpse_extra
+        assert sum(s[2] for s in seg if s[3]) == (5 * p["pi"] // 3 if p.get("corpse") else 0)
         ch = dict(N.timeline(p, 3 * sum(s[2] for s in seg)))
-        assert ch[0] == "000000" and ch[1] == "010101"          # registered: the shot starts one step after run
-        assert ch[1 + p["win"]] == "000001" and ch[1 + p["init"] - p["win"]] == "001001"
+        assert ch[0] == "0000000" and ch[1] == "0010101"          # registered: the shot starts one step after run
+        assert ch[1 + p["win"]] == "0000001" and ch[1 + p["init"] - p["win"]] == "0001001"
 
 
 def test_refusals():
@@ -39,9 +41,14 @@ def test_refusals():
     assert N.errors(ok) == []
     for bad in (dict(ok, pi=5), dict(ok, pi=0), dict(ok, tau=0), dict(ok, win=11), dict(ok, wait=0), dict(ok, init=2 ** 16)):
         assert N.errors(bad), bad
-        assert N.timeline(bad, 10) == [(0, "100000")]
+        assert N.timeline(bad, 10) == [(0, "0100000")]
     assert N.errors(dict(ok, mode=0, pi=5)) == []               # Rabi does not use π/2
     assert any("16 bits" in e for e in N.errors(dict(ok, win=2 ** 16 + 1)))   # host-side: the chip would see WIN = 1
+    echo = dict(ok, mode=2, pi=6, corpse=1)
+    assert N.errors(echo) == []
+    for bad in (dict(echo, mode=1), dict(echo, pi=4), dict(echo, pi=8), dict(echo, pi=28092)):
+        assert N.errors(bad), bad
+    assert N.errors(dict(echo, pi=28086)) == []                 # 7T = 65534 still fits in 16 bits
 
 
 @pytest.mark.skipif(not HAVE_IVERILOG, reason="Icarus Verilog not installed")
@@ -50,7 +57,13 @@ def test_rtl_matches_the_python_model_step_for_step():
                                      dict(mode=1, init=20, win=4, wait=3, pi=5, tau=6), dict(mode=2, init=20, win=11, wait=3, pi=4, tau=6),
                                      dict(mode=2, init=20, win=10, wait=1, pi=2, tau=1),     # windows meet; one-step segments
                                      dict(mode=0, init=2, win=1, wait=1, pi=2, tau=1),
-                                     dict(mode=3, init=65535, win=32767, wait=1, pi=4, tau=1)]  # 16-bit maximum
+                                     dict(mode=3, init=65535, win=32767, wait=1, pi=4, tau=1),  # 16-bit maximum
+                                     dict(corpse=1, mode=2, init=20, win=4, wait=3, pi=12, tau=2),     # CORPSE π: 28, 20, 4
+                                     dict(corpse=1, mode=2, init=20, win=4, wait=3, pi=4, tau=2),      # refused: not a multiple of 6
+                                     dict(corpse=1, mode=1, init=20, win=4, wait=3, pi=6, tau=2),      # refused: not echo
+                                     dict(corpse=1, mode=0, init=20, win=4, wait=3, pi=6, tau=2),      # refused: Rabi
+                                     dict(corpse=1, mode=2, init=20, win=4, wait=3, pi=28092, tau=2),  # refused: 7T > 16 bits
+                                     dict(corpse=1, mode=2, init=20, win=4, wait=3, pi=28086, tau=2)]  # 7T = 65534 fits
     # The testbench stops shifting and raises run in the same cycle, so every case also checks that the load is not lost.
     for p in cases:
         n = 2 * sum(s[2] for s in N.segments(p)) + 7
@@ -63,7 +76,7 @@ def test_synthesis_keeps_the_expected_flip_flops(tmp_path):
                          capture_output=True, text=True, check=True)
     stat = (tmp_path / "s.txt").read_text()
     ffs = sum(int(n) for n in re.findall(r"\$_\w*DFF\w*_\s+(\d+)", stat))
-    assert ffs == sum(N.FLIP_FLOPS.values()) == 192, (ffs, log.stderr)
+    assert ffs == sum(N.FLIP_FLOPS.values()) == 195, (ffs, log.stderr)
 
 
 def test_pi_rounding_numbers():

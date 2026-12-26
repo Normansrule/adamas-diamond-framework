@@ -2,7 +2,18 @@
 
 This file lists everything in ADAMAS that is not finished, so nothing is skipped silently. Each item says whether it was fixed, why it waits, and what would close it. It is updated with every release; the audit's fix status is in [AUDIT.md §9](AUDIT.md#9-fix-status-in-v0270).
 
-Last updated: v0.67.0 (2026-12-26).
+Last updated: v0.68.0 (2026-12-26).
+
+## Open in v0.68.0: CORPSE on the option A sequencer
+
+`circuits/digital/nvseq.v` can replace the echo's π with CORPSE and flags the −x turn on a phase output ([NVSEQ.md](build/NVSEQ.md)). What is still open:
+
+| Item | Why it waits | What would close it |
+|---|---|---|
+| The off-chip phase flip | The phase output needs a 180° switch or an IQ (in-phase and quadrature) modulator after the synthesizer; neither is designed or priced | A design and a priced part, added to option A's bill of materials |
+| Phase switch settling | The phase output switches on the clock edge that starts the 5T turn, so the switch's settling time is taken from that turn | A switch part with a settling time, and the cost of that time in the table |
+| CORPSE in Ramsey | Its π/2 turns would need arcsin terms that are not whole multiples of a step; only the echo's π uses CORPSE | Accept rounded turns and compute their cost, or leave Ramsey plain |
+| BB1 on the chip | BB1's 104.5° phase needs more than one phase bit | Phase outputs with more bits and an IQ modulator |
 
 ## Open in v0.67.0: CORPSE, a pulse for detuning
 
@@ -51,7 +62,7 @@ Every page now animates through `assets/motion.js` (anime.js); GSAP (GreenSock A
 | sky130A synthesis, placement and timing | The sky130A cell library is not in this repository; the cell count here is Yosys's generic mapping, and the tile the design needs is not computed | Run the Tiny Tapeout flow (its template repository and GitHub action) on `nvseq.v` |
 | Shortest gates at the pad limit | One-step gates make a 33 MHz square wave but switch at the full 66 MHz clock rate; the specification says it is unclear whether the 33 MHz rating means the toggle rate or a square wave [tinytapeoutspecs2026] | ADAMAS keeps gates at two steps or more (π at least four); measure the shortest gate on the first chip |
 | Transimpedance front end | Not designed; the counting windows have nothing to gate yet. Checked in v0.64.0: the CMOS NV chip of [kim2019cmos] reports that its sensitivity is mainly limited by the green pump laser, read with an off-chip lock-in amplifier at 1.5 kHz; it describes no TIA (transimpedance amplifier) and gives no photodiode capacitance or dark current, so it cannot size one | The photodiode's capacitance and dark current (from the sky130A device models or a measured chip), then a sky130A amplifier design with a simulation |
-| Composite pulses on option A | The sequencer has one on/off microwave gate and no phase output | Add phase outputs and an IQ (in-phase and quadrature) modulator after the synthesizer |
+| Composite pulses on option A | Partly closed in v0.68.0: CORPSE in the echo with a one-bit phase output; BB1 still open (see v0.68.0) | — |
 | Parameter width | Each length is a 16-bit step count, so segments stop at 993 µs; longer echo times need wider counters or a prescaler | Widen the counters if a program needs it |
 
 ## Open in v0.62.0: the tapeout track

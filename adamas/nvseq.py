@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import bloch, build_program, experiments, tapeout
+from . import bloch, build_program, experiments, nv, tapeout
 
 ROOT = Path(__file__).resolve().parents[1]
 RTL = ROOT / "circuits" / "digital" / "nvseq.v"
@@ -29,10 +29,10 @@ GOLDEN = ROOT / "web" / "tests" / "nvseq_golden.json"
 
 STEP_NS = tapeout.sequencer_step_ns()
 MODES = {0: "Rabi", 1: "Ramsey", 2: "Hahn echo", 3: "Relaxation"}
-BITS = ("laser", "mw", "signal", "reference", "sync", "err")      # uo_out[0..5]
+BITS = ("laser", "mw", "signal", "reference", "sync", "err", "phase")      # uo_out[0..6]
 WIDTH = 16                                                         # bits of each length register
-FLIP_FLOPS = {"shift register": 82, "parameter latch": 82, "step counter": WIDTH, "segment index": 4, "running": 1,
-              "load edge": 1, "registered outputs": 6}
+FLIP_FLOPS = {"shift register": 83, "parameter latch": 83, "step counter": WIDTH, "segment index": 4, "running": 1,
+              "load edge": 1, "registered outputs": 7}
 
 # The B1 pulsed program (adamas.experiments, Pulsed control): a 3 µs laser pulse initializes, a 300 ns window reads out.
 INIT_US, WIN_US = 3.0, 0.3
@@ -44,8 +44,8 @@ def steps(us: float) -> int:
     return max(1, round(us * 1e3 / STEP_NS))
 
 
-def program(mode: int, pi: int, tau: int) -> dict:
-    return {"mode": mode, "init": steps(INIT_US), "win": steps(WIN_US), "wait": steps(WAIT_US), "pi": pi, "tau": tau}
+def program(mode: int, pi: int, tau: int, corpse: int = 0) -> dict:
+    return {"corpse": corpse, "mode": mode, "init": steps(INIT_US), "win": steps(WIN_US), "wait": steps(WAIT_US), "pi": pi, "tau": tau}
 
 
 def errors(p: dict) -> list[str]:
@@ -59,33 +59,43 @@ def errors(p: dict) -> list[str]:
         out.append("the two windows do not fit in the laser pulse")
     if p["mode"] in (1, 2) and (p["pi"] == 0 or p["pi"] % 2):
         out.append("π must be an even, nonzero number of steps so that π/2 is whole")
+    if p.get("corpse"):
+        if p["mode"] != 2:
+            out.append("a CORPSE π is only used in the echo")
+        elif p["pi"] % 6:
+            out.append("a CORPSE π needs π to be a multiple of 6 steps (7T, 5T and T with π = 3T, and π/2 whole)")
+        elif 7 * (p["pi"] // 3) >= 2 ** WIDTH:
+            out.append(f"the 7T turn of CORPSE does not fit in {WIDTH} bits")
     if any(p[k] >= 2 ** WIDTH for k in ("init", "win", "wait", "pi", "tau")):
         out.append(f"a length does not fit in {WIDTH} bits")
     return out
 
 
-def segments(p: dict) -> list[tuple[int, int, int]]:
-    """One shot as (laser, mw, length in steps)."""
+def segments(p: dict) -> list[tuple[int, int, int, int]]:
+    """One shot as (laser, mw, length in steps, phase); phase 1 is the -x turn of a CORPSE π (v0.68.0)."""
     half, tau, pi = p["pi"] // 2, p["tau"], p["pi"]
-    seq = [(1, 0, p["init"]), (0, 0, p["wait"])]
-    seq += {0: [(0, 1, tau)], 1: [(0, 1, half), (0, 0, tau), (0, 1, half)],
-            2: [(0, 1, half), (0, 0, tau), (0, 1, pi), (0, 0, tau), (0, 1, half)], 3: [(0, 0, tau)]}[p["mode"]]
+    t = pi // 3
+    echo_pi = [(0, 1, 7 * t, 0), (0, 1, 5 * t, 1), (0, 1, t, 0)] if p.get("corpse") else [(0, 1, pi, 0)]
+    seq = [(1, 0, p["init"], 0), (0, 0, p["wait"], 0)]
+    seq += {0: [(0, 1, tau, 0)], 1: [(0, 1, half, 0), (0, 0, tau, 0), (0, 1, half, 0)],
+            2: [(0, 1, half, 0), (0, 0, tau, 0), *echo_pi, (0, 0, tau, 0), (0, 1, half, 0)], 3: [(0, 0, tau, 0)]}[p["mode"]]
     return seq
 
 
 def timeline(p: dict, n: int) -> list[tuple[int, str]]:
-    """Output changes for n steps, in the testbench's format: (step, uo_out[5:0] as a binary string, bit 5 first).
-    The outputs are registered, so the shot starts one step after run (step 0 is all low)."""
+    """Output changes for n steps, in the testbench's format: (step, uo_out[6:0] as a binary string, bit 6 first).
+    The outputs are registered, so the shot starts one step after run (step 0 is all low). Any length of 2**16 or more
+    gives err here, a host-side check: the chip itself would see only the low 16 bits."""
     if errors(p):
-        return [(0, "100000")]
-    bits, seq = ["000000"], segments(p)
+        return [(0, "0100000")]
+    bits, seq = ["0000000"], segments(p)
     while len(bits) < n:
-        for laser, mw, length in seq:
+        for laser, mw, length, phase in seq:
             for j in range(length):
                 sig = laser and j < p["win"]
                 ref = laser and j >= length - p["win"]
                 sync = laser and j == 0
-                bits.append(f"0{int(sync)}{int(ref)}{int(sig)}{mw}{laser}")
+                bits.append(f"{phase}0{int(sync)}{int(ref)}{int(sig)}{mw}{laser}")
     out, last = [], None
     for t, b in enumerate(bits[:n]):
         if b != last:
@@ -102,7 +112,7 @@ def run_rtl(p: dict, n: int) -> list[tuple[int, str]] | None:
         subprocess.run(["iverilog", "-g2012", "-o", str(exe), str(RTL), str(TB)], check=True, capture_output=True)
         args = [f"+{k}={v}" for k, v in p.items()] + [f"+steps={n}"]
         res = subprocess.run(["vvp", "-n", str(exe), *args], check=True, capture_output=True, text=True).stdout
-    return [(int(a), b) for a, b in re.findall(r"^(\d+) ([01]{6})$", res, re.M)]
+    return [(int(a), b) for a, b in re.findall(r"^(\d+) ([01]{7})$", res, re.M)]
 
 
 def pi_rounding(rabi_mhz: float) -> dict:
@@ -127,11 +137,25 @@ def results() -> dict:
     return {"step_ns": STEP_NS, "p6": p6, "b1": b1, "matched": [(n, matched_rabi(n)) for n in (4, 6, 8, 10)],
             "tol": tol, "tol_infidelity": bloch.infidelity("plain", math.pi, tol),
             "max_us": (2 ** WIDTH - 1) * STEP_NS / 1e3, "flip_flops": sum(FLIP_FLOPS.values()),
-            "program": {k: v for k, v in program(2, 4, 40).items() if k in ("init", "win", "wait")}}
+            "program": {k: v for k, v in program(2, 4, 40).items() if k in ("init", "win", "wait")},
+            "corpse": corpse_rule()}
+
+
+def corpse_rule() -> dict:
+    """A CORPSE π on the sequencer (v0.68.0): π = 3T must be a multiple of 6 steps (T whole, π/2 whole). At the Rabi
+    frequency that makes π exactly 6 or 12 steps, the 14N hyperfine case of adamas.bloch (averaged over the three lines)."""
+    out = []
+    for n in (6, 12):
+        f = matched_rabi(n)
+        h = bloch.hyperfine_case(f)
+        out.append({"pi_steps": n, "rabi_mhz": f, "corpse_steps": 13 * n // 3, "corpse_ns": 13 * n // 3 * STEP_NS,
+                    "plain": h["plain_decay"], "corpse": h["corpse_decay"]})
+    return out
 
 
 DEMO = {0: dict(mode=0, init=20, win=4, wait=3, pi=4, tau=6), 1: dict(mode=1, init=20, win=4, wait=3, pi=4, tau=6),
-        2: dict(mode=2, init=20, win=4, wait=3, pi=4, tau=4), 3: dict(mode=3, init=20, win=4, wait=3, pi=4, tau=8)}
+        2: dict(mode=2, init=20, win=4, wait=3, pi=4, tau=4), 3: dict(mode=3, init=20, win=4, wait=3, pi=4, tau=8),
+        4: dict(corpse=1, mode=2, init=20, win=4, wait=3, pi=6, tau=4)}
 
 
 def to_json() -> dict:
@@ -139,7 +163,8 @@ def to_json() -> dict:
     demos = {}
     for m, p in DEMO.items():
         n = sum(s[2] for s in segments(p)) + 3
-        demos[MODES[m]] = {"params": p, "segments": segments(p), "changes": timeline(p, n), "steps": n}
+        name = MODES[p["mode"]] + (" with a CORPSE π" if p.get("corpse") else "")
+        demos[name] = {"params": p, "segments": segments(p), "changes": timeline(p, n), "steps": n}
     return {"modes": MODES, "bits": BITS, "demos": demos, "results": results(), "flip_flops": FLIP_FLOPS}
 
 
@@ -150,8 +175,8 @@ def document() -> str:
          "_Generated from `adamas/nvseq.py` (`adamas build docs`). ADAMAS design, labeled proposed; the timing below is checked "
          "in simulation, not on silicon._", "",
          "`circuits/digital/nvseq.v` is a pulse sequencer with the Tiny Tapeout top-level ports [tinytapeouthdl2026]. It drives "
-         "three digital outputs that the rest of option A needs: the laser gate, the microwave switch gate for the off-chip "
-         "synthesizer, and two counting windows (signal and reference) for the front end. It runs one of four programs "
+         "the gate outputs that the rest of option A needs: the laser gate, the microwave switch gate for the off-chip "
+         "synthesizer, two counting windows (signal and reference) for the front end, and since v0.68.0 a CORPSE phase output. It runs one of four programs "
          "(Rabi, Ramsey, Hahn echo, relaxation) over and over, and refuses parameters it cannot time.", "",
          "## Timing", "",
          f"At the clock limit of about {tapeout.TT['clock_mhz_max']} MHz [tinytapeoutspecs2026] one step is {STEP_NS:.2f} ns. "
@@ -165,7 +190,8 @@ def document() -> str:
          "| Rabi | laser (read and reset), wait, microwave for τ |",
          "| Ramsey | laser, wait, π/2, free evolution τ, π/2 |",
          "| Hahn echo | laser, wait, π/2, τ, π, τ, π/2 |",
-         "| Relaxation | laser, wait, dark τ |", "",
+         "| Relaxation | laser, wait, dark τ |",
+         "| Hahn echo with a CORPSE π (v0.68.0) | laser, wait, π/2, τ, 7T, 5T (phase output high), T, τ, π/2, with π = 3T |", "",
          "The outputs are registered, so no decoding glitch reaches a pad; every output follows the counter by one step. "
          "Parameters load when shift_en falls, even if run rises in the same cycle, and the shot restarts. "
          "The signal window is the first window of each laser pulse (it reads the spin the previous shot prepared); the "
@@ -181,9 +207,22 @@ def document() -> str:
          "**Design rule (computed).** Set the microwave power so that π lasts exactly an even number of steps, four or more: "
          + ", ".join(f"{n} steps at {f:.3f} MHz" for n, f in r["matched"]) + ". Then rounding adds nothing, and what is "
          f"left is the drive calibration; at the P6 tolerance of {100 * r['tol']:.0f} % the infidelity is {r['tol_infidelity']:.4f}. "
-         "The sequencer has one on/off microwave gate and no phase output, so composite pulses such as BB1 (v0.55), which "
-         "need pulses at set phases, are out of reach for this design until an IQ (in-phase and quadrature) modulator "
-         "and phase outputs are added.", "",
+         "BB1 (v0.55) needs a turn at 104.5°, which a one-bit phase cannot give, so it is still out of reach.", "",
+         "## A CORPSE π in the echo (v0.68.0)", "",
+         "CORPSE (compensation for off-resonance with a pulse sequence) [cummins2003] needs only +x and −x, so on the chip one "
+         "more output is enough; the 180° flip itself is off chip. With the corpse bit set, the echo's π pulse "
+         "becomes 7T, 5T and T with π = 3T, and uo_out[6] is high during the 5T turn, for an off-chip 180° phase flip of the "
+         "microwave (not designed or priced here). T and π/2 must both be whole, so π must be a multiple of 6 steps; the chip "
+         "refuses anything else, and a 7T that does not fit in 16 bits. A test checks the Verilog against the Python model "
+         "for these cases too. With the nitrogen-14 spin unpolarized (adamas.bloch, averaged over the three hyperfine lines, "
+         "cited room-temperature T₁ and T₂):", "",
+         "| π in steps | Rabi frequency | CORPSE π | Plain π infidelity | CORPSE π infidelity |", "|---|---|---|---|---|",
+         *[f"| {c['pi_steps']} | {c['rabi_mhz']:.3f} MHz | {c['corpse_steps']} steps, {c['corpse_ns']:.0f} ns | "
+           f"{bloch._sci(c['plain'])} | {bloch._sci(c['corpse'])} |" for c in r["corpse"]], "",
+         "The shortest CORPSE π, 6 steps, helps; at 12 steps the outer lines sit "
+         f"{abs(nv.A_PAR_14N_MHZ) / r['corpse'][1]['rabi_mhz']:.2f} Rabi frequencies off, "
+         "and there CORPSE is already worse than a plain pulse. π must be a multiple of 6 steps, so on this sequencer CORPSE "
+         "pays at 6 steps and loses at 12. Simulated.", "",
          "## Size", "",
          f"Synthesis with Yosys [wolf2013] keeps {r['flip_flops']} flip-flops: "
          + ", ".join(f"{k} {v}" for k, v in FLIP_FLOPS.items()) + ". A test checks that count. The total cell count "
@@ -191,6 +230,9 @@ def document() -> str:
          "here, because the sky130A library is not in this repository.", "",
          "## What stays open", "",
          "- The transimpedance front end that the windows gate is not designed yet.",
+         "- The off-chip phase flip that the phase output drives is not designed or priced.",
+         "- The phase output switches on the same clock edge as the 7T-to-5T boundary, so the off-chip switch's settling "
+         "time comes out of the 5T turn; nothing budgets it yet.",
          "- No sky130A synthesis, placement or timing; the Tiny Tapeout flow would do that.",
          "- Simulation only: no chip has run these sequences on an NV center.", ""]
     return "\n".join(L)
